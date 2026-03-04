@@ -1,143 +1,173 @@
 "use client";
-import React, { useState, useEffect } from "react";
-import { MenuIcon, XIcon, ArrowRightIcon } from "./ui/BannerIcon";
 
-interface NavItem {
-  name: string;
-  href: string;
-}
+import React, { useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { Menu, X, Sparkles } from "lucide-react";
+import { useDemoModal } from "@/context/DemoContext";
+import Image from "next/image";
+import { motion, AnimatePresence } from "framer-motion";
 
-const Header: React.FC = () => {
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
+export default function Navbar() {
+  const [isOpen, setIsOpen] = useState(false);
+  const { openDemoModal } = useDemoModal();
+  const pathname = usePathname();
 
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
-    };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  const navItems: NavItem[] = [
+  const navLinks = [
     { name: "Home", href: "/" },
-    { name: "About", href: "/about" },
-    { name: "Curriculum", href: "/curriculum" },
+    { name: "About Us", href: "/about" },
+    { name: "Our Services", href: "/services" },
+    { name: "Courses", href: "/courses" },
+    { name: "Achievements", href: "/achievements" },
     { name: "Gallery", href: "/gallery" },
-    { name: "Contact", href: "/contact" },
+    { name: "Blog", href: "/blog" },
   ];
 
   return (
-    <>
-      <header
-        className={`fixed z-50 transition-all duration-500 ease-[cubic-bezier(0.4,0,0.2,1)] left-0 right-0 ${
-          scrolled
-            ? "top-4 mx-4 md:mx-auto max-w-6xl rounded-2xl bg-white/80 backdrop-blur-xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-white/60"
-            : "top-0 bg-transparent"
-        }`}
-      >
-        <div className={`px-4 md:px-6 ${scrolled ? "" : "max-w-7xl mx-auto"}`}>
-          <div className="flex items-center justify-between">
-            {/* --- Logo Section --- */}
-            <a href="/" className="flex items-center gap-3 group shrink-0">
-  <div
-    className={`relative transition-all duration-500 ${
-      scrolled
-        ? "w-28 h-22"
-        : "w-32 h-32 md:w-40 md:h-30"
-    }`}
-  >
-    <img
-      src="/logo6.png"
-      alt="Cosmic Chess Academy"
-      className="w-full h-full object-contain drop-shadow-md 
-                 group-hover:scale-110 transition-transform duration-500"
-    />
-  </div>
-</a>
+    <header className="fixed top-0 w-full z-[100] bg-white border-b-[6px] border-[#F1F5F9]">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-12 max-w-[1500px]">
+        <div className="flex items-center justify-between h-16 sm:h-20 lg:h-24">
+          
+          {/* LOGO */}
+          <Link href="/" className="flex items-center gap-2 shrink-0">
+            <div className="w-12 h-12 sm:w-14 sm:h-14 lg:w-16 lg:h-16 relative shrink-0">
+              <Image
+                src="/logo.jpeg"
+                alt="Priyarang Chess Academy Logo"
+                fill
+                className="object-contain"
+                priority
+              />
+            </div>
 
+            <div className="hidden xl:flex flex-col">
+              <span className="text-lg font-black text-gray-900 leading-none uppercase tracking-tighter">
+                Priyarang
+              </span>
+              <span className="text-[11px] font-bold text-[#4461d7] tracking-[0.1em] uppercase">
+                Chess Academy
+              </span>
+            </div>
+          </Link>
 
-            {/* --- Center Navigation Pill (Desktop) --- */}
-            <nav className="hidden lg:flex items-center p-1 bg-gray-100/80 rounded-full border border-white/50 backdrop-blur-sm shadow-inner absolute left-1/2 -translate-x-1/2">
-              {navItems.map((item) => (
-                <a
-                  key={item.name}
-                  href={item.href}
-                  className="px-5 py-2 text-sm font-semibold text-gray-600 rounded-full hover:bg-white hover:text-[#1a1a4b] hover:shadow-[0_2px_8px_rgba(0,0,0,0.08)] transition-all duration-300"
+          {/* DESKTOP NAV */}
+          <nav className="hidden lg:flex items-center gap-5 xl:gap-6">
+            {navLinks.map((link) => {
+              const isActive = pathname === link.href;
+              return (
+                <Link
+                  key={link.name}
+                  href={link.href}
+                  className={`relative py-2 text-[14px] xl:text-[15px] font-black uppercase tracking-wider transition-colors ${
+                    isActive
+                      ? "text-[#2563EB]"
+                      : "text-slate-500 hover:text-slate-900"
+                  }`}
                 >
-                  {item.name}
-                </a>
-              ))}
-            </nav>
+                  {link.name}
 
-            {/* --- Right Actions --- */}
-            <div className="flex items-center gap-3">
-              <a
-                href="/bookdemo"
-                className={`hidden md:flex items-center gap-2 bg-[#1a1a4b] hover:bg-purple-700 text-white rounded-xl font-bold text-sm transition-all shadow-lg shadow-purple-900/10 hover:-translate-y-0.5 ${
-                  scrolled ? "px-5 py-2" : "px-6 py-3"
-                }`}
+                  {isActive && (
+                    <motion.div
+                      layoutId="nav-underline"
+                      className="absolute -bottom-1 left-0 right-0 h-[3px] bg-[#2563EB] rounded-full"
+                      transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                    />
+                  )}
+                </Link>
+              );
+            })}
+          </nav>
+
+          {/* DESKTOP BUTTONS */}
+          <div className="hidden lg:flex items-center gap-3 xl:gap-4 shrink-0">
+            <Link
+              href="/contact"
+              className="px-5 xl:px-7 py-2.5 xl:py-3 rounded-2xl border-2 border-slate-200 text-slate-900 font-black text-[12px] xl:text-[13px] uppercase tracking-widest hover:border-slate-900 transition-all"
+            >
+              Contact Us
+            </Link>
+
+            <button
+              onClick={openDemoModal}
+              className="flex items-center gap-2 px-5 xl:px-7 py-3 rounded-2xl bg-[#f2a134] text-white font-black text-[12px] xl:text-[13px] uppercase tracking-widest shadow-[0_5px_0_#b45309] hover:shadow-[0_2px_0_#b45309] hover:translate-y-[3px] active:shadow-none transition-all"
+            >
+              Book a Demo
+              <Sparkles size={16} />
+            </button>
+          </div>
+
+          {/* MOBILE MENU BUTTON */}
+          <button
+            className="lg:hidden p-2 sm:p-3 bg-slate-50 rounded-xl border-2 border-slate-200 text-gray-900"
+            onClick={() => setIsOpen(!isOpen)}
+          >
+            {isOpen ? (
+              <X size={26} strokeWidth={3} />
+            ) : (
+              <Menu size={26} strokeWidth={3} />
+            )}
+          </button>
+        </div>
+      </div>
+
+      {/* MOBILE DRAWER */}
+      <AnimatePresence>
+        {isOpen && (
+          <motion.div
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.25 }}
+            className="absolute top-full left-0 w-full bg-white border-b-[6px] border-[#F1F5F9] shadow-2xl lg:hidden"
+          >
+            <div className="flex flex-col gap-3 p-6 sm:p-8 max-h-[80vh] overflow-y-auto">
+              
+              {navLinks.map((link) => {
+                const isActive = pathname === link.href;
+                return (
+                  <Link
+                    key={link.name}
+                    href={link.href}
+                    onClick={() => setIsOpen(false)}
+                    className={`text-base sm:text-lg font-black uppercase tracking-widest p-4 rounded-2xl flex items-center justify-between ${
+                      isActive
+                        ? "text-[#2563EB] bg-[#F8FBFF]"
+                        : "text-slate-700 hover:bg-slate-50"
+                    }`}
+                  >
+                    {link.name}
+                    {isActive && (
+                      <div className="w-2 h-2 rounded-full bg-[#2563EB]" />
+                    )}
+                  </Link>
+                );
+              })}
+
+              <div className="h-[2px] bg-slate-100 my-3"></div>
+
+              {/* CONTACT BUTTON (Now Added for Mobile) */}
+              <Link
+                href="/contact"
+                onClick={() => setIsOpen(false)}
+                className="w-full text-center py-4 rounded-2xl border-2 border-slate-200 text-slate-900 font-black uppercase tracking-widest text-base hover:border-slate-900 transition-all"
               >
-                Book Demo
-                <ArrowRightIcon className="w-4 h-4" />
-              </a>
+                Contact Us
+              </Link>
 
-              {/* Mobile Toggle */}
+              {/* BOOK DEMO BUTTON */}
               <button
-                onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                className={`lg:hidden p-2 rounded-xl transition-all duration-300 ${
-                  isMobileMenuOpen
-                    ? "bg-red-50 text-red-500 rotate-90"
-                    : "bg-gray-100 text-[#1a1a4b] hover:bg-gray-200"
-                }`}
-                aria-label="Toggle Menu"
+                onClick={() => {
+                  openDemoModal();
+                  setIsOpen(false);
+                }}
+                className="w-full py-4 sm:py-5 rounded-[2rem] bg-[#f2a134] text-white font-black uppercase tracking-widest text-base sm:text-lg shadow-[0_6px_0_#b45309] active:shadow-none active:translate-y-1 transition-all"
               >
-                {isMobileMenuOpen ? (
-                  <XIcon className="w-6 h-6" />
-                ) : (
-                  <MenuIcon className="w-6 h-6" />
-                )}
+                Book a Demo
               </button>
             </div>
-          </div>
-        </div>
-
-        {/* --- Mobile Menu Dropdown --- */}
-        <div
-          className={`lg:hidden absolute left-0 right-0 top-[calc(100%+8px)] mx-4 bg-white/95 backdrop-blur-2xl rounded-3xl shadow-[0_20px_40px_rgba(0,0,0,0.1)] border border-white/40 overflow-hidden transition-all duration-500 origin-top ${
-            isMobileMenuOpen
-              ? "max-h-[80vh] opacity-100 translate-y-0"
-              : "max-h-0 opacity-0 -translate-y-4 pointer-events-none"
-          }`}
-        >
-          <div className="p-2 space-y-1">
-            {navItems.map((item) => (
-              <a
-                key={item.name}
-                href={item.href}
-                className="flex items-center justify-between p-4 rounded-2xl text-[#1a1a4b] font-bold hover:bg-purple-50 transition-colors group"
-                onClick={() => setIsMobileMenuOpen(false)}
-              >
-                {item.name}
-                <div className="w-8 h-8 rounded-full bg-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all shadow-sm">
-                  <ArrowRightIcon className="w-4 h-4 text-purple-600" />
-                </div>
-              </a>
-            ))}
-            <div className="p-2 pt-4">
-              <a
-                href="/bookdemo"
-                className="block w-full text-center py-4 rounded-xl bg-[#1a1a4b] text-white font-bold shadow-lg shadow-purple-900/20 active:scale-95 transition-transform"
-                onClick={() => setIsMobileMenuOpen(false)}
-              >
-                Start Free Trial
-              </a>
-            </div>
-          </div>
-        </div>
-      </header>
-    </>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </header>
   );
-};
-
-export default Header;
+}

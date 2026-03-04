@@ -1,114 +1,105 @@
+"use client";
+
 import React from "react";
-import {
-  PlanetIcon,
-  PaperPlaneIcon,
-  StarIcon,
-  NotebookIcon,
-  RocketIcon,
-} from "./BannerIcon";
+import { motion } from "framer-motion";
+import { 
+  ChevronRight, 
+  Home, 
+  BookOpen, 
+  Map,
+  Sparkles
+} from "lucide-react";
 
-const Curriculum: React.FC = () => {
+const CurriculumBanner: React.FC = () => {
+  // Placeholder images for the Netflix-style curriculum/learning grid
+  const bgImages = [
+    "/about1.jpeg",
+    "/about2.webp",
+    "/ad.jpg",
+    "/inter.jpeg",
+    "/global.webp",
+    "/footer.png",
+    "/footer.webp",
+    "/board.png",
+  ];
+
   return (
-    <div className="relative w-full bg-[#F3F0FF] overflow-hidden pt-20 pb-0">
-      {/* --- Background Decorative Elements --- */}
-
-      {/* Small blue dot on the far left */}
-      <div className="absolute top-20 left-4 w-3 h-3 bg-blue-600 rounded-full opacity-80"></div>
-
-      {/* Planet Icon (Top Left) */}
-      <div className="absolute top-12 left-10 md:left-24 opacity-40 transform -rotate-12 pointer-events-none">
-        <PlanetIcon className="w-16 h-16 md:w-24 md:h-24 text-purple-400" />
+    <div className="relative w-full bg-white py-12 md:py-24 px-4 sm:px-6 overflow-hidden font-sans border-b border-slate-100">
+      
+      {/* --- LIGHT NETFLIX GRID BACKGROUND --- */}
+      <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
+        {/* Radial White Mask (Centers the focus for text legibility) */}
+        <div className="absolute inset-0 z-10" />
+        
+        {/* Tilted Image Grid - Responsive columns */}
+        <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-3 md:gap-4 w-[115%] h-[115%] -translate-x-[5%] -translate-y-[5%] rotate-[-3deg] opacity-[0.12] grayscale">
+          {bgImages.map((src, i) => (
+            <div key={i} className="aspect-square rounded-xl md:rounded-2xl bg-slate-100 overflow-hidden border border-slate-200">
+              <img src={src} alt="learning roadmap" className="w-full h-full object-cover" />
+            </div>
+          ))}
+        </div>
       </div>
 
-      {/* Paper Plane (Top Middle/Right) */}
-      <div className="absolute top-16 right-1/3 opacity-40 pointer-events-none hidden md:block">
-        <PaperPlaneIcon className="w-16 h-16 md:w-20 md:h-20 text-purple-400" />
-      </div>
+      <div className="container mx-auto max-w-7xl relative z-20">
+        <div className="flex flex-col items-center text-center space-y-4 md:space-y-6">
+          
+          {/* --- COMPACT BREADCRUMBS --- */}
+          <nav className="flex items-center gap-1.5 md:gap-2 bg-white/90 backdrop-blur-sm border border-slate-100 px-3 md:px-4 py-1.5 md:py-2 rounded-full shadow-sm mb-2">
+            <a href="/" className="text-[#2563EB] hover:opacity-80 transition-opacity flex items-center gap-1 text-[9px] md:text-[10px] font-black uppercase tracking-widest">
+              <Home className="w-2.5 h-2.5 md:w-3 md:h-3" strokeWidth={3} /> HOME
+            </a>
+            <ChevronRight className="w-2.5 h-2.5 md:w-3 md:h-3 text-slate-300" strokeWidth={4} />
+            <span className="text-[#F59E0B] text-[9px] md:text-[10px] font-black uppercase tracking-widest">CURRICULUM</span>
+          </nav>
 
-      {/* Star (Top Right) */}
-      <div className="absolute top-10 right-10 md:right-32 opacity-50 transform rotate-12 pointer-events-none">
-        <StarIcon className="w-12 h-12 md:w-16 md:h-16 text-purple-400" />
-      </div>
-
-      {/* Notebook (Bottom Right - floating above wave) */}
-      <div className="absolute bottom-16 right-20 md:right-48 opacity-40 transform -rotate-12 pointer-events-none hidden sm:block">
-        <NotebookIcon className="w-14 h-14 md:w-16 md:h-16 text-purple-400" />
-      </div>
-
-      {/* --- Main Content --- */}
-      <div className="container mx-auto px-6 md:px-12 relative z-10 pb-32 pt-8">
-        <h1 className="text-4xl md:text-5xl font-extrabold text-[#1a1a4b] mb-4">
-          Curriculum
-        </h1>
-
-        <nav className="flex items-center text-base md:text-lg font-medium">
-          <a
-            href="#"
-            className="text-gray-600 hover:text-gray-800 transition-colors"
+          {/* --- MAIN TITLE --- */}
+          <motion.div
+            initial={{ y: 15, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            className="relative inline-block"
           >
-            Home
-          </a>
-          <span className="mx-3 text-gray-400 text-sm">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="12"
-              height="12"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="3"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <polyline points="9 18 15 12 9 6"></polyline>
-            </svg>
-          </span>
-          <span className="text-blue-600">Curriculum</span>
-        </nav>
+            <h1 className="text-4xl sm:text-5xl md:text-7xl font-[1000] leading-none tracking-tighter uppercase italic">
+              <span className="text-[#2563EB]">OUR</span> <span className="text-[#F59E0B]">CURRICULUM</span>
+              <span className="text-[#2563EB]">.</span>
+            </h1>
+            
+            {/* Small Floating Book Badge - Adjusted for mobile safety */}
+            <div className="absolute -top-4 -right-6 sm:-top-6 sm:-right-14 rotate-12 bg-[#F59E0B] text-white p-2 md:p-2.5 rounded-xl md:rounded-2xl shadow-xl border-2 border-white shrink-0">
+              <BookOpen className="w-4 h-4 md:w-5 md:h-5" fill="currentColor" />
+            </div>
+          </motion.div>
+
+          {/* --- SUBTITLE --- */}
+          <motion.div 
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.2 }}
+            className="flex flex-col items-center space-y-2 pt-1 md:pt-2"
+          >
+             <p className="text-slate-400 font-black text-[9px] md:text-xs uppercase tracking-[0.2em] md:tracking-[0.4em]">
+              The Roadmap to Grandmaster Strategy
+            </p>
+            
+            {/* Accent Navigation Icons */}
+            <div className="flex items-center gap-3 md:gap-4 text-[#2563EB] opacity-40">
+                <Map className="w-3 h-3 md:w-3.5 md:h-3.5" />
+                <Sparkles className="w-3 h-3 md:w-3.5 md:h-3.5" fill="currentColor" />
+                <Map className="w-3 h-3 md:w-3.5 md:h-3.5" />
+            </div>
+          </motion.div>
+
+        </div>
       </div>
 
-      {/* --- Wave Separator --- */}
-      <div className="absolute bottom-0 left-0 w-full leading-none">
-        <svg
-          className="relative block w-full h-[60px] md:h-[80px]"
-          data-name="Layer 1"
-          xmlns="http://www.w3.org/2000/svg"
-          viewBox="0 0 1200 120"
-          preserveAspectRatio="none"
-        >
-          <path
-            d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z"
-            className="fill-[#F3F0FF] hidden"
-          ></path>
-          {/* 
-             The image shows a specific repeating sine wave pattern. 
-             Let's use a path that closely mimics the "scalloped" look.
-           */}
-          <path
-            d="M0,60 C150,120 300,0 450,60 C600,120 750,0 900,60 C1050,120 1200,0 1350,60 V120 H0 V60Z"
-            fill="#ffffff"
-            transform="scale(1, 0.8) translate(0, 30)"
-          ></path>
-          {/* Let's try a cleaner more symmetrical wave path */}
-          <path
-            d="M0,120 C200,100 300,40 400,60 C550,90 650,110 800,80 C950,50 1050,20 1200,60 V120 H0 Z"
-            fill="#ffffff"
-            className="hidden"
-          ></path>
-          <path
-            d="M0,40 Q100,90 200,40 T400,40 T600,40 T800,40 T1000,40 T1200,40 V120 H0 Z"
-            fill="#ffffff"
-            transform="scale(1.5, 1)"
-          ></path>
-        </svg>
-      </div>
-
-      {/* --- Rocket (Bottom Left - Overlapping the wave/white area) --- */}
-      <div className="absolute bottom-4 left-10 md:left-24 z-20">
-        <RocketIcon className="w-8 h-8 md:w-10 md:h-10 text-green-500 transform -rotate-45" />
+      {/* Branded Bottom Border Accents */}
+      <div className="absolute bottom-0 left-0 w-full h-1 md:h-1.5 flex opacity-20">
+        <div className="flex-1 bg-[#2563EB]" />
+        <div className="flex-1 bg-[#F59E0B]" />
+        <div className="flex-1 bg-[#2563EB]" />
       </div>
     </div>
   );
 };
 
-export default Curriculum;
+export default CurriculumBanner;

@@ -1,161 +1,156 @@
 "use client";
 
 import React from 'react';
-import { Trophy, Award, Medal, Star, Target, TrendingUp, Users } from 'lucide-react';
-import PremiumStats from './premiunstats';
+import { 
+  Trophy, 
+  Award, 
+  Star, 
+  Target, 
+  Users, 
+  ShieldCheck,
+  Globe,
+  Zap
+} from 'lucide-react';
+import { motion } from 'framer-motion';
 
 export default function AchievementsSection() {
-  const achievements = [
+  const milestones = [
     {
       year: '2024',
-      title: 'National Champions',
-      description: '5 students won national-level tournaments',
-      icon: <Trophy className="w-8 h-8" />,
-      count: '5',
-      color: 'from-amber-500 to-yellow-500',
+      title: 'Academy of the Year',
+      description: 'Awarded for excellence in digital chess pedagogy by the Global Chess Council.',
+      icon: <Trophy className="w-6 h-6 md:w-7 md:h-7" />,
+      accent: '#2563EB',
+      bg: 'bg-blue-50'
     },
     {
       year: '2023',
-      title: 'International Recognition',
-      description: 'Featured in Chess.com Top Academies',
-      icon: <Award className="w-8 h-8" />,
-      count: '2',
-      color: 'from-purple-500 to-pink-500',
+      title: '12+ FIDE Masters',
+      description: 'Proudly produced a dozen FIDE-rated masters from our advanced training batches.',
+      icon: <Award className="w-6 h-6 md:w-7 md:h-7" />,
+      accent: '#EA580C',
+      bg: 'bg-orange-50'
     },
     {
       year: '2022',
-      title: 'FIDE Ratings',
-      description: '50+ students achieved FIDE ratings',
-      icon: <Target className="w-8 h-8" />,
-      count: '50+',
-      color: 'from-blue-500 to-cyan-500',
+      title: 'Global Outreach',
+      description: 'Expanded training presence to students across 50+ countries worldwide.',
+      icon: <Globe className="w-6 h-6 md:w-7 md:h-7" />,
+      accent: '#F59E0B',
+      bg: 'bg-amber-50'
     },
     {
       year: '2021',
-      title: 'Tournament Wins',
-      description: '100+ tournament victories across categories',
-      icon: <Medal className="w-8 h-8" />,
-      count: '100+',
-      color: 'from-emerald-500 to-green-500',
-    },
-  ];
-
-  const recognitions = [
-    {
-      title: 'Best Online Chess Academy 2023',
-      issuer: 'Chess Federation of India',
-      icon: <Star className="w-6 h-6" />,
-    },
-    {
-      title: 'Excellence in Youth Training',
-      issuer: 'International Chess Council',
-      icon: <TrendingUp className="w-6 h-6" />,
-    },
-    {
-      title: 'Innovative Teaching Methods',
-      issuer: 'Global Education Awards',
-      icon: <Award className="w-6 h-6" />,
+      title: 'Tournament Dominance',
+      description: 'Students secured top-3 podium finishes in 100+ state and national events.',
+      icon: <Target className="w-6 h-6 md:w-7 md:h-7" />,
+      accent: '#1A1A1A',
+      bg: 'bg-slate-100'
     },
   ];
 
   const stats = [
-  { value: "100+", label: "Tournament Champions", icon: Trophy },
-  { value: "20+", label: "Expert Coaches", icon: Users },
-  { value: "21+", label: "Tournaments Won", icon: Target },
-  { value: "20+", label: "Years of Experience", icon: Award },
-];
+    { value: "10K+", label: "Champions", icon: Trophy, color: "#2563EB" },
+    { value: "400+", label: "Expert Coaches", icon: Users, color: "#EA580C" },
+    { value: "50+", label: "Countries", icon: Globe, color: "#F59E0B" },
+    { value: "15+", label: "Years Exp", icon: Award, color: "#1A1A1A" },
+  ];
 
   return (
-    <section className="py-14 bg-gradient-to-b from-white to-gray-50">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
-        {/* Header */}
-        <div className="text-center mb-16">
-          <div className="inline-flex items-center gap-2 bg-gradient-to-r from-amber-100 to-yellow-100 border border-amber-200 rounded-full px-4 py-2 mb-6">
-            <span className="text-sm font-semibold text-amber-800">Our Legacy</span>
+    <section className="relative py-16 md:py-24 bg-white font-sans overflow-hidden">
+      
+      {/* --- GHOST BACKGROUND DECAL --- */}
+      <div className="absolute top-10 left-1/2 -translate-x-1/2 text-[6rem] sm:text-[12rem] md:text-[20rem] font-[1000] text-slate-50 leading-none select-none -z-0 tracking-tighter uppercase italic pointer-events-none text-center whitespace-nowrap opacity-60 sm:opacity-100">
+        EXCELLENCE
+      </div>
+
+      <div className="container mx-auto px-4 sm:px-6 lg:px-12 max-w-7xl relative z-10">
+        
+        {/* --- SECTION HEADER --- */}
+        <div className="flex flex-col items-center text-center mb-12 md:mb-20 space-y-4">
+          <div className="flex items-center gap-2 md:gap-3">
+            <div className="h-1 w-8 md:w-12 bg-[#2563EB]"></div>
+            <span className="text-[#8B5E3C] font-black text-[10px] md:text-xs uppercase tracking-[0.2em] md:tracking-[0.4em]">The Hall of Glory</span>
+            <div className="h-1 w-8 md:w-12 bg-[#F59E0B]"></div>
           </div>
-          
-          <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
-            Awards &{" "}
-            <span className="relative">
-              <span className="relative z-10 bg-gradient-to-r from-amber-500 to-yellow-500 bg-clip-text text-transparent">
-                Achievements
-              </span>
-              <span className="absolute -bottom-2 left-0 w-full h-3 bg-gradient-to-r from-purple-200 to-pink-200 transform rotate-[-1deg] z-0"></span>
-            </span>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-[1000] text-[#1A1A1A] leading-tight md:leading-[1.1] uppercase italic tracking-tighter">
+            Our <span className="text-[#2563EB]">Legacy</span> of <span className="text-[#F59E0B]">Triumph.</span>
           </h2>
-          
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            A testament to our commitment to excellence in chess education
+          <p className="text-slate-500 font-bold text-base md:text-lg max-w-2xl leading-snug">
+            A testament to our relentless pursuit of strategic mastery and the success of our global community.
           </p>
         </div>
 
-        {/* Main Achievements Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-16">
-          {achievements.map((achievement, index) => (
-            <div 
+        {/* --- MILESTONE CARDS --- */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-16 md:mb-24">
+          {milestones.map((item, index) => (
+            <motion.div 
               key={index}
-              className="group relative bg-white rounded-2xl p-8 border border-gray-100 hover:shadow-2xl transition-all duration-500 hover:-translate-y-2"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              whileHover={{ y: -10 }}
+              className="bg-white rounded-[2rem] md:rounded-[2.5rem] p-6 md:p-8 border border-slate-100 shadow-2xl shadow-slate-200/50 group transition-all"
             >
-              {/* Year Badge */}
-              <div className="absolute -top-3 left-1/2 transform -translate-x-1/2">
-                <div className="bg-gradient-to-r from-gray-900 to-gray-700 text-white px-4 py-1 rounded-full text-sm font-bold">
-                  {achievement.year}
+              <div className="flex justify-between items-start mb-6 md:mb-8">
+                <div 
+                  className={`w-12 h-12 md:w-14 md:h-14 rounded-xl md:rounded-2xl flex items-center justify-center text-white shadow-lg transition-transform group-hover:rotate-6 ${item.bg}`}
+                  style={{ color: item.accent }}
+                >
+                  {item.icon}
                 </div>
+                <span className="text-[10px] md:text-xs font-black text-slate-300 uppercase tracking-widest">{item.year}</span>
               </div>
 
-              {/* Icon */}
-              <div className={`w-16 h-16 rounded-xl bg-gradient-to-br ${achievement.color} flex items-center justify-center text-white mb-6 mx-auto`}>
-                {achievement.icon}
-              </div>
-
-              {/* Content */}
-              <h3 className="text-xl font-bold text-gray-900 text-center mb-2">
-                {achievement.title}
+              <h3 className="text-xl md:text-2xl font-[900] text-[#1A1A1A] uppercase tracking-tighter italic leading-none mb-3 md:mb-4">
+                {item.title}
               </h3>
-              <p className="text-gray-600 text-center text-sm mb-4">
-                {achievement.description}
+              <p className="text-xs md:text-sm font-bold text-slate-500 leading-snug">
+                {item.description}
               </p>
-              
-              {/* Count */}
-              <div className="text-center">
-                <p className="text-3xl font-bold bg-gradient-to-r from-gray-900 to-gray-700 bg-clip-text text-transparent">
-                  {achievement.count}
-                </p>
-              </div>
-            </div>
+            </motion.div>
           ))}
         </div>
 
-        {/* Recognitions Section */}
-        <div className="bg-gradient-to-r from-purple-50 to-pink-50 border border-purple-100 rounded-3xl p-8 md:p-12">
-          <h3 className="text-3xl font-bold text-gray-900 mb-8 text-center">
-            Certifications & Recognitions
-          </h3>
+        {/* --- RECOGNITION STRIP (Dark Banner) --- */}
+        <div className="bg-[#1A1A1A] rounded-[2rem] md:rounded-[3rem] p-8 md:p-14 mb-16 md:mb-24 relative overflow-hidden group">
+          <div className="absolute top-0 right-0 w-48 h-48 md:w-64 md:h-64 bg-[#2563EB]/10 rounded-full blur-[60px] md:blur-[80px] -z-0" />
           
-          <div className="grid md:grid-cols-3 gap-6">
-            {recognitions.map((recognition, index) => (
-              <div 
-                key={index}
-                className="bg-white/80 backdrop-blur-sm rounded-xl p-6 border border-purple-100 hover:shadow-lg transition-all duration-300"
-              >
-                <div className="flex items-start gap-4">
-                  <div className="flex-shrink-0 w-12 h-12 rounded-lg bg-gradient-to-r from-purple-100 to-pink-100 flex items-center justify-center">
-                    <div className="text-purple-600">
-                      {recognition.icon}
-                    </div>
-                  </div>
-                  <div>
-                    <h4 className="font-bold text-gray-900 mb-2">{recognition.title}</h4>
-                    <p className="text-gray-600 text-sm">{recognition.issuer}</p>
-                  </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12 relative z-10">
+            {[
+              { title: 'Best Academy 2024', org: 'Global Chess Federation', icon: <ShieldCheck className="w-5 h-5" /> },
+              { title: 'Excellence Award', org: 'International Arbiter Council', icon: <Star className="w-5 h-5" /> },
+              { title: 'Top Ranked', org: 'Online Learning Summit', icon: <Zap className="w-5 h-5" /> },
+            ].map((award, idx) => (
+              <div key={idx} className="flex gap-4 items-center">
+                <div className="w-10 h-10 md:w-12 md:h-12 rounded-lg md:rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-[#F59E0B] shrink-0">
+                  {award.icon}
+                </div>
+                <div>
+                  <h4 className="text-white font-black uppercase text-xs md:text-sm tracking-tight">{award.title}</h4>
+                  <p className="text-slate-500 font-bold text-[9px] md:text-[10px] uppercase tracking-widest">{award.org}</p>
                 </div>
               </div>
             ))}
           </div>
-
-        <PremiumStats/>
         </div>
 
+        {/* --- STATS SUMMARY (2x2 on Mobile, 4 Cols on Desktop) --- */}
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 md:gap-12 pt-12 border-t border-slate-100">
+          {stats.map((stat, i) => (
+            <div key={i} className="flex flex-col items-center lg:items-start space-y-2 group">
+              <div className="flex items-center gap-2 md:gap-3">
+                <stat.icon className="w-5 h-5 md:w-6 md:h-6" style={{ color: stat.color }} strokeWidth={2.5} />
+                <span className="text-3xl sm:text-4xl md:text-5xl font-[1000] text-[#1A1A1A] tracking-tighter leading-none">
+                  {stat.value}
+                </span>
+              </div>
+              <p className="text-[8px] md:text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] md:tracking-[0.3em] pl-1 text-center lg:text-left">
+                {stat.label}
+              </p>
+            </div>
+          ))}
+        </div>
       
       </div>
     </section>

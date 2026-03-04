@@ -1,153 +1,133 @@
 "use client";
 
 import React from 'react';
-import { Award, TrendingUp, BookOpen, Users } from 'lucide-react';
+import { 
+  Trophy, 
+  BookOpen, 
+  Target, 
+  Search, 
+  Gamepad2, 
+  UserCheck, 
+  CheckCircle2 
+} from 'lucide-react';
+import { motion } from 'framer-motion';
 
 export default function WhyChooseUsSection() {
-  // Theme Colors (Adapted to Hero Theme: Slate/Indigo/Violet)
-  const colors = {
-    primaryIndigo: '#4F46E5',     // indigo-600
-    textDark: '#0F172A',          // slate-900
-    textMuted: '#475569',         // slate-600
-    cardBg: '#FFFFFF',            // white
-    cardBorder: '#E0E7FF',        // indigo-100
-  };
-
-  const benefits = [
+  const points = [
     {
-      title: 'Experienced Coaches',
-      description: 'Learn from FIDE-rated masters with years of teaching experience.',
-      icon: <Users className="w-6 h-6 md:w-8 md:h-8 text-indigo-600" />, 
-      bgClass: 'bg-indigo-50', 
-      accentClass: 'bg-indigo-500', 
+      title: "World's Best Curriculum",
+      description: "Structured learning paths curated by international masters.",
+      icon: <BookOpen className="text-[#2563EB]" size={24} />,
     },
     {
-      title: 'Proven Results',
-      description: 'Students achieve higher ratings and win tournaments consistently.',
-      icon: <Award className="w-6 h-6 md:w-8 md:h-8 text-violet-600" />,
-      bgClass: 'bg-violet-50',
-      accentClass: 'bg-violet-500',
+      title: "Weekly Tournaments",
+      description: "Compete in puzzle races and academy leagues every week.",
+      icon: <Trophy className="text-[#F59E0B]" size={24} />,
     },
     {
-      title: 'Structured Curriculum',
-      description: 'Progressive lessons tailored from beginner to grandmaster levels.',
-      icon: <BookOpen className="w-6 h-6 md:w-8 md:h-8 text-blue-600" />,
-      bgClass: 'bg-blue-50',
-      accentClass: 'bg-blue-500',
+      title: "Game Analysis",
+      description: "Detailed reviews of your games to fix recurring mistakes.",
+      icon: <Search className="text-[#2563EB]" size={24} />,
     },
     {
-      title: 'Supportive Community',
-      description: 'Join a vibrant network of passionate chess learners.',
-      icon: <TrendingUp className="w-6 h-6 md:w-8 md:h-8 text-teal-600" />,
-      bgClass: 'bg-teal-50',
-      accentClass: 'bg-teal-500',
+      title: "Skill Training",
+      description: "Specific drills focused on endgames, tactics, and openings.",
+      icon: <Target className="text-[#F59E0B]" size={24} />,
+    },
+    {
+      title: "Activity & Fun Based",
+      description: "Interactive games and challenges to keep kids engaged.",
+      icon: <Gamepad2 className="text-[#2563EB]" size={24} />,
+    },
+    {
+      title: "Individual Attention",
+      description: "Small batches ensuring personalized growth for every child.",
+      icon: <UserCheck className="text-[#F59E0B]" size={24} />,
     },
   ];
 
   return (
-    <section className="py-16 md:py-24 px-4 sm:px-6 lg:px-8 relative overflow-hidden bg-slate-50 font-sans">
-      
-      {/* Background Pattern */}
-      <div 
-        className="absolute inset-0 z-0 opacity-[0.03]" 
-        style={{ backgroundImage: 'radial-gradient(#4f46e5 1px, transparent 1px)', backgroundSize: '32px 32px' }}>
-      </div>
-
-      {/* Abstract Blobs (Adjusted size for mobile) */}
-      <div className="absolute top-0 right-0 -translate-y-1/4 translate-x-1/4 w-[300px] md:w-[600px] h-[300px] md:h-[600px] bg-indigo-200/40 rounded-full blur-3xl filter opacity-50 pointer-events-none"></div>
-      <div className="absolute bottom-0 left-0 translate-y-1/4 -translate-x-1/4 w-[250px] md:w-[500px] h-[250px] md:h-[500px] bg-teal-200/40 rounded-full blur-3xl filter opacity-50 pointer-events-none"></div>
-
-      <div className="relative max-w-7xl mx-auto text-center z-10">
-        
-        {/* Headline */}
-        <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-10 md:mb-16 text-slate-900 tracking-tight">
-          Why Choose <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-violet-600">Us?</span>
-        </h2>
-
-        {/* Flex container with wrapping */}
-        <div className="flex flex-col md:flex-row flex-wrap justify-center items-center gap-6 md:gap-8 lg:gap-12 relative">
+    <section className="bg-[#FFFFFF] py-16 md:py-24 px-4 sm:px-6 lg:px-16 overflow-hidden">
+      <div className="container mx-auto max-w-7xl">
+        <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           
-          {/* Central Knight Image */}
-          {/* Mobile: Order 1 (Top), Desktop: Order 2 (Center) */}
-          <div className="w-full md:w-auto flex justify-center items-center order-1 md:order-2 group cursor-pointer mb-4 md:mb-0">
-            <div className="relative">
-              {/* Glow Effect */}
-              <div className="absolute inset-0 bg-indigo-500/20 rounded-full blur-3xl group-hover:bg-violet-500/30 transition-colors duration-500" />
-              
-              <img
-                src="/central.png" 
-                alt="Chess Knight"
-                className="w-40 h-40 sm:w-56 sm:h-56 lg:w-72 lg:h-72 object-contain z-10 relative transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-3 drop-shadow-2xl"
-              />
+          {/* --- LEFT CONTENT --- */}
+          <div className="lg:col-span-7 space-y-8 md:space-y-12 order-2 lg:order-1 text-center lg:text-left">
+            
+            {/* Header Style */}
+            <div className="space-y-4">
+              <div className="flex items-center justify-center lg:justify-start gap-3">
+                <div className="h-1 w-8 md:w-12 bg-[#2563EB]"></div>
+                <span className="text-[#2563EB] font-bold text-xs md:text-sm uppercase tracking-widest">
+                  Why Priyarang
+                </span>
+              </div>
+              <h2 className="text-3xl md:text-5xl lg:text-6xl font-[900] text-[#1A1A1A] leading-[1.1] tracking-tighter">
+                The Secret Behind Our <br className="hidden md:block" />
+                <span className="italic font-serif text-[#F59E0B]">Champions</span>
+              </h2>
+            </div>
+
+            {/* Points Grid */}
+            <div className="grid sm:grid-cols-2 gap-x-8 gap-y-6 md:gap-y-8">
+              {points.map((item, idx) => (
+                <motion.div 
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: idx * 0.1 }}
+                  key={idx} 
+                  className="flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-4 group"
+                >
+                  <div className="flex-shrink-0">
+                    <div className="w-12 h-12 bg-white rounded-2xl flex items-center justify-center shadow-lg shadow-blue-100 group-hover:scale-110 transition-transform border border-slate-50">
+                      {item.icon}
+                    </div>
+                  </div>
+                  <div className="space-y-1">
+                    <h4 className="text-[#1A1A1A] font-[800] text-base md:text-lg leading-tight uppercase tracking-tight">
+                      {item.title}
+                    </h4>
+                    <p className="text-[#4A4A4A] text-sm font-bold leading-snug">
+                      {item.description}
+                    </p>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+
+            {/* CTA */}
+            <div className="pt-4">
+              <button className="w-full sm:w-auto flex items-center justify-center gap-4 bg-[#2563EB] text-white px-8 py-4 rounded-full font-black text-sm md:text-md shadow-xl hover:bg-black hover:scale-105 active:scale-95 transition-all uppercase tracking-wider">
+                Explore Our Program
+                <CheckCircle2 size={20} className="text-[#F59E0B]" />
+              </button>
             </div>
           </div>
 
-          {/* Card 1: Experienced Coaches */}
-          {/* Mobile: Order 2, Desktop: Order 1 (Left Top) */}
-          <div className="w-full md:w-80 flex justify-center order-2 md:order-1 md:justify-end">
-            <BenefitCard benefit={benefits[0]} colors={colors} />
-          </div>
+          {/* --- RIGHT IMAGE --- */}
+          <div className="lg:col-span-5 relative order-1 lg:order-2 px-4 md:px-0">
+            <div className="relative z-10 rounded-[2.5rem] md:rounded-[3rem] overflow-hidden border-[6px] md:border-[8px] border-white shadow-2xl lg:rotate-2 max-w-[450px] mx-auto lg:max-w-none">
+              <img 
+                src="/kid.jpg" 
+                alt="Students playing chess" 
+                className="w-full h-full object-cover aspect-[4/5]"
+              />
+              
+              {/* Floating Badge (Hidden on very small screens to avoid overlap) */}
+              <div className="absolute top-6 -left-4 md:-left-6 bg-[#2563EB] text-white p-4 md:p-6 rounded-2xl md:rounded-3xl shadow-2xl -rotate-6 hidden sm:block">
+                <p className="text-2xl md:text-3xl font-black">#1</p>
+                <p className="text-[8px] md:text-[10px] font-bold uppercase tracking-widest leading-none">Academy in<br/>Region</p>
+              </div>
+            </div>
 
-          {/* Card 2: Proven Results */}
-          {/* Mobile: Order 3, Desktop: Order 3 (Left Bottom) */}
-          <div className="w-full md:w-80 flex justify-center order-3 md:order-3 md:justify-start">
-            <BenefitCard benefit={benefits[1]} colors={colors} />
-          </div>
-
-          {/* Card 3: Structured Curriculum */}
-          {/* Mobile: Order 4, Desktop: Order 4 (Right Top) */}
-          <div className="w-full md:w-80 flex justify-center order-4 md:order-4 md:justify-end">
-            <BenefitCard benefit={benefits[2]} colors={colors} />
-          </div>
-
-          {/* Card 4: Supportive Community */}
-          {/* Mobile: Order 5, Desktop: Order 5 (Right Bottom) */}
-          <div className="w-full md:w-80 flex justify-center order-5 md:order-5 md:justify-start">
-            <BenefitCard benefit={benefits[3]} colors={colors} />
+            {/* Background Decorative Element */}
+            <div className="absolute -bottom-10 -right-10 w-48 md:w-64 h-48 md:h-64 bg-[#F59E0B] rounded-full blur-[60px] md:blur-[80px] opacity-20 z-0"></div>
+            <div className="absolute -top-6 -left-6 md:-top-10 md:-left-10 w-32 md:w-40 h-32 md:h-40 border-[8px] md:border-[10px] border-[#E5D3B3] rounded-full z-0 opacity-40"></div>
           </div>
 
         </div>
       </div>
     </section>
-  );
-}
-
-// Reusable Card with Hover Animation
-function BenefitCard({ benefit, colors }: any) {
-  return (
-    <div
-      className="
-        group p-6 md:p-8 rounded-[2rem] shadow-xl shadow-indigo-900/10 flex flex-col items-center text-center border
-        w-full max-w-sm md:max-w-none transition-all duration-300 ease-out relative overflow-hidden
-        hover:scale-105 hover:shadow-2xl hover:shadow-indigo-900/20 hover:-translate-y-2 cursor-pointer bg-white
-      "
-      style={{
-        borderColor: colors.cardBorder,
-      }}
-    >
-      {/* Top Border Accent */}
-      <div className={`absolute top-0 left-0 w-full h-1.5 ${benefit.accentClass}`} />
-
-      {/* Icon Circle */}
-      <div
-        className={`mb-4 md:mb-6 flex items-center justify-center rounded-2xl w-14 h-14 md:w-16 md:h-16 shadow-sm transition-transform duration-300 group-hover:scale-110 ${benefit.bgClass}`}
-      >
-        {benefit.icon}
-      </div>
-
-      <h3
-        className="text-lg md:text-2xl font-bold mb-2 md:mb-3 transition-colors duration-300"
-        style={{ color: colors.textDark }}
-      >
-        {benefit.title}
-      </h3>
-      
-      <p 
-        className="text-sm md:text-base leading-relaxed font-medium" 
-        style={{ color: colors.textMuted }}
-      >
-        {benefit.description}
-      </p>
-    </div>
   );
 }

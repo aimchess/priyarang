@@ -1,171 +1,138 @@
 "use client";
 
-import React, { useRef } from "react";
+import React, { useRef } from 'react';
 import { 
-  ArrowLeft, 
-  ArrowRight, 
-  Quote, 
-  Star, 
-  Sparkles
-} from "lucide-react";
+  ChevronLeft, 
+  ChevronRight, 
+  Quote,
+} from 'lucide-react';
 
 const testimonials = [
   {
     id: 1,
-    image: "https://images.unsplash.com/photo-1517021897933-0e0319cfbc28?q=80&w=200&auto=format&fit=crop", 
-    name: "Eshan Gupta",
-    role: "Student",
-    text: "Humble, kind, and truly dedicated. My child loves his classes—clear explanations, great patience, and real passion for chess. Amazing progress in just weeks. Highly recommend Vivek! 👍",
-    rating: 5
+    name: "Tarun Gupta",
+    text: "Very dedicated, friendly and patient. Am amazed to see how the coach was able to make my 6 year old kid sit with full enthu in the class. Thanx for the guidance.",
+    image: "/1.jpeg", 
+    country: "India",
+    flag: "https://flagcdn.com/w160/in.png"
   },
   {
     id: 2,
-    image: "https://images.unsplash.com/photo-1606041008023-472dfb5e530f?q=80&w=200&auto=format&fit=crop", 
-    name: "Shalini kanth",
-    role: "Father of Lavith (Age 7)",
-    text: "Had a great experience with Coach Mr. Vivek Singh sir....He's very passionate towards chess and Hardworking.",
-    rating: 5
+    name: "Simran Oberoi",
+    text: "My son has been learning from the Coach at the Academy for several months now and it has been an excellent experience! Not only is he enjoying the classes.",
+    image: "/2.jpeg", 
+    country: "India",
+    flag: "https://flagcdn.com/w160/in.png"
   },
   {
     id: 3,
-    image: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?q=80&w=200&auto=format&fit=crop", 
-    name: "Tarun Aggarwal",
-    role: "Father of student",
-    text: "Exceptional. If you want your child should grow fast in chess, you should consider this academy. Vivek sir is expert in teaching chess to kids.",
-    rating: 5
-  },
-  {
-    id: 4,
-    image: "https://images.unsplash.com/photo-1544717305-2782549b5136?q=80&w=200&auto=format&fit=crop", 
-    name: "Aarti Parmar",
-    role: "Mother of Student",
-    text: "Well Planned Classes and Individual detailed attention for over all development of kid.",
-    rating: 5
-  },
+    name: "Rajesh Kumar",
+    text: "The structured curriculum and the individual attention given to each student is what sets Priyarang apart. My daughter's FIDE rating improved significantly within 6 months.",
+    image: "/3.webp", 
+    country: "India",
+    flag: "https://flagcdn.com/w160/in.png"
+  }
 ];
 
-export default function TestimonialsSection() {
-  const scrollContainerRef = useRef<HTMLDivElement>(null);
+export default function TestimonialSection() {
+  const scrollRef = useRef<HTMLDivElement>(null);
 
-  const scroll = (direction: "left" | "right") => {
-    if (scrollContainerRef.current) {
-      const { current } = scrollContainerRef;
-      const scrollAmount = 320; // Approx card width
-      if (direction === "left") {
-        current.scrollBy({ left: -scrollAmount, behavior: "smooth" });
-      } else {
-        current.scrollBy({ left: scrollAmount, behavior: "smooth" });
-      }
+  const scroll = (dir: 'l' | 'r') => {
+    if (scrollRef.current) {
+      const amount = scrollRef.current.clientWidth > 768 ? 500 : 310;
+      scrollRef.current.scrollBy({ left: dir === 'l' ? -amount : amount, behavior: 'smooth' });
     }
   };
 
   return (
-    <section className="relative py-16 md:py-24 bg-white font-sans overflow-hidden">
-      
-      {/* Background Ambience (Light Theme) */}
-      <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
-        {/* Soft Indigo Gradient Blob */}
-        <div className="absolute top-0 right-0 w-[400px] md:w-[600px] h-[400px] md:h-[600px] bg-indigo-50/80 rounded-full blur-[80px] -translate-y-1/2 translate-x-1/2"></div>
-        {/* Soft Teal Gradient Blob */}
-        <div className="absolute bottom-0 left-0 w-[300px] md:w-[500px] h-[300px] md:h-[500px] bg-teal-50/80 rounded-full blur-[80px] translate-y-1/2 -translate-x-1/2"></div>
-        {/* Subtle Grid Pattern */}
-        <div className="absolute inset-0 opacity-[0.4]" 
-             style={{ backgroundImage: 'radial-gradient(#cbd5e1 1px, transparent 1px)', backgroundSize: '32px 32px' }}>
-        </div>
-      </div>
-
-      <div className="container mx-auto px-4 md:px-6 max-w-7xl relative z-10">
+    <section className="py-16 md:py-24 bg-white overflow-hidden font-sans">
+      <div className="container mx-auto px-4 md:px-6 max-w-7xl">
         
-        {/* Header Section */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 md:mb-16 gap-6">
-          <div className="space-y-3 md:space-y-4 max-w-2xl text-center md:text-left">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 border border-indigo-100 text-indigo-600 text-xs md:text-sm font-medium">
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>Wall of Love</span>
-            </div>
-            <h2 className="text-3xl md:text-5xl font-display font-bold text-slate-900 leading-tight">
-              Trusted by parents, <br className="hidden md:block"/>
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-violet-600">
-                Loved by kids
+        {/* --- HEADER --- */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 md:mb-20 gap-8 text-center md:text-left">
+          <div className="space-y-3 md:space-y-4">
+            <div className="flex items-center justify-center md:justify-start gap-2">
+              <span className="text-[#F59E0B] font-black text-[10px] md:text-xs uppercase tracking-[0.3em]">
+                Parent Stories
               </span>
+            </div>
+            <h2 className="text-3xl md:text-5xl font-[900] text-[#1A1A1A] leading-tight tracking-tighter uppercase italic">
+              Trusted By <span className="text-[#F59E0B]">Parents</span>
             </h2>
           </div>
-          
-          {/* Navigation Buttons (Desktop Only) */}
-          <div className="hidden md:flex gap-4">
+
+          <div className="flex gap-3 justify-center">
             <button 
-              onClick={() => scroll("left")}
-              className="w-12 h-12 rounded-full border border-slate-200 bg-white text-slate-600 flex items-center justify-center hover:bg-indigo-600 hover:text-white hover:border-indigo-600 shadow-sm transition-all duration-300"
-              aria-label="Scroll left"
+              onClick={() => scroll('l')} 
+              className="w-12 h-12 md:w-14 md:h-14 rounded-full border-2 border-black flex items-center justify-center hover:bg-black hover:text-white transition-all shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] md:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] active:shadow-none active:translate-y-1"
+              aria-label="Scroll Left"
             >
-              <ArrowLeft className="w-5 h-5" />
+              <ChevronLeft className="w-6 h-6 md:w-7 md:h-7" strokeWidth={3} />
             </button>
             <button 
-              onClick={() => scroll("right")}
-              className="w-12 h-12 rounded-full border border-slate-200 bg-white text-slate-600 flex items-center justify-center hover:bg-indigo-600 hover:text-white hover:border-indigo-600 shadow-sm transition-all duration-300"
-              aria-label="Scroll right"
+              onClick={() => scroll('r')} 
+              className="w-12 h-12 md:w-14 md:h-14 rounded-full border-2 border-black flex items-center justify-center hover:bg-black hover:text-white transition-all shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] md:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] active:shadow-none active:translate-y-1"
+              aria-label="Scroll Right"
             >
-              <ArrowRight className="w-5 h-5" />
+              <ChevronRight className="w-6 h-6 md:w-7 md:h-7" strokeWidth={3} />
             </button>
           </div>
         </div>
 
-        {/* Testimonials Carousel */}
+        {/* --- TESTIMONIALS ROW --- */}
         <div 
-            ref={scrollContainerRef}
-            className="flex gap-4 md:gap-6 overflow-x-auto pb-8 md:pb-12 px-2 snap-x snap-mandatory -mx-4 md:mx-0"
-            style={{ 
-              scrollbarWidth: 'none', 
-              msOverflowStyle: 'none',
-              scrollPaddingLeft: '1rem' 
-            }}
+          ref={scrollRef}
+          className="flex gap-6 md:gap-12 overflow-x-auto no-scrollbar snap-x snap-mandatory pb-10 px-2 scroll-pl-4 md:scroll-pl-0"
         >
-            {testimonials.map((item) => (
-              <div 
-                key={item.id} 
-                className="relative flex-shrink-0 w-[85vw] sm:w-[320px] md:w-[400px] snap-center group pl-4 md:pl-0 first:pl-4 md:first:pl-0 last:pr-4 md:last:pr-0"
-              >
-                {/* Card Container */}
-                <div className="h-full bg-white border border-slate-100 p-6 md:p-8 rounded-[2rem] shadow-xl shadow-slate-200/40 transition-all duration-300 hover:transform hover:-translate-y-2 hover:shadow-2xl hover:shadow-indigo-900/10 hover:border-indigo-100 flex flex-col">
-                  
-                  {/* Quote Icon */}
-                  <div className="mb-4 md:mb-6">
-                    <div className="w-10 h-10 md:w-12 md:h-12 bg-indigo-50 rounded-2xl flex items-center justify-center group-hover:bg-indigo-600 group-hover:text-white transition-colors duration-300 text-indigo-600">
-                      <Quote className="w-5 h-5 md:w-6 md:h-6 fill-current" />
-                    </div>
-                  </div>
+          {testimonials.map((item) => (
+            <div key={item.id} className="snap-start shrink-0 relative mt-16 md:mt-20">
+              
+              {/* Overlapping Top Graphics - Scaled for Mobile */}
+              <div className="absolute -top-12 md:-top-16 left-1/2 -translate-x-1/2 z-20 w-32 h-32 md:w-44 md:h-44">
+                 {/* Blue Border Frame */}
+                 <div className="absolute inset-0 border-[2px] md:border-[3px] border-[#2563EB] rounded-[2rem] md:rounded-[2.5rem] rotate-[-6deg]" />
+                 {/* Orange Solid Frame */}
+                 <div className="absolute inset-0 bg-[#F59E0B] rounded-[2rem] md:rounded-[2.5rem] rotate-[6deg]" />
+                 {/* Actual Image */}
+                 <div className="absolute inset-0 rounded-full border-[3px] md:border-4 border-white overflow-hidden z-10 shadow-xl bg-slate-100">
+                    <img src={item.image} alt={item.name} className="w-full h-full object-cover" />
+                 </div>
+              </div>
 
-                  {/* Text */}
-                  <p className="text-slate-600 text-base md:text-lg leading-relaxed italic mb-6 md:mb-8 flex-grow font-medium line-clamp-4 md:line-clamp-none">
+              {/* Main Testimonial Card */}
+              <div className="relative w-[290px] md:w-[480px] min-h-[380px] md:min-h-[400px] bg-white border-[2px] md:border-[3px] border-dashed border-[#F59E0B] rounded-[2.5rem] md:rounded-[3rem] p-6 md:p-10 pt-24 md:pt-32 flex flex-col items-center text-center shadow-2xl shadow-orange-50">
+                
+                {/* Quote Icon */}
+                <Quote className="w-8 h-8 md:w-10 md:h-10 text-[#F59E0B] mb-4 md:mb-6 opacity-20" fill="currentColor" />
+
+                <div className="flex-1">
+                  <p className="text-[#4A4A4A] text-sm md:text-lg font-bold leading-relaxed italic px-2">
                     "{item.text}"
                   </p>
-
-                  {/* Author Info */}
-                  <div className="flex items-center gap-3 md:gap-4 pt-4 md:pt-6 border-t border-slate-100">
-                    <div className="relative w-10 h-10 md:w-12 md:h-12 rounded-full overflow-hidden border-2 border-slate-100 group-hover:border-indigo-200 transition-colors shrink-0">
-                      <img
-                        src={item.image}
-                        alt={item.name}
-                        className="w-full h-full object-cover"
-                      />
-                    </div>
-                    <div className="min-w-0">
-                      <h4 className="text-slate-900 font-bold font-display text-sm md:text-base truncate">{item.name}</h4>
-                      <p className="text-indigo-600 text-xs md:text-sm font-medium truncate">{item.role}</p>
-                    </div>
-                    <div className="ml-auto flex gap-0.5">
-                      {[...Array(item.rating)].map((_, i) => (
-                        <Star key={i} className="w-3.5 h-3.5 md:w-4 md:h-4 text-amber-400 fill-amber-400" />
-                      ))}
-                    </div>
-                  </div>
-
                 </div>
-              </div>
-            ))}
-        </div>
 
+                {/* Author Name */}
+                <div className="mt-6 mb-4">
+                  <p className="text-[#1A1A1A] font-black text-lg md:text-xl uppercase tracking-tight">
+                    — {item.name}
+                  </p>
+                </div>
+
+                {/* Flag Pill - Bottom Right */}
+                <div className="absolute bottom-4 right-4 md:bottom-6 md:right-6 w-14 h-8 md:w-20 md:h-10 rounded-full border-2 border-[#E5E7EB] overflow-hidden shadow-md">
+                   <img src={item.flag} alt="country" className="w-full h-full object-cover" />
+                </div>
+
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
+
+      <style jsx global>{`
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+      `}</style>
     </section>
   );
 }

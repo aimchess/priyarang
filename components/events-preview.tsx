@@ -1,168 +1,168 @@
 "use client";
 
-import React from "react";
-import Link from "next/link";
-import { ChevronRight, Star, MessageCircle, ArrowUp } from "lucide-react";
+import React from 'react';
+import Image from 'next/image';
+import { motion } from 'framer-motion';
+import { Check, Star, Sparkles, Trophy } from 'lucide-react';
 
-// --- Course Data ---
 const courses = [
   {
-    title: "Beginner",
-    stars: 1,
-    topics: [
-      "Chess Board, Pieces and Notation",
-      "Opening principles",
-      "Principle of developments",
-      "Forks, Pins, Double Check, Skewer etc.",
-      "Checks and threats",
-      "King safety",
-      "Strategy (basics)",
-      "Stalemate",
-      "Fools Mate and Scholars Mate",
-    ],
+    title: "Pawn's First Step",
+    level: "Level 1",
+    image: "/pawn.png",
+    theme: {
+      bg: "bg-[#FFFFFF]",
+      text: "text-[#2563EB]",
+      btn: "bg-[#2563EB]",
+      btnShadow: "shadow-[0_6px_0_#1E40AF]",
+      accent: "bg-[#2563EB]/10",
+      border: "hover:border-[#2563EB]"
+    },
+    points: ["Introduction to Chess", "How pieces move", "Attack & Defense", "The Board Vision", "Fun Chess Rules"],
   },
   {
-    title: "Intermediate",
-    stars: 2,
-    topics: [
-      "Imagination in chess",
-      "Middlegame plans",
-      "Zugzwang ideas!",
-      "Opposition and Distant Opposition",
-      "Bishop vs Knight (Open and closed positions)",
-      "Learning from the mistake series",
-      "Playing Sessions with Deep Analysis",
-      "Smothered Mate, Boden’s Mate",
-    ],
+    title: "The Brave Knight",
+    level: "Level 2",
+    image: "/knigh1.png",
+    theme: {
+      bg: "bg-[#FFFFFF]",
+      text: "text-[#D97706]",
+      btn: "bg-[#F59E0B]",
+      btnShadow: "shadow-[0_6px_0_#B45309]",
+      accent: "bg-[#F59E0B]/10",
+      border: "hover:border-[#F59E0B]"
+    },
+    points: ["Smart Trading", "Safe vs Unsafe", "Tom & Jerry Games", "Protect your pieces", "Winning the Knight"],
   },
   {
-    title: "Advanced",
-    stars: 3,
-    topics: [
-      "Prophylaxis Thinking",
-      "Static and dynamic advantages and how to play with or against it!",
-      "Playing Against Different Openings",
-      "Opening Theory and Novelties",
-      "Endgame studies!",
-      "All sorts of pawn structure with modern theory!",
-      "Initiative and critical points",
-    ],
+    title: "The Rook's Castle",
+    level: "Level 3",
+    image: "/rukh.png",
+    theme: {
+      bg: "bg-[#FFFFFF]",
+      text: "text-[#16A34A]",
+      btn: "bg-[#10B981]",
+      btnShadow: "shadow-[0_6px_0_#047857]",
+      accent: "bg-[#10B981]/10",
+      border: "hover:border-[#10B981]"
+    },
+    points: ["Checkmate Puzzles", "The Ladder Mate", "Fork, Pin & Skewer", "Hidden Attacks", "Speed Puzzle Races"],
   },
+  {
+    title: "The Queen's Crown",
+    level: "Level 4",
+    image: "/queen.png",
+    theme: {
+      bg: "bg-[#FFFFFF]",
+      text: "text-[#7C3AED]",
+      btn: "bg-[#8B5CF6]",
+      btnShadow: "shadow-[0_6px_0_#6D28D9]",
+      accent: "bg-[#8B5CF6]/10",
+      border: "hover:border-[#8B5CF6]"
+    },
+    points: ["Avoiding Stalemate", "Pawn Promotion", "Castling Secrets", "Master Defense", "Win like a Pro"],
+  }
 ];
 
-export default function CoursesSection() {
-  
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
-
+export default function CourseSection() {
   return (
-    <section className="relative bg-white py-8 lg:py-12 font-sans overflow-hidden">
-      
-      {/* --- Floating Decorative Dot (Purple) --- */}
-
-      <div className="container mx-auto px-4 max-w-7xl relative z-10">
+    <section className="bg-[#F8FBFF] py-12 md:py-24 px-4 sm:px-6 font-sans overflow-hidden">
+      <div className="container mx-auto max-w-7xl">
         
-        {/* --- Header --- */}
-        <div className="mb-16">
-          <div className="inline-block px-5 py-1.5 rounded-full bg-[#EBE9FE] mb-4">
-            <span className="text-[#5C4EE5] font-semibold text-sm">Courses Fees</span>
-          </div>
-          <h2 className="text-3xl md:text-5xl font-extrabold text-[#0F172A]">
-            Explore Courses
+        {/* --- HEADER --- */}
+        <div className="text-center mb-12 md:mb-20">
+          <motion.div 
+            initial={{ opacity: 0, y: -10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="inline-flex items-center gap-2 bg-white border-2 border-slate-100 text-slate-600 px-4 md:px-5 py-2 rounded-full mb-4 md:mb-6 shadow-sm"
+          >
+            <Trophy size={16} className="text-[#F59E0B]" />
+            <span className="text-[9px] md:text-[10px] font-black uppercase tracking-[0.2em]">Our Learning Path</span>
+          </motion.div>
+          
+          <h2 className="text-3xl md:text-5xl font-[1000] text-slate-900 leading-tight md:leading-none">
+            Choose Your <span className="text-[#2563EB]">Level</span>
+            <span className="text-[#F59E0B]">!</span>
           </h2>
+          <p className="text-slate-500 font-bold mt-4 md:mt-6 text-base md:text-lg max-w-2xl mx-auto">
+            From first moves to grandmaster strategies, we make chess the most fun game on the planet!
+          </p>
         </div>
 
-        {/* --- Cards Grid --- */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {/* --- COURSE CARDS --- */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
           {courses.map((course, idx) => (
-            <div 
-              key={idx} 
-              className="relative bg-white rounded-[20px] border border-gray-200 p-8 shadow-sm hover:shadow-xl transition-shadow duration-300 flex flex-col"
+            <motion.div
+              key={idx}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: idx * 0.1 }}
+              whileHover={{ y: -12 }}
+              className={`flex flex-col h-full bg-white rounded-[2.5rem] md:rounded-[3rem] p-6 md:p-8 border-b-[8px] md:border-b-[10px] border-r-[3px] md:border-r-[4px] border-slate-200 ${course.theme.border} transition-all duration-300 relative group`}
             >
-              
-              {/* --- Floating Stars --- */}
-              <div className="absolute -top-6 left-8 flex gap-1">
-                {[...Array(course.stars)].map((_, i) => (
-                  <div key={i} className="relative">
-                     {/* SVG Star Shape matching the yellow icon style */}
-                     <svg 
-                       width="50" 
-                       height="50" 
-                       viewBox="0 0 50 50" 
-                       fill="none" 
-                       className={`drop-shadow-md transform ${i % 2 === 0 ? '-rotate-6' : 'rotate-12'}`}
-                     >
-                        <path 
-                          d="M25 2 L32 17 L48 19 L36 30 L39 46 L25 38 L11 46 L14 30 L2 19 L18 17 Z" 
-                          fill="#FFC107" 
-                          stroke="none"
-                        />
-                     </svg>
-                  </div>
-                ))}
+              {/* Level Badge */}
+              <div className={`absolute top-4 right-4 md:top-6 md:right-6 ${course.theme.btn} text-white text-[9px] md:text-[10px] font-black px-3 md:px-4 py-1.5 rounded-full shadow-lg z-10 uppercase tracking-widest`}>
+                {course.level}
               </div>
 
-              {/* --- Card Content --- */}
-              <div className="mt-6 flex-grow">
-                <h3 className="text-2xl text-gray-500 font-medium mb-8">
+              {/* Piece Background Circle & Image */}
+              <div className={`h-40 md:h-48 flex items-center justify-center mb-6 md:mb-8 ${course.theme.bg} rounded-[2rem] md:rounded-[2.5rem] relative overflow-hidden`}>
+                <div className="absolute inset-0 opacity-20 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-white via-transparent to-transparent" />
+                <div className="relative w-40 h-40 md:w-56 md:h-56 group-hover:scale-110 group-hover:rotate-3 transition-transform duration-500">
+                    <Image 
+                      src={course.image} 
+                      alt={course.title}
+                      fill
+                      className="object-contain"
+                    />
+                </div>
+              </div>
+
+              {/* Content Area */}
+              <div className="flex flex-col flex-grow">
+                <h3 className="text-xl md:text-2xl font-black text-slate-900 leading-[1.1] mb-4 md:mb-6 min-h-[auto] md:min-h-[3.5rem]">
                   {course.title}
                 </h3>
-
-                <ul className="space-y-5">
-                  {course.topics.map((topic, i) => (
-                    <li key={i} className="flex items-start gap-4">
-                      {/* Yellow Circle Arrow Icon */}
-                      <div className="flex-shrink-0 w-8 h-8 rounded-full bg-[#FFC107] flex items-center justify-center mt-0.5 shadow-sm">
-                        <ChevronRight className="w-4 h-4 text-[#0F172A] stroke-[3]" />
+                
+                <ul className="space-y-3 md:space-y-4 mb-6 md:mb-8 flex-grow">
+                  {course.points.map((point, pIdx) => (
+                    <li key={pIdx} className="flex items-start gap-3">
+                      <div className={`mt-1 w-5 h-5 ${course.theme.accent} rounded-full flex items-center justify-center shrink-0`}>
+                        <Check size={10} className={`${course.theme.text} stroke-[4px]`} />
                       </div>
-                      {/* Topic Text */}
-                      <span className="text-[#505D6F] text-[15px] leading-relaxed font-normal">
-                        {topic}
+                      <span className="text-slate-600 text-sm font-bold leading-tight">
+                        {point}
                       </span>
                     </li>
                   ))}
                 </ul>
-              </div>
 
-              {/* --- Action Button (Bottom) --- */}
-              <div className="mt-10">
-                <Link href="https://wa.me/+918130627389" target="_blank">
-                    <button className="w-full bg-[#5C4EE5] cursor-pointer  hover:bg-[#4a3ec2] text-white font-bold py-3.5 px-6 rounded-lg transition-colors shadow-lg shadow-indigo-100">
-                    Register Now
-                    </button>
-                </Link>
+                {/* Themed Button */}
+                <button className={`w-full flex items-center justify-center gap-2 py-3.5 md:py-4 ${course.theme.btn} text-white rounded-2xl font-black text-[10px] md:text-xs uppercase tracking-widest ${course.theme.btnShadow} hover:shadow-[0_2px_0_#00000020] hover:translate-y-[4px] active:shadow-none transition-all`}>
+                  Start Training
+                  <Sparkles size={14} />
+                </button>
               </div>
-
-            </div>
+            </motion.div>
           ))}
         </div>
 
+        {/* --- TRUST FOOTER --- */}
+        <div className="mt-16 md:mt-24 flex flex-wrap justify-center gap-4 md:gap-12">
+            {[
+                { icon: "🏆", label: "FIDE Certified", color: "bg-amber-50 text-amber-600" },
+                { icon: "🌍", label: "50+ Countries", color: "bg-blue-50 text-blue-600" },
+                { icon: "👨‍👩‍👧", label: "10k+ Families", color: "bg-purple-50 text-purple-600" }
+            ].map((item, i) => (
+                <div key={i} className="flex items-center gap-2 md:gap-3 bg-white px-4 md:px-6 py-2.5 md:py-3 rounded-xl md:rounded-2xl border-2 border-slate-50 shadow-sm">
+                    <span className="text-xl md:text-2xl">{item.icon}</span>
+                    <span className="text-slate-900 font-black text-[9px] md:text-xs uppercase tracking-widest">{item.label}</span>
+                </div>
+            ))}
+        </div>
       </div>
-
-      {/* --- FIXED FLOATING BUTTONS --- */}
-
-      {/* WhatsApp Chat (Bottom Left) */}
-      {/* <div className="fixed bottom-6 left-6 z-50">
-        <a 
-          href="https://wa.me/123456789" 
-          target="_blank" 
-          rel="noopener noreferrer"
-          className="bg-[#25D366] hover:bg-[#20b858] text-white px-5 py-2.5 rounded-full shadow-lg flex items-center gap-2 font-semibold transition-transform hover:scale-105"
-        >
-          <MessageCircle className="w-5 h-5 fill-white" />
-          <span>Chat with us</span>
-        </a>
-      </div> */}
-
-      {/* Scroll to Top (Bottom Right) */}
-      <button 
-        onClick={scrollToTop}
-        className="fixed bottom-6 right-6 z-50 w-10 h-10 bg-[#5C4EE5] hover:bg-[#4a3ec2] rounded-full flex items-center justify-center shadow-lg transition-transform hover:-translate-y-1"
-      >
-        <ArrowUp className="w-5 h-5 text-white" strokeWidth={2.5} />
-      </button>
-
     </section>
   );
 }

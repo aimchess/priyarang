@@ -57,8 +57,8 @@
 //                 {/* Logo Image */}
 //                 <div className="relative w-full h-full rounded-full bg-white p-0.5 shadow-xl overflow-hidden border border-white/50 z-10">
 //                   <img
-//                     src="https:// checkmatesenseiacademy.com /images/logo-digital.png"
-//                     alt=" Checkmate Sensei "
+//                     src="https:// priyarangacademy.com /images/logo-digital.png"
+//                     alt=" PriyaRang "
 //                     className="w-full h-full object-cover"
 //                   />
 //                 </div>
@@ -67,7 +67,7 @@
 //               {/* Logo Text */}
 //               <div className="hidden sm:block">
 //                 <h1 className="text-2xl font-black tracking-tight bg-gradient-to-r from-purple-700 via-pink-600 to-orange-600 bg-clip-text text-transparent group-hover:from-purple-500 group-hover:to-orange-500 transition-all duration-500">
-//                    Checkmate Sensei 
+//                    PriyaRang 
 //                 </h1>
 //               </div>
 //             </a>

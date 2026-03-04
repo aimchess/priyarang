@@ -1,14 +1,18 @@
-"use client"
-import React, { useState } from 'react';
+"use client";
+
+import React, { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { 
-  CameraIcon, 
-  TrophyIcon, 
-  UsersIcon, 
-  BookOpenIcon, 
-  XIcon, 
-  ChevronLeftIcon, 
-  ChevronRightIcon 
-} from './BannerIcon';
+  Trophy, 
+  Star, 
+  BookOpen, 
+  X, 
+  ChevronLeft, 
+  ChevronRight,
+  Maximize2,
+  Calendar,
+  LayoutGrid
+} from 'lucide-react';
 
 interface GalleryImage {
   id: number;
@@ -17,374 +21,185 @@ interface GalleryImage {
   category: string;
   title: string;
   description: string;
-  span?: string; // CSS class for grid spanning
+  span?: string;
 }
 
 const categories = [
-  { id: "all", name: "All Moments", icon: CameraIcon },
-  { id: "tournaments", name: "Tournaments", icon: TrophyIcon },
-  { id: "certificate", name: "Certificates", icon: UsersIcon },
-  { id: "events", name: "Events", icon: BookOpenIcon },
+  { id: "all", name: "All Moments", icon: LayoutGrid },
+  { id: "tournaments", name: "Tournaments", icon: Trophy },
+  { id: "certificate", name: "Certificates", icon: Star },
+  { id: "events", name: "Events", icon: BookOpen },
 ];
 
 const galleryImages: GalleryImage[] = [
-  {
-    id: 1,
-    src: "/gallery1.jpeg",
-    alt: "Chess Tournament 2024",
-    category: "tournaments",
-    title: "Championship",
-    description: "Students competing in the annual championship finals.",
-    span: "md:col-span-2 md:row-span-2"
-  },
-  {
-    id: 2,
-    src: "/gallery2.jpeg",
-    alt: "Beginner Chess Class",
-    category: "events",
-    title: "Young Minds",
-    description: "Beginners learning their first moves.",
-    span: "md:col-span-1 md:row-span-1"
-  },
-  {
-    id: 3,
-    src: "/gallery3.jpeg",
-    alt: "Fide Arbiter",
-    category: "certificate",
-    title: "Young Champions",
-    description: "Official certification ceremony.",
-    span: "md:col-span-1 md:row-span-2"
-  },
-  {
-    id: 4,
-    src: "/gallery4.jpeg",
-    alt: "Chess Workshop",
-    category: "events",
-    title: "Strategy Winners",
-    description: "Deep dive into grandmaster tactics.",
-    span: "md:col-span-1 md:row-span-1"
-  },
-  {
-    id: 5,
-    src: "/gallery5.jpeg",
-    alt: "Award Ceremony",
-    category: "certificate",
-    title: "Award Ceremony",
-    description: "Awarding the champions.",
-    span: "md:col-span-2 md:row-span-1"
-  },
-  {
-    id: 6,
-    src: "/gallery6.jpeg",
-    alt: "Tournament Hall",
-    category: "tournaments",
-    title: "Winning Finals",
-    description: "The intense atmosphere of the tournaments.",
-    span: "md:col-span-1 md:row-span-1"
-  },
-  {
-    id: 7,
-    src: "/gallery7.jpeg",
-    alt: "Trophy",
-    category: "tournaments",
-    title: "Victory",
-    description: "Taking home the gold.",
-    span: "md:col-span-1 md:row-span-1"
-  },
-  {
-    id: 8,
-    src: "/gallery8.jpeg",
-    alt: "Trophy",
-    category: "tournaments",
-    title: "Victory",
-    description: "Taking home the gold.",
-    span: "md:col-span-1 md:row-span-1"
-  },
-
-  {
-    id: 9,
-    src: "/9.jpeg",
-    alt: "Trophy",
-    category: "tournaments",
-    title: "Champion Minds",
-    description: "Making great moves.",
-    span: "md:col-span-1 md:row-span-1"
-  },
-  {
-    id: 10,
-    src: "/gallery10.jpeg",
-    alt: "Trophy",
-    category: "tournaments",
-    title: "Mentorship results",
-    description: "Winning at every level.",
-    span: "md:col-span-1 md:row-span-1"
-  },
-
-  {
-    id: 11,
-    src: "/gallery11.jpeg",
-    alt: "Trophy",
-    category: "tournaments",
-    title: "Future masters",
-    description: "Masters in the making.",
-    span: "md:col-span-1 md:row-span-1"
-  },
-  {
-    id: 12,
-    src: "/gallery12.jpeg",
-    alt: "Trophy",
-    category: "tournaments",
-    title: "Triumph",
-    description: "Winning at every level.",
-    span: "md:col-span-1 md:row-span-1"
-  },
-  {
-    id: 13,
-    src: "/gallery13.jpeg",
-    alt: "Trophy",
-    category: "tournaments",
-    title: "Young Champions",
-    description: "Frist steps.",
-    span: "md:col-span-1 md:row-span-1"
-  },
-  {
-    id: 14,
-    src: "/gallery14.jpeg",
-    alt: "Trophy",
-    category: "tournaments",
-    title: "Awards",
-    description: "Winning at every level.",
-    span: "md:col-span-1 md:row-span-1"
-  },
-  {
-    id: 15,
-    src: "/gallery15.jpeg",
-    alt: "Trophy",
-    category: "tournaments",
-    title: "Focussed Minds",
-    description: "Future champions.",
-    span: "md:col-span-1 md:row-span-1"
-  },
-  {
-    id: 16,
-    src: "/gallery16.jpeg",
-    alt: "Trophy",
-    category: "tournaments",
-    title: "Award Ceremony",
-    description: "Making the difference.",
-    span: "md:col-span-1 md:row-span-1"
-  },
-  {
-    id: 17,
-    src: "/gallery17.jpeg",
-    alt: "Trophy",
-    category: "tournaments",
-    title: "Victory",
-    description: "Taking home the gold.",
-    span: "md:col-span-1 md:row-span-1"
-  },
-  {
-    id: 18,
-    src: "/gallery19.jpeg",
-    alt: "Trophy",
-    category: "tournaments",
-    title: "Academy Pride",
-    description: "Guiding the students.",
-    span: "md:col-span-1 md:row-span-1"
-  },
-  {
-    id: 19,
-    src: "/gallery18.jpeg",
-    alt: "Trophy",
-    category: "tournaments",
-    title: "Awarded",
-    description: "Winning with the moves.",
-    span: "md:col-span-1 md:row-span-1"
-  },
-  {
-    id: 20,
-    src: "/gallery20.jpeg",
-    alt: "Trophy",
-    category: "tournaments",
-    title: "Winner",
-    description: "Enhancing the bars.",
-    span: "md:col-span-1 md:row-span-1"
-  },
-
-
+  { id: 1, src: "/gallery1.jpeg", alt: "Chess Tournament 2024", category: "tournaments", title: "Championship Finals", description: "Students competing in the annual championship finals.", span: "md:col-span-2 md:row-span-2" },
+  { id: 2, src: "/gallery2.jpeg", alt: "Beginner Chess Class", category: "events", title: "Young Minds", description: "Beginners learning their first moves.", span: "md:col-span-1 md:row-span-1" },
+  { id: 3, src: "/gallery3.jpeg", alt: "Fide Arbiter", category: "certificate", title: "Official Certification", description: "Official certification ceremony with international arbiters.", span: "md:col-span-1 md:row-span-2" },
+  { id: 4, src: "/gallery4.jpeg", alt: "Chess Workshop", category: "events", title: "Strategy Session", description: "Deep dive into grandmaster tactics.", span: "md:col-span-1 md:row-span-1" },
+  { id: 5, src: "/gallery5.jpeg", alt: "Award Ceremony", category: "certificate", title: "Victory Parade", description: "Awarding the top performers of the season.", span: "md:col-span-2 md:row-span-1" },
+  { id: 6, src: "/gallery6.jpeg", alt: "Tournament Hall", category: "tournaments", title: "Intense Battles", description: "The atmosphere of the tournaments.", span: "md:col-span-1 md:row-span-1" },
+  { id: 7, src: "/gallery7.jpeg", alt: "Trophy", category: "tournaments", title: "The Gold Standard", description: "Taking home the prestigious gold trophy.", span: "md:col-span-1 md:row-span-1" },
+  { id: 8, src: "/gallery8.jpeg", alt: "Trophy", category: "tournaments", title: "Podium Finish", description: "Celebrating consistent tournament success.", span: "md:col-span-1 md:row-span-1" },
 ];
 
-const GallerySection: React.FC = () => {
+export default function GallerySection() {
   const [selectedCategory, setSelectedCategory] = useState("all");
   const [selectedImage, setSelectedImage] = useState<GalleryImage | null>(null);
+
+  useEffect(() => {
+    if (selectedImage) document.body.style.overflow = 'hidden';
+    else document.body.style.overflow = 'unset';
+  }, [selectedImage]);
 
   const filteredImages = selectedCategory === "all" 
     ? galleryImages 
     : galleryImages.filter(img => img.category === selectedCategory);
 
-  // Handlers for Lightbox
-  const openLightbox = (image: GalleryImage) => setSelectedImage(image);
-  const closeLightbox = () => setSelectedImage(null);
-  
   const navigateImage = (direction: 'next' | 'prev', e: React.MouseEvent) => {
     e.stopPropagation();
     if (!selectedImage) return;
-    
-    // Find index in the CURRENT filtered list
     const currentIndex = filteredImages.findIndex(img => img.id === selectedImage.id);
-    if (currentIndex === -1) return;
-
-    let newIndex;
-    if (direction === 'next') {
-      newIndex = (currentIndex + 1) % filteredImages.length;
-    } else {
-      newIndex = (currentIndex - 1 + filteredImages.length) % filteredImages.length;
-    }
+    let newIndex = direction === 'next' 
+      ? (currentIndex + 1) % filteredImages.length 
+      : (currentIndex - 1 + filteredImages.length) % filteredImages.length;
     setSelectedImage(filteredImages[newIndex]);
   };
 
   return (
-    <section className="py-24 bg-gradient-to-b from-gray-50 to-white relative">
-      <div className="container mx-auto px-4 md:px-8">
+    <section className="py-12 md:py-24 bg-slate-50 font-sans overflow-hidden">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-12 max-w-7xl">
         
         {/* --- Header & Filter --- */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
-          <div className="text-center md:text-left">
-            <h2 className="text-4xl md:text-5xl font-extrabold text-[#1a1a4b] mb-4">
-              Captured <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-500 to-blue-500">Moments</span>
-            </h2>
-            <p className="text-gray-500 text-lg">
-              A glimpse into our academy's journey and victories.
-            </p>
-          </div>
-
-          {/* Categories Tabs */}
-          <div className="flex flex-wrap justify-center md:justify-end gap-2 bg-white p-2 rounded-2xl shadow-sm border border-gray-100">
+        <div className="flex flex-col items-center mb-10 md:mb-16 space-y-6 md:space-y-8">
+          <div className="flex flex-wrap justify-center gap-2 md:gap-3">
             {categories.map((cat) => (
               <button
                 key={cat.id}
                 onClick={() => setSelectedCategory(cat.id)}
-                className={`flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold transition-all duration-300 ${
-                  selectedCategory === cat.id
-                    ? "bg-[#1a1a4b] text-white shadow-md transform scale-105"
-                    : "bg-transparent text-gray-500 hover:bg-gray-50"
+                className={`flex items-center gap-2 px-4 md:px-6 py-2 md:py-2.5 rounded-full text-[10px] md:text-xs font-[900] uppercase tracking-widest transition-all ${
+                  selectedCategory === cat.id 
+                  ? "bg-[#2563EB] text-white shadow-lg shadow-blue-200" 
+                  : "bg-white text-slate-500 hover:bg-slate-100 border border-slate-200"
                 }`}
               >
-                <cat.icon className="w-4 h-4" />
-                {cat.name}
+                <cat.icon className="w-3.5 h-3.5 md:w-4 md:h-4" />
+                <span className={selectedCategory === cat.id ? "block" : "hidden sm:block"}>{cat.name}</span>
+                {selectedCategory !== cat.id && <span className="sm:hidden">{cat.name.split(' ')[0]}</span>}
               </button>
             ))}
           </div>
         </div>
 
-        {/* --- Masonry / Bento Grid --- */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 auto-rows-[200px] md:auto-rows-[250px]">
-          {filteredImages.map((image, idx) => (
-            <div 
-              key={image.id}
-              className={`group relative rounded-3xl overflow-hidden cursor-pointer shadow-sm hover:shadow-xl transition-all duration-500 ${selectedCategory === 'all' ? image.span : 'col-span-1 row-span-1'}`}
-              onClick={() => openLightbox(image)}
-            >
-              {/* Image */}
-              <img 
-                src={image.src} 
-                alt={image.alt} 
-                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-              />
+        {/* --- Bento Grid --- */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 auto-rows-[240px] md:auto-rows-[280px]">
+          <AnimatePresence mode="popLayout">
+            {filteredImages.map((image) => (
+              <motion.div 
+                layout
+                key={image.id}
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.9 }}
+                className={`group relative rounded-[1.5rem] md:rounded-[2rem] overflow-hidden cursor-pointer bg-white shadow-xl shadow-slate-200/50 ${selectedCategory === 'all' ? image.span : 'col-span-1 row-span-1'}`}
+                onClick={() => setSelectedImage(image)}
+              >
+                <img 
+                  src={image.src} 
+                  alt={image.alt} 
+                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                />
 
-              {/* Gradient Overlay */}
-              <div className="absolute inset-0 bg-gradient-to-t from-[#1a1a4b]/90 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
-                 <span className="text-xs font-bold text-yellow-400 uppercase tracking-wider mb-1">{categories.find(c => c.id === image.category)?.name}</span>
-                 <h3 className="text-white text-xl font-bold leading-tight">{image.title}</h3>
-                 <p className="text-gray-300 text-sm mt-1 opacity-0 group-hover:opacity-100 translate-y-4 group-hover:translate-y-0 transition-all duration-500 delay-75">
-                   {image.description}
-                 </p>
-              </div>
-
-              {/* Icon Decoration (Top Right) */}
-              <div className="absolute top-4 right-4 w-8 h-8 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300 transform translate-y-[-10px] group-hover:translate-y-0">
-                 <CameraIcon className="w-4 h-4" />
-              </div>
-            </div>
-          ))}
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/20 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-300 flex flex-col justify-end p-6 md:p-8">
+                   <div className="flex items-center gap-2 mb-2">
+                     <span className="bg-[#F59E0B] text-white text-[8px] md:text-[9px] font-black px-2 py-0.5 rounded uppercase tracking-widest">
+                        {image.category}
+                     </span>
+                   </div>
+                   <h3 className="text-white text-lg md:text-xl font-[900] uppercase italic tracking-tighter leading-none">
+                     {image.title}
+                   </h3>
+                   <div className="mt-3 md:mt-4 flex items-center justify-between">
+                      <p className="text-white/70 text-[9px] md:text-[10px] font-bold uppercase tracking-widest">Academy Archives</p>
+                      <Maximize2 className="w-4 h-4 text-[#F59E0B]" />
+                   </div>
+                </div>
+              </motion.div>
+            ))}
+          </AnimatePresence>
         </div>
-
-        {/* --- Empty State --- */}
-        {filteredImages.length === 0 && (
-          <div className="text-center py-20">
-             <p className="text-gray-400 text-lg">No photos found in this category.</p>
-          </div>
-        )}
-
       </div>
 
-      {/* --- Lightbox Modal --- */}
-      {selectedImage && (
-        <div 
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#1a1a4b]/95 backdrop-blur-sm p-4 animate-in fade-in duration-200"
-          onClick={closeLightbox}
-        >
-          {/* Close Button */}
-          <button 
-            onClick={closeLightbox}
-            className="absolute top-6 right-6 text-white/50 hover:text-white transition-colors p-2 rounded-full hover:bg-white/10"
+      {/* --- Responsive Lightbox Modal --- */}
+      <AnimatePresence>
+        {selectedImage && (
+          <motion.div 
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/98 backdrop-blur-xl p-4 md:p-6"
+            onClick={() => setSelectedImage(null)}
           >
-            <XIcon className="w-8 h-8" />
-          </button>
+            {/* Close Button */}
+            <button 
+              className="absolute top-4 right-4 md:top-8 md:right-8 text-white hover:text-[#F59E0B] transition-colors z-[110]"
+              onClick={() => setSelectedImage(null)}
+            >
+              <X className="w-7 h-7 md:w-8 md:h-8" />
+            </button>
 
-          {/* Navigation - Prev */}
-          <button 
-            className="absolute left-4 md:left-8 top-1/2 -translate-y-1/2 text-white/50 hover:text-white p-2 rounded-full hover:bg-white/10 transition-all"
-            onClick={(e) => navigateImage('prev', e)}
-          >
-            <ChevronLeftIcon className="w-10 h-10" />
-          </button>
+            {/* Nav Arrows */}
+            <button 
+              onClick={(e) => navigateImage('prev', e)} 
+              className="hidden sm:flex absolute left-4 md:left-6 top-1/2 -translate-y-1/2 text-white/50 hover:text-white transition-all bg-white/5 p-3 md:p-4 rounded-full border border-white/10"
+            >
+              <ChevronLeft className="w-6 h-6 md:w-8 md:h-8" strokeWidth={3} />
+            </button>
+            <button 
+              onClick={(e) => navigateImage('next', e)} 
+              className="hidden sm:flex absolute right-4 md:right-6 top-1/2 -translate-y-1/2 text-white/50 hover:text-white transition-all bg-white/5 p-3 md:p-4 rounded-full border border-white/10"
+            >
+              <ChevronRight className="w-6 h-6 md:w-8 md:h-8" strokeWidth={3} />
+            </button>
 
-          {/* Navigation - Next */}
-          <button 
-            className="absolute right-4 md:right-8 top-1/2 -translate-y-1/2 text-white/50 hover:text-white p-2 rounded-full hover:bg-white/10 transition-all"
-            onClick={(e) => navigateImage('next', e)}
-          >
-             <ChevronRightIcon className="w-10 h-10" />
-          </button>
-
-          {/* Main Content */}
-          <div 
-            className="bg-white rounded-3xl overflow-hidden shadow-2xl max-w-5xl w-full max-h-[85vh] flex flex-col md:flex-row"
-            onClick={(e) => e.stopPropagation()}
-          >
-            {/* Image Side */}
-            <div className="w-full md:w-3/4 bg-black flex items-center justify-center relative">
-               <img 
-                 src={selectedImage.src} 
-                 alt={selectedImage.alt} 
-                 className="max-h-[50vh] md:max-h-[85vh] w-full object-contain"
-               />
-            </div>
-
-            {/* Details Side */}
-            <div className="w-full md:w-1/4 p-8 bg-white flex flex-col justify-center">
-              <span className="inline-block px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-xs font-bold uppercase tracking-wide self-start mb-4">
-                {categories.find(c => c.id === selectedImage.category)?.name}
-              </span>
-              <h3 className="text-2xl md:text-3xl font-extrabold text-[#1a1a4b] mb-4">
-                {selectedImage.title}
-              </h3>
-              <p className="text-gray-600 leading-relaxed">
-                {selectedImage.description}
-              </p>
-              
-              <div className="mt-8 pt-8 border-t border-gray-100 text-sm text-gray-400 flex items-center gap-2">
-                 <CameraIcon className="w-4 h-4" />
-                 <span> Checkmate Sensei  Academy</span>
+            {/* Content Card */}
+            <motion.div 
+              initial={{ scale: 0.95, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              className="bg-white rounded-[2rem] md:rounded-[3rem] overflow-hidden shadow-2xl max-w-6xl w-full max-h-[90vh] md:max-h-[85vh] flex flex-col md:flex-row overflow-y-auto no-scrollbar"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="w-full md:w-2/3 bg-slate-100 flex items-center justify-center overflow-hidden h-64 sm:h-80 md:h-auto shrink-0">
+                 <img src={selectedImage.src} alt={selectedImage.alt} className="w-full h-full object-cover" />
               </div>
-            </div>
-          </div>
-        </div>
-      )}
 
+              <div className="w-full md:w-1/3 p-6 sm:p-8 md:p-12 flex flex-col justify-center">
+                <div className="flex items-center gap-3 mb-4 md:mb-6">
+                  <span className="w-6 md:w-8 h-1 bg-[#2563EB]"></span>
+                  <span className="text-[10px] md:text-xs font-[1000] text-[#2563EB] uppercase tracking-widest">
+                    {selectedImage.category}
+                  </span>
+                </div>
+                <h3 className="text-2xl sm:text-3xl md:text-4xl font-[1000] text-slate-900 uppercase italic leading-[1] md:leading-[0.9] mb-4 md:mb-6 tracking-tighter">
+                  {selectedImage.title}
+                </h3>
+                <p className="text-slate-500 font-bold text-sm md:text-base leading-relaxed mb-6 md:mb-10">
+                  {selectedImage.description}
+                </p>
+                
+                <div className="pt-6 md:pt-8 border-t border-slate-100 flex items-center gap-4">
+                   <div className="w-10 h-10 md:w-12 md:h-12 bg-slate-50 text-[#F59E0B] rounded-xl md:rounded-2xl flex items-center justify-center">
+                      <Calendar className="w-5 h-5 md:w-6 md:h-6" />
+                   </div>
+                   <div>
+                     <p className="text-[8px] md:text-[10px] font-black uppercase tracking-widest text-slate-400 leading-none mb-1">Established</p>
+                     <p className="text-xs md:text-sm font-bold text-slate-900">Priyarang 2026</p>
+                   </div>
+                </div>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
-};
-
-export default GallerySection;
+}

@@ -1,168 +1,161 @@
 "use client";
 
 import React, { useState } from "react";
-import Image from "next/image";
 import { 
-  ChevronRight, 
-  MessageCircle, 
-  ChevronDown 
+  Plus, 
+  Minus,
+  HelpCircle,
+  Trophy,
+  MessageCircle,
+  Sparkles
 } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
 
-// --- FAQ Data ---
 const faqData = [
   {
-    question: "Why online chess is better?",
-    answer:
-      "Online chess offers accessibility from anywhere, flexibility in scheduling, instant analysis tools, and the ability to play against opponents globally without travel costs.",
+    question: "Why online chess is better for kids?",
+    answer: "Online chess offers instant game analysis, access to global tournaments from home, and interactive tools like digital puzzle races that keep kids engaged far longer than traditional boards.",
   },
   {
     question: "What is the right age to start?",
-    answer:
-      "5 to 7 years old is considered the ideal age to start. Chess helps young children develop concentration, pattern recognition, and patience early in their development.",
+    answer: "At Priyarang, we find 5 to 7 years old is the perfect 'golden age'. This is when children develop the cognitive ability to understand patterns while being young enough to build lifelong focus.",
   },
   {
-    question: "Why Checkmate Sensei Academy?",
-    answer:
-      "We offer FIDE-rated trainers, a structured curriculum, regular tournaments, and a fun, interactive learning environment tailored specifically for children.",
+    question: "Why Priyarang Chess Academy?",
+    answer: "We don't just teach moves; we follow a world-class curriculum with FIDE-rated masters, weekly internal leagues, and a fun-based approach that makes strategy feel like a game.",
   },
   {
     question: "Do we get a completion certificate?",
-    answer:
-      "Yes, every student receives a certificate of completion upon finishing their specific level and passing the assessment.",
+    answer: "Absolutely. Every student receives an official Priyarang Academy Certificate upon completing their level and passing the graduation assessment.",
   },
 ];
 
-export default function FaqSection() {
+export default function PriyarangFaqSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
-  const toggleAccordion = (index: number) => {
-    setOpenIndex(openIndex === index ? null : index);
-  };
-
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
-
   return (
-    <section className="relative min-h-screen bg-white py-12 lg:py-24 font-sans overflow-hidden">
+    <section className="relative py-16 md:py-24 bg-[#F8FBFF] font-sans overflow-hidden">
       
-      {/* --- Abstract Floating Dot (Top Center) --- */}
-      <div className="absolute top-4 left-1/2 -translate-x-1/2 w-3 h-3 bg-[#5C4EE5] rounded-full opacity-80" />
+      {/* --- GHOST BACKGROUND TEXT (Hidden on mobile) --- */}
+      <div className="hidden lg:block absolute top-1/2 left-10 -translate-y-1/2 text-[15rem] font-[1000] text-blue-600/5 leading-none select-none -z-10 tracking-tighter uppercase italic">
+        HELP
+      </div>
 
-      <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-7xl">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-12 max-w-7xl relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           
-          {/* --- LEFT COLUMN: FAQ Content --- */}
-          {/* Mobile: Order 2 (Bottom), Desktop: Order 1 (Left) */}
-          <div className="order-2 lg:order-1">
-            
-            {/* Badge */}
-            <div className="inline-block px-4 py-1.5 rounded-full bg-[#F3F0FF] mb-4 lg:mb-6">
-              <span className="text-[#5C4EE5] font-semibold text-xs md:text-sm uppercase tracking-wider">FAQ's</span>
+          {/* --- LEFT COLUMN: FAQ CONTENT --- */}
+          <div className="lg:col-span-7 order-1">
+            <div className="space-y-4 mb-10 md:mb-12 text-center lg:text-left">
+              <div className="inline-flex items-center gap-2 bg-[#EBF2FF] px-4 py-2 rounded-full border border-blue-100 shadow-sm">
+                <HelpCircle size={16} className="text-[#2563EB]" />
+                <span className="text-[#2563EB] font-black text-[10px] md:text-xs uppercase tracking-[0.2em]">
+                  Academy Support
+                </span>
+              </div>
+              <h2 className="text-3xl md:text-5xl lg:text-6xl font-[1000] text-slate-900 leading-none tracking-tighter uppercase">
+                Got <span className="text-[#F59E0B]">Questions</span>
+                <span className="text-[#2563EB]">?</span>
+              </h2>
             </div>
 
-            {/* Title */}
-            <h2 className="text-3xl md:text-4xl font-extrabold text-[#0F172A] mb-8 lg:mb-10 leading-tight">
-              Frequently Asked <br className="hidden md:block"/> Questions
-            </h2>
-
-            {/* Accordion Items */}
-            <div className="space-y-3 lg:space-y-4">
+            <div className="space-y-4 md:space-y-5">
               {faqData.map((item, index) => (
                 <div 
-                  key={index} 
-                  className="bg-[#F8F9FA] rounded-xl lg:rounded-2xl overflow-hidden transition-all duration-300 border border-transparent hover:border-gray-200"
+                  key={index}
+                  className={`group rounded-[2rem] md:rounded-[2.5rem] overflow-hidden transition-all duration-300 border-b-[4px] md:border-b-[6px] ${
+                    openIndex === index 
+                    ? 'bg-[#2563EB] border-blue-800 shadow-xl' 
+                    : 'bg-[#F59E0B] border-[#b45309] shadow-lg'
+                  }`}
                 >
                   <button
-                    onClick={() => toggleAccordion(index)}
-                    className="w-full flex items-center justify-between p-4 md:p-6 text-left focus:outline-none group select-none"
+                    onClick={() => setOpenIndex(openIndex === index ? null : index)}
+                    className="w-full flex items-center justify-between p-5 md:p-8 text-left"
                   >
-                    <span className={`text-[#0F172A] font-bold text-sm md:text-lg pr-4 transition-colors ${openIndex === index ? 'text-[#5C4EE5]' : ''}`}>
+                    <span className="font-black uppercase text-base md:text-xl pr-4 tracking-tight leading-tight text-white drop-shadow-sm">
                       {item.question}
                     </span>
-                    <div className={`flex-shrink-0 w-6 h-6 rounded-full flex items-center justify-center transition-transform duration-300 bg-white shadow-sm ${openIndex === index ? 'rotate-90 bg-[#5C4EE5] text-white' : 'rotate-0 text-[#0F172A]'}`}>
-                      <ChevronRight className="w-4 h-4 md:w-5 md:h-5" strokeWidth={3} />
+                    
+                    {/* Arcade Style Toggle Button */}
+                    <div className="shrink-0 w-10 h-10 md:w-12 md:h-12 rounded-xl md:rounded-2xl bg-white flex items-center justify-center transition-all shadow-md group-active:scale-90">
+                      {openIndex === index 
+                        ? <Minus className="w-5 h-5 md:w-6 md:h-6 text-[#2563EB]" strokeWidth={4} /> 
+                        : <Plus className="w-5 h-5 md:w-6 md:h-6 text-[#F59E0B]" strokeWidth={4} />
+                      }
                     </div>
                   </button>
                   
-                  {/* Answer */}
-                  <div 
-                    className={`px-4 md:px-6 transition-[max-height,opacity,padding] duration-500 ease-in-out overflow-hidden ${
-                      openIndex === index 
-                        ? "max-h-[500px] pb-4 md:pb-6 opacity-100" // Increased max-h for mobile wrapping
-                        : "max-h-0 opacity-0"
-                    }`}
-                  >
-                    <p className="text-gray-600 text-sm md:text-base leading-relaxed">
-                      {item.answer}
-                    </p>
-                  </div>
+                  <AnimatePresence>
+                    {openIndex === index && (
+                      <motion.div
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: "auto", opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.3 }}
+                      >
+                        <div className="px-6 md:px-8 pb-6 md:pb-8">
+                          <div className="h-[2px] w-full mb-4 md:mb-6 bg-white/20 rounded-full" />
+                          <p className="font-bold text-sm md:text-lg leading-relaxed text-white/90">
+                            {item.answer}
+                          </p>
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
                 </div>
               ))}
             </div>
           </div>
 
-          {/* --- RIGHT COLUMN: Image & Graphics --- */}
-          {/* Mobile: Order 1 (Top), Desktop: Order 2 (Right) */}
-          <div className="order-1 lg:order-2 relative flex justify-center lg:justify-end mb-8 lg:mb-0">
-            <div className="relative w-full max-w-[350px] md:max-w-[450px] lg:max-w-[500px] mx-auto">
+          {/* --- RIGHT COLUMN: BRANDED IMAGE --- */}
+          <div className="lg:col-span-5 lg:sticky lg:top-24 pt-6 md:pt-12 order-2">
+            <div className="relative group max-w-[450px] mx-auto lg:max-w-none">
               
-              {/* SVG Graphic: Pink Sun (Top Left) */}
-              <div className="absolute -top-4 -left-4 md:-top-6 md:-left-8 z-0 scale-75 md:scale-100">
-                <svg width="60" height="60" viewBox="0 0 50 50" fill="none">
-                  <circle cx="25" cy="25" r="10" stroke="#FF00CC" strokeWidth="2.5" />
-                  <path d="M25 5L25 10M25 40L25 45M45 25L40 25M10 25L5 25M39.14 10.86L35.6 14.4M14.4 35.6L10.86 39.14M39.14 39.14L35.6 35.6M14.4 14.4L10.86 10.86" stroke="#FF00CC" strokeWidth="2.5" strokeLinecap="round" />
-                </svg>
-              </div>
-
-              {/* SVG Graphic: Teal Squiggle (Top Right) */}
-              <div className="absolute -top-8 -right-2 md:-top-12 md:-right-4 z-0 scale-75 md:scale-100">
-                <svg width="80" height="40" viewBox="0 0 100 40" fill="none">
-                  <path d="M5 25C15 5 25 35 35 25C45 15 55 35 65 25C75 15 85 35 95 20" stroke="#00CC99" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              </div>
-
-              {/* Main Image */}
-              <div className="relative z-10 w-full h-auto">
-                {/* 
-                   Replace 'knight-think.png' with your actual image path.
-                   Make sure the image is in the /public folder of your Next.js project.
-                */}
+              {/* Overlapping Branded Frames */}
+              <div className="absolute inset-0 border-[4px] md:border-[6px] border-[#2563EB] rounded-[2.5rem] md:rounded-[4rem] rotate-[-6deg] opacity-10" />
+              <div className="absolute inset-0 bg-[#F59E0B] rounded-[2.5rem] md:rounded-[4rem] rotate-[4deg]" />
+              
+              {/* Image Container */}
+              <div className="relative border-[6px] md:border-[10px] border-white rounded-[2.5rem] md:rounded-[4rem] overflow-hidden shadow-2xl bg-white aspect-[4/5] z-10">
                 <img 
-                  src="/knight-think.png" 
-                  alt="Cartoon Knight Thinking"
-                  className="w-full h-auto object-contain drop-shadow-2xl hover:scale-105 transition-transform duration-500"
+                  src="/footer.webp" 
+                  alt="Chess coaching support"
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                 />
+                
+                {/* Floating Action Sticker */}
+                <div className="absolute top-4 right-4 md:top-8 md:right-8 bg-[#2563EB] p-3 md:p-4 rounded-2xl md:rounded-3xl shadow-xl -rotate-12 border-[3px] md:border-4 border-white">
+                  <Sparkles className="w-6 h-6 md:w-8 md:h-8 text-white fill-white" />
+                </div>
+
+                {/* Bottom Branded Label */}
+                <div className="absolute bottom-4 left-0 right-0 md:bottom-8 px-4 md:px-6">
+                  <div className="bg-slate-900 text-white p-4 md:p-5 rounded-[1.5rem] md:rounded-[2rem] border-2 border-white/20 flex items-center justify-between shadow-2xl">
+                    <div className="pr-2">
+                      <p className="text-[8px] md:text-[10px] font-black uppercase tracking-[0.2em] text-[#F59E0B] mb-1">Live Chat Available</p>
+                      <p className="text-xs md:text-sm font-black">Friendly Expert Support</p>
+                    </div>
+                    <div className="w-10 h-10 md:w-12 md:h-12 bg-[#2563EB] rounded-xl md:rounded-2xl flex items-center justify-center shrink-0">
+                       <MessageCircle className="w-5 h-5 md:w-6 md:h-6 text-white fill-current" />
+                    </div>
+                  </div>
+                </div>
               </div>
+
+              {/* Victory Badge Sticker */}
+              <motion.div 
+                animate={{ rotate: [12, 8, 12] }}
+                transition={{ duration: 4, repeat: Infinity }}
+                className="absolute -bottom-6 -right-6 md:-bottom-10 md:-right-10 w-20 h-20 md:w-28 md:h-28 bg-[#2563EB] border-[6px] md:border-[8px] border-white rounded-full flex items-center justify-center shadow-2xl z-20"
+              >
+                <Trophy className="w-8 h-8 md:w-12 md:h-12 text-[#F59E0B] fill-current" />
+              </motion.div>
             </div>
           </div>
+
         </div>
       </div>
-
-      {/* --- FIXED FLOATING BUTTONS --- */}
-
-      {/* WhatsApp Chat Button (Optional - Uncomment if needed) */}
-      {/* <div className="fixed bottom-6 left-6 z-50 animate-bounce-slow">
-        <a 
-          href="https://wa.me/1234567890" 
-          target="_blank" 
-          rel="noopener noreferrer"
-          className="bg-[#25D366] hover:bg-[#20b858] text-white px-4 py-3 rounded-full shadow-lg flex items-center gap-2 font-semibold transition-transform hover:scale-105"
-        >
-          <MessageCircle className="w-5 h-5 fill-white" />
-          <span className="hidden md:inline">Chat</span>
-        </a>
-      </div> */}
-
-      {/* Scroll to Top Button */}
-      <button 
-        onClick={scrollToTop}
-        className="fixed bottom-6 right-6 z-50 w-10 h-10 md:w-12 md:h-12 bg-[#5C4EE5] hover:bg-[#4a3ec2] rounded-full flex items-center justify-center shadow-lg transition-transform hover:-translate-y-1 active:scale-95"
-        aria-label="Scroll to top"
-      >
-        <ChevronDown className="w-5 h-5 md:w-6 md:h-6 text-white rotate-180" strokeWidth={2.5} />
-      </button>
-
     </section>
   );
 }
