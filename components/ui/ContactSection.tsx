@@ -37,7 +37,7 @@ const ContactSection: React.FC = () => {
       `*Comment:* ${formData.comment}%0A` +
       `-------------------------------------------`;
 
-    const whatsappUrl = `https://wa.me/917039123065?text=${message}`;
+    const whatsappUrl = `https://wa.me/+919900514272?text=${message}`;
     window.open(whatsappUrl, "_blank");
   };
 
@@ -70,9 +70,9 @@ const ContactSection: React.FC = () => {
               </div>
               
               <div className="space-y-6 md:space-y-8">
-                <ContactInfoItem icon={<Phone />} label="Direct Line" value="+91 70391 23065" />
+                <ContactInfoItem icon={<Phone />} label="Direct Line" value="++91 99005 14272" />
                 <ContactInfoItem icon={<Mail />} label="Academic Support" value="contact@priyarang.com" />
-                <ContactInfoItem icon={<MapPin />} label="Global HQ" value="Mumbai, Maharashtra" />
+                <ContactInfoItem icon={<MapPin />} label="Global HQ" value="Bengaluru, Karnataka" />
               </div>
             </div>
 

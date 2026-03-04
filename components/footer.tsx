@@ -77,7 +77,7 @@ export function Footer() {
               Explore
             </h4>
             <ul className="grid grid-cols-2 sm:grid-cols-1 gap-3">
-              {['Policy', 'Students', 'Training', 'Blog', 'Contact', 'Directory'].map((link) => (
+              {['Policy',  'Blog', 'Contact'].map((link) => (
                 <li key={link}>
                   <a href="#" className="group flex items-center gap-2 font-bold hover:text-[#F59E0B] transition-colors text-xs md:text-sm">
                     <ChevronRight size={14} className="group-hover:translate-x-1 transition-transform text-[#F59E0B]" />
@@ -94,11 +94,11 @@ export function Footer() {
               Get in Touch
             </h4>
             <div className="space-y-4">
-              <a href="tel:+917039123065" className="flex items-center gap-3 text-sm md:text-base font-bold hover:text-[#F59E0B] transition-colors">
+              <a href="tel:+919900514272" className="flex items-center gap-3 text-sm md:text-base font-bold hover:text-[#F59E0B] transition-colors">
                 <div className="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center shrink-0">
                   <Phone size={16} />
                 </div>
-                <span>+91 70391 23065</span>
+                <span>+91 99005 14272</span>
               </a>
               <a href="mailto:contact@priyarang.com" className="flex items-center gap-3 text-sm md:text-base font-bold hover:text-[#F59E0B] transition-colors">
                 <div className="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center shrink-0">
@@ -110,7 +110,7 @@ export function Footer() {
                 <div className="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center shrink-0">
                   <MapPin size={16} />
                 </div>
-                <span>Mumbai, Maharashtra, India</span>
+                <span>Bengaluru, Karnataka, India</span>
               </div>
             </div>
           </div>
@@ -124,13 +124,7 @@ export function Footer() {
               <div className="bg-white/5 p-4 rounded-2xl border border-white/10">
                 <span className="text-[#F59E0B] font-black uppercase text-[10px] tracking-widest block mb-2">India Head Office</span>
                 <p className="text-xs font-bold leading-relaxed opacity-90">
-                  608, Bhaveshwar Arcade Annexe, LBS Marg, Ghatkopar West, Mumbai 400086
-                </p>
-              </div>
-              <div className="bg-white/5 p-4 rounded-2xl border border-white/10">
-                <span className="text-[#F59E0B] font-black uppercase text-[10px] tracking-widest block mb-2">USA Liaison Office</span>
-                <p className="text-xs font-bold leading-relaxed opacity-90">
-                  539 W. Commerce St, #4911, Dallas, TX 75208
+                  PriyaRang Chess Academy, Flat #122, Sunnyvale apt 1st Main, Seegehalli Main Rd, Bethel Nagar, Krishnarajapuram, Bengaluru, Karnataka 560036
                 </p>
               </div>
             </div>
@@ -170,7 +164,7 @@ export function Footer() {
 
         {/* WhatsApp */}
         <a
-           href="https://wa.me/917039123065"
+           href="https://wa.me/+919900514272"
            target="_blank"
            className="bg-[#25D366] text-white p-3 rounded-xl border-[3px] border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-1 active:translate-y-0 active:shadow-none transition-all"
            aria-label="Contact on WhatsApp"

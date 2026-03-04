@@ -7,6 +7,7 @@ import  FeaturesSection  from "@/components/features-section"
 import AchievementsSection from "@/components/ui/AchievementsSection"
 import WhyChooseUsSection from "@/components/why-choose"
 import WhyDifferent from "@/components/diff"
+import VideoSection from "@/components/youtube"
 
 
 export default function HomePage() {
@@ -16,6 +17,7 @@ export default function HomePage() {
         <HeroSection />
         <CoursesSection />
         <WhyChooseUsSection/>
+        <VideoSection/>
         <AchievementsSection/>
         <WhyDifferent/>
         <TestimonialsSection />

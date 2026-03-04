@@ -34,7 +34,7 @@ export default function BookDemoModal() {
       `*Email:* ${formData.email}%0A` +
       `-------------------------------------------`;
 
-    const whatsappUrl = `https://wa.me/917039123065?text=${whatsappMessage}`;
+    const whatsappUrl = `https://wa.me/+919900514272?text=${whatsappMessage}`;
 
     try {
       await fetch("https://script.google.com/macros/s/AKfycbwPBxWXpnQ4ywqrdfmKvfFi7g5Uu6hjmaTFVDE5EiMI0YEyqjRNTCxionf65Q5Zqlg/exec", {
