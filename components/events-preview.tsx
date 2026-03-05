@@ -7,7 +7,7 @@ import { Check, Trophy, BookOpen, ChevronRight, X, Star } from 'lucide-react';
 
 const courses = [
   {
-    title: "Basic - General",
+    title: "Basic",
     level: "Level 1",
     image: "/pawn.png",
     theme: {
@@ -16,7 +16,7 @@ const courses = [
     points: [
       "Introduction to chess", "Rules and Language of chess", "Piece values and Notations", 
       "Capture, Attack and Defense", "Mini Games", "Board vision and Tactical vision", 
-      "Forcing moves", "Exchange(Trade)", "Counting attackers and defenders", "Introduction to Common tactics"
+      "Forcing moves", "Counting attackers and defenders"
     ],
     months: [
       { name: "Month 1 - Specific", topics: ["Introduction to chess & pieces", "Board fundamentals", "Piece values and Notations", "Capture and attack", "Board vision to find all captures", "Safe and unsafe moves", "Cooperation squares", "Mini games - Tom and Jerry, pawn wars etc", "Protected, unprotected and hanging pieces", "Board vision using piece power and safety", "Defense - Save a piece", "Exchange of pieces with profit and loss", "Counting", "Check, escape from check", "Board vision to find all checks", "Checkmate with puzzles"] },
@@ -25,16 +25,16 @@ const courses = [
     ]
   },
   {
-    title: "Beginner - General",
+    title: "Beginner",
     level: "Level 2",
     image: "/knight.png",
     theme: {
       bg: "bg-[#FFFFFF]", text: "text-[#D97706]", btn: "bg-[#F59E0B]", btnShadow: "shadow-[0_6px_0_#B45309]", accent: "bg-[#F59E0B]/10", border: "hover:border-[#F59E0B]"
     },
     points: [
-      "Opening principles - CDC", "Checkmates in the opening", "First game preparation", 
-      "Positional play", "Exchange principles", "Phases of a chessgame", 
-      "Elementary endgames", "Tactics", "Checkmate patterns"
+      "Phases of a Chessgame", "Opening principles", "Checkmates in the opening", "First game preparation", "Thinking(CCT)",
+      "Positional play",
+      "Elementary endgames", "Beginner Tactics"
     ],
     months: [
       { name: "Month 1 - Specific", topics: ["Opening principles", "Fools mate, scolar's mate", "Handling checks in the opening, counting developement, Golden rules in the opening", "First game and weekly tournament preparation", "Phases of a chessgame with puzzles", "Pawn race and Square of the pawn", "Elementary endgames 1 & 2"] },
@@ -46,15 +46,14 @@ const courses = [
     ]
   },
   {
-    title: "Novice - General",
+    title: "Novice",
     level: "Level 3",
     image: "/bishop.png",
     theme: {
       bg: "bg-[#FFFFFF]", text: "text-[#16A34A]", btn: "bg-[#10B981]", btnShadow: "shadow-[0_6px_0_#047857]", accent: "bg-[#10B981]/10", border: "hover:border-[#10B981]"
     },
     points: [
-      "Opening, middlegame, endgame principles", "All famous Checkmate patterns", 
-      "Visualization exercise", "Chess Mazes", "Thinking"
+      "Advanced Opening Principles","Middlegame Principles","Endgame Principles","Famous Checkmate Patterns","Right Capture","Visualization","Chess Mazes","Thinking (Overlook)"
     ],
     months: [
       { name: "Month 1 - Specific", topics: ["Advanced opening/middle/endgame principles", "Epaulette mate", "Swallows tail mate", "Dovetail mate", "Loll's mate", "Damiano's mate", "Mighty queen mate"] },
@@ -66,15 +65,14 @@ const courses = [
     ]
   },
   {
-    title: "Transitional - General",
+    title: "Transitional",
     level: "Level 4",
     image: "/rukh.png",
     theme: {
       bg: "bg-[#FFFFFF]", text: "text-[#7C3AED]", btn: "bg-[#8B5CF6]", btnShadow: "shadow-[0_6px_0_#6D28D9]", accent: "bg-[#8B5CF6]/10", border: "hover:border-[#7C3AED]"
     },
     points: [
-      "Universal opening thoeries", "Endgame strategies", "Positional play and strategy", 
-      "Anonymous checkmate patterns", "Tactics", "Easy Combinations", "Psychology"
+      "Universal Opening Thoeries","Endgame Strategies","Positional Play","Thinking (ASP Method)","Tactics","Easy Combinations","Psychology","Play & Win"
     ],
     months: [
       { name: "Month 1 - Specific", topics: ["Kings Indian setup", "London system", "QvsP - Shortcut and magic square", "Diagonal/Distant opposition", "Semi-stalemate", "Outside passed pawn", "Shouldering", "Invasion"] },
@@ -86,15 +84,14 @@ const courses = [
     ]
   },
   {
-    title: "Intermediate - General",
+    title: "Intermediate",
     level: "Level 5",
     image: "/queen.png",
     theme: {
       bg: "bg-[#FFFFFF]", text: "text-[#EC4899]", btn: "bg-[#F472B6]", btnShadow: "shadow-[0_6px_0_#BE185D]", accent: "bg-[#F472B6]/10", border: "hover:border-[#F472B6]"
     },
     points: [
-      "Opening theories, traps and gambits", "Endgame strategies", "Positional play and strategy", 
-      "Anonymous checkmate patterns", "Tactics", "Easy Combinations", "All Principles"
+     "Easy Opening Theories","Opening Traps & Gambits","Intermediate Tactics","Endgame Strategies","Positional Play & Mini Plans","Middlegame Strategies","Evaluation & Planning","Famous GM Games"
     ],
     months: [
       { name: "Month 1 - Specific", topics: ["Scotch, Italian, Caro-Kann, French theories", "Fried Liver, Traxler, Fishing pole traps", "Gambits: Blackburn, Elephant, Danish, Evan's, Scotch, Italian, Smith Morra, Volga"] },
@@ -106,14 +103,14 @@ const courses = [
     ]
   },
   {
-    title: "Expert I - General",
+    title: "Advanced",
     level: "Level 6",
     image: "/king.png",
     theme: {
       bg: "bg-[#FFFFFF]", text: "text-[#6366F1]", btn: "bg-[#6366F1]", btnShadow: "shadow-[0_6px_0_#4338CA]", accent: "bg-[#6366F1]/10", border: "hover:border-[#6366F1]"
     },
     points: [
-      "Named endgame positions", "Advanced tactics", "Combinations", "Pattern training"
+      "Named Endgame Positions","Advanced Tactics","Combinations","Famous Checkmate Patterns","Positional Play","Technique","Principle of 2 Weaknesses","Strategic Patience"
     ],
     months: [
       { name: "Month 1 - Specific", topics: ["Lucena, Philidor, Kling/Horwitz positions", "Vancura, Distant checks, Centurini, Tarrasch", "Cochrane defense", "Principle of 2 weaknesses"] },
@@ -125,16 +122,14 @@ const courses = [
     ]
   },
   {
-    title: "Expert II - General",
+    title: "Expert",
     level: "Level 7",
     image: "/expert-pro.png",
     theme: {
       bg: "bg-[#FFFFFF]", text: "text-[#475569]", btn: "bg-[#64748B]", btnShadow: "shadow-[0_6px_0_#334155]", accent: "bg-[#64748B]/10", border: "hover:border-[#475569]"
     },
     points: [
-      "Advanced Calculation & Visualization", "Dynamic vs Static Evaluation", "Advanced Positional Play", 
-      "Pawn Structure Mastery", "Tactical Pattern Expansion", "Endgame Expertise", 
-      "Opening Depth Preparation", "Psychological & Practical Skills"
+      "Deep Calculation & Visualization","Dynamic vs Static Evaluation","Advanced Positional Play","Pawn Structure Mastery","Tactical Pattern Expansion","Endgame Expertise","Opening Depth Preparation","Psychological & Practical Skills"
     ],
     months: [
       { name: "Month 1 - Specific", topics: ["Advanced Calculation: Candidate moves, Forcing variations, Multi-branch control", "Prophylactic calculation", "Blindfold visualization training"] },
@@ -146,16 +141,14 @@ const courses = [
     ]
   },
   {
-    title: "Master - General",
+    title: "Master",
     level: "Level 8",
     image: "/grandmaster.png",
     theme: {
       bg: "bg-[#FFFFFF]", text: "text-[#0F172A]", btn: "bg-[#1E293B]", btnShadow: "shadow-[0_6px_0_#020617]", accent: "bg-[#1E293B]/10", border: "hover:border-[#0F172A]"
     },
     points: [
-      "Advanced Calculation & Visualization", "Dynamic Imbalance Mastery", "Advanced Positional Play", 
-      "Opening Preparation (Master Depth)", "Advanced Middlegame Strategy", "Psychological & Tournament Skills", 
-      "Game Analysis & Improvement System", "Professional Preparation Habits"
+      "Advanced Thinking System","Dynamic Imbalance Mastery","Advanced Positional Play","Opening Preparation (Master Depth)","Advanced Middlegame Strategy","Psychological & Tournament Skills","Analysis & Improvement System","Professional Preparation Habits"
     ],
     months: [
       { name: "Month 1 - Calculation", topics: ["Deep candidate move selection", "Forcing variations discipline", "Multi-branch calculation (3-5 lines)", "Prophylactic calculation", "Blindfold training", "Time management"] },
