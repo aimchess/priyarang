@@ -32,14 +32,14 @@ const categories = [
 ];
 
 const galleryImages: GalleryImage[] = [
-  { id: 1, src: "/gallery1.jpeg", alt: "Chess Tournament 2024", category: "tournaments", title: "Championship Finals", description: "Students competing in the annual championship finals.", span: "md:col-span-2 md:row-span-2" },
-  { id: 2, src: "/gallery2.jpeg", alt: "Beginner Chess Class", category: "events", title: "Young Minds", description: "Beginners learning their first moves.", span: "md:col-span-1 md:row-span-1" },
-  { id: 3, src: "/gallery3.jpeg", alt: "Fide Arbiter", category: "certificate", title: "Official Certification", description: "Official certification ceremony with international arbiters.", span: "md:col-span-1 md:row-span-2" },
-  { id: 4, src: "/gallery4.jpeg", alt: "Chess Workshop", category: "events", title: "Strategy Session", description: "Deep dive into grandmaster tactics.", span: "md:col-span-1 md:row-span-1" },
-  { id: 5, src: "/gallery5.jpeg", alt: "Award Ceremony", category: "certificate", title: "Victory Parade", description: "Awarding the top performers of the season.", span: "md:col-span-2 md:row-span-1" },
-  { id: 6, src: "/gallery6.jpeg", alt: "Tournament Hall", category: "tournaments", title: "Intense Battles", description: "The atmosphere of the tournaments.", span: "md:col-span-1 md:row-span-1" },
-  { id: 7, src: "/gallery7.jpeg", alt: "Trophy", category: "tournaments", title: "The Gold Standard", description: "Taking home the prestigious gold trophy.", span: "md:col-span-1 md:row-span-1" },
-  { id: 8, src: "/gallery8.jpeg", alt: "Trophy", category: "tournaments", title: "Podium Finish", description: "Celebrating consistent tournament success.", span: "md:col-span-1 md:row-span-1" },
+  { id: 1, src: "/cert1.jpeg", alt: "Chess Tournament 2024", category: "tournaments", title: "Completion Certificate", description: "Official certification.", span: "md:col-span-2 md:row-span-2" },
+  { id: 2, src: "/cert2.jpeg", alt: "Beginner Chess Class", category: "events", title: "Completion Certificate", description: "Official certification.", span: "md:col-span-1 md:row-span-1" },
+  { id: 3, src: "/cert3.jpeg", alt: "Fide Arbiter", category: "certificate", title: "Official Certification", description: "Official certification ceremony with international arbiters.", span: "md:col-span-1 md:row-span-2" },
+  { id: 4, src: "/cert4.jpeg", alt: "Chess Workshop", category: "events", title: "Strategy Session", description: "Deep dive into grandmaster tactics.", span: "md:col-span-1 md:row-span-1" },
+  { id: 5, src: "/cert5.jpeg", alt: "Award Ceremony", category: "certificate", title: "Victory Parade", description: "Awarding the top performers of the season.", span: "md:col-span-2 md:row-span-1" },
+  { id: 6, src: "/cert6.jpeg", alt: "Tournament Hall", category: "tournaments", title: "Intense Battles", description: "The atmosphere of the tournaments.", span: "md:col-span-1 md:row-span-1" },
+  { id: 7, src: "/cert7.jpeg", alt: "Trophy", category: "tournaments", title: "The Gold Standard", description: "Taking home the prestigious gold trophy.", span: "md:col-span-1 md:row-span-1" },
+  { id: 8, src: "/cert8.jpeg", alt: "Trophy", category: "tournaments", title: "Podium Finish", description: "Celebrating consistent tournament success.", span: "md:col-span-1 md:row-span-1" },
 ];
 
 export default function GallerySection() {
