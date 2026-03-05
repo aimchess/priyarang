@@ -32,10 +32,10 @@ export default function Navbar() {
           <Link href="/" className="flex items-center gap-2 shrink-0">
             <div className="w-12 h-12 sm:w-14 sm:h-14 lg:w-16 lg:h-16 relative shrink-0">
               <Image
-                src="/logo.jpeg"
+                src="/logo1.jpeg"
                 alt="Priyarang Chess Academy Logo"
                 fill
-                className="object-contain"
+                className="object-contain rounded-full"
                 priority
               />
             </div>
