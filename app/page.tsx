@@ -9,7 +9,6 @@ import WhyChooseUsSection from "@/components/why-choose"
 import WhyDifferent from "@/components/diff"
 import VideoSection from "@/components/youtube"
 
-
 export default function HomePage() {
   return (
     <div className="min-h-screen">
