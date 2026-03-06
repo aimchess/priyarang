@@ -109,9 +109,9 @@ export default function WhyChooseUsSection() {
           <div className="lg:col-span-5 relative order-1 lg:order-2 px-4 md:px-0">
             <div className="relative z-10 rounded-[2.5rem] md:rounded-[3rem] overflow-hidden border-[6px] md:border-[8px] border-white shadow-2xl lg:rotate-2 max-w-[450px] mx-auto lg:max-w-none">
               <img 
-                src="/kid.jpg" 
+                src="/16.jpeg" 
                 alt="Students playing chess" 
-                className="w-full h-full object-cover aspect-[4/5]"
+                className="w-full h-full object-cover aspect-[6/5]"
               />
               
               {/* Floating Badge (Hidden on very small screens to avoid overlap) */}

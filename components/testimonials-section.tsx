@@ -10,25 +10,25 @@ import {
 const testimonials = [
   {
     id: 1,
-    name: "Tarun Gupta",
-    text: "Very dedicated, friendly and patient. Am amazed to see how the coach was able to make my 6 year old kid sit with full enthu in the class. Thanx for the guidance.",
-    image: "/1.jpeg", 
+    name: "Sangeeta",
+    text: "My daughter really has improved her game after joining Anish Sir's classes. Teaching method is really good according to the level of kids. She enjoys each activity in her class whether it's tournaments,puzzles or learning new techniques. Thank you so much.",
+    image: "/sangeeta.png", 
     country: "India",
     flag: "https://flagcdn.com/w160/in.png"
   },
   {
     id: 2,
-    name: "Simran Oberoi",
-    text: "My son has been learning from the Coach at the Academy for several months now and it has been an excellent experience! Not only is he enjoying the classes.",
-    image: "/2.jpeg", 
+    name: "Ankita Jain",
+    text: "I enrolled my child with Deepa Ma’am a year back. She is patient too and hence hears all her problems and comes with the solution. I never felt that my child is disinterested in her class.My child has improved a lot under her guidance. Thank you Deepa Ma’am for your kind support.",
+    image: "/ankita.png", 
     country: "India",
     flag: "https://flagcdn.com/w160/in.png"
   },
   {
     id: 3,
-    name: "Rajesh Kumar",
-    text: "The structured curriculum and the individual attention given to each student is what sets Priyarang apart. My daughter's FIDE rating improved significantly within 6 months.",
-    image: "/3.webp", 
+    name: "Smitha Vinod",
+    text: "The structured curriculum and the individual attention given to each student is what sets Priyarang apart. My daughter's FIDE rating improved significantly within 6 months. I think it is the one of best chess academy in India.",
+    image: "/smitha.png", 
     country: "India",
     flag: "https://flagcdn.com/w160/in.png"
   }

@@ -12,8 +12,8 @@ import "./globals.css"
 
 export const metadata: Metadata = {
   title: "PriyaRang Academy | Professional Chess Coaching for Kids",
-  description: "Nurturing young minds through strategic chess training. Founded by International Rated Coach Vivek Singh. Expert-led 1:1 and group classes for ages 6-16.",
-  keywords: ["Chess Academy Indirapuram", "Online Chess Classes", "Vivek Singh Chess", "PriyaRang", "FIDE Rated Coaches"],
+  description: "Nurturing young minds through strategic chess training. Founded by International Rated Coach Anish PV. Expert-led 1:1 and group classes for ages 6-16.",
+  keywords: ["Chess Academy Indirapuram", "Online Chess Classes", "Anish PV Chess", "PriyaRang", "FIDE Rated Coaches"],
   openGraph: {
     title: "PriyaRang Academy",
     description: "Transform your child into a strategic thinker. Book a free demo class today.",
@@ -44,7 +44,7 @@ export default function RootLayout({
           "logo": "https://priyarang.com/logo.png",
           "founder": {
             "@type": "Person",
-            "name": "Vivek Singh"
+            "name": "Anish PV"
           },
           "address": {
             "@type": "PostalAddress",

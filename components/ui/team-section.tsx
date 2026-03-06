@@ -44,23 +44,20 @@ export default function TeamSection() {
               {/* Main Profile Image */}
               <div className="relative rounded-[2rem] md:rounded-[3rem] border-[6px] md:border-[8px] border-white overflow-hidden shadow-2xl bg-slate-100 aspect-[4/5] z-10">
                 <Image 
-                  src="/coach.webp" 
-                  alt="Vivek Singh" 
+                  src="/coach.png" 
+                  alt="Anish PV" 
                   fill
                   className="object-cover transition-transform duration-700 group-hover:scale-105"
                   priority
                 />
                 
                 {/* Floating Badge on Image */}
-                <div className="absolute top-4 right-4 md:top-6 md:right-6 bg-white/90 backdrop-blur-md border border-slate-200 px-3 py-1.5 md:px-4 md:py-2 rounded-xl md:rounded-2xl shadow-xl flex items-center gap-2">
-                   <div className="w-1.5 h-1.5 md:w-2 md:h-2 rounded-full bg-emerald-500 animate-pulse" />
-                   <span className="text-[8px] md:text-[10px] font-black uppercase tracking-widest text-[#1A1A1A]">National Instructor</span>
-                </div>
+                
               </div>
 
               {/* Founder Label Pill */}
               <div className="absolute -bottom-6 left-1/2 -translate-x-1/2 z-20 bg-[#1A1A1A] text-white px-6 md:px-8 py-3 md:py-4 rounded-xl md:rounded-2xl border-2 border-[#F59E0B] shadow-2xl w-[90%] sm:w-auto sm:min-w-[240px] text-center">
-                  <h3 className="text-lg md:text-xl font-[1000] uppercase italic tracking-tighter">Vivek Singh</h3>
+                  <h3 className="text-lg md:text-xl font-[1000] uppercase italic tracking-tighter">Anish PV</h3>
                   <p className="text-[8px] md:text-[9px] font-black uppercase tracking-[0.3em] text-[#F59E0B]">Academy Founder</p>
               </div>
             </div>
@@ -80,7 +77,7 @@ export default function TeamSection() {
               </h2>
 
               <p className="text-slate-600 font-bold text-base md:text-lg lg:text-xl leading-snug max-w-2xl mx-auto lg:mx-0">
-                As a FIDE-rated <span className="text-[#1A1A1A]">National Chess Instructor</span>, Vivek Singh transforms 64 squares into a psychological arena. With over a decade of elite experience, he builds mindsets that conquer boards and beyond.
+                As a FIDE-rated <span className="text-[#1A1A1A]">International Instructor</span>, Anish PV transforms 64 squares into a psychological arena. With over a decade of elite experience, he builds mindsets that conquer boards and beyond.
               </p>
             </div>
 

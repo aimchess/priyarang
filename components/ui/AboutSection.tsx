@@ -36,7 +36,7 @@ const AboutSection: React.FC = () => {
                 className="absolute top-0 left-0 w-[85%] sm:w-[80%] h-[75%] sm:h-[70%] z-10 rounded-[2rem] md:rounded-[3rem] overflow-hidden border-[6px] md:border-[8px] border-white shadow-2xl lg:rotate-[-3deg]"
               >
                 <img 
-                  src="/about.webp" 
+                  src="/11.jpeg" 
                   alt="Students learning"
                   className="w-full h-full object-cover"
                 />
@@ -51,7 +51,7 @@ const AboutSection: React.FC = () => {
                 className="absolute bottom-0 right-0 w-[60%] sm:w-[65%] h-[50%] sm:h-[55%] z-20 rounded-[1.5rem] md:rounded-[2.5rem] border-[6px] md:border-[8px] border-white shadow-2xl md:rotate-[6deg] overflow-hidden bg-slate-100"
               >
                 <img 
-                  src="/tour.jpg" 
+                  src="/13.jpeg" 
                   alt="Chess competition"
                   className="w-full h-full object-cover"
                 />
@@ -107,7 +107,7 @@ const AboutSection: React.FC = () => {
                 <div className="relative shrink-0">
                   <div className="absolute inset-0 bg-gradient-to-tr from-[#2563EB] to-[#F59E0B] rounded-full blur-md opacity-20"></div>
                   <img 
-                    src="/gallery21.jpeg" 
+                    src="/coach.png" 
                     alt="Founder"
                     className="w-16 h-16 md:w-20 md:h-20 rounded-full object-cover border-[3px] md:border-4 border-white shadow-lg relative z-10"
                   />
@@ -116,7 +116,7 @@ const AboutSection: React.FC = () => {
                   </div>
                 </div>
                 <div>
-                  <h4 className="text-xl md:text-2xl font-[1000] text-[#1A1A1A] uppercase italic leading-tight">Vivek Singh</h4>
+                  <h4 className="text-xl md:text-2xl font-[1000] text-[#1A1A1A] uppercase italic leading-tight">Anish PV</h4>
                   <p className="text-[8px] md:text-[10px] font-black text-[#8B5E3C] uppercase tracking-widest mt-1 mb-2">Founder & Master Coach</p>
                   <div className="flex items-center gap-2 text-slate-400">
                     <Quote className="w-3 h-3 md:w-3.5 md:h-3.5 fill-slate-200" />

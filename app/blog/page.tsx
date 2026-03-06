@@ -19,7 +19,7 @@ const BLOG_POSTS = [
     title: "The Sicilian Defense: A Modern Masterclass",
     desc: "Why the Sicilian remains the most popular response to 1.e4 and how you can master its complexities.",
     date: "Feb 12, 2024",
-    author: "Vivek Singh",
+    author: " Anish PV",
     image: "https://images.unsplash.com/photo-1529699211952-734e80c4d42b?q=80&w=800",
   },
   {
@@ -37,7 +37,7 @@ const BLOG_POSTS = [
     title: "Tournament Nerves: Staying Calm Under Pressure",
     desc: "Elite psychological techniques to handle high-stakes games and avoid 'Chess Blindness'.",
     date: "Feb 08, 2024",
-    author: "Vivek Singh",
+    author: "Anish PV",
     image: "https://images.unsplash.com/photo-1560174038-da43ac74f01b?q=80&w=800",
   },
   {
@@ -55,7 +55,7 @@ const BLOG_POSTS = [
     title: "Online vs Offline: The Digital Evolution",
     desc: "How engine analysis and global platforms are creating the youngest Grandmasters in history.",
     date: "Feb 01, 2024",
-    author: "Vivek Singh",
+    author: "Anish PV",
     image: "https://images.unsplash.com/photo-1580541832626-2a7131ee809f?q=80&w=800",
   },
   {
