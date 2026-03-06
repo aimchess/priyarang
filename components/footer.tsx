@@ -166,7 +166,7 @@ export function Footer() {
         <a
   href="https://wa.me/+919900514272"
   target="_blank"
-  className="bg-[#25D366] text-white p-2 rounded-xl border-[3px] border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-1 active:translate-y-0 active:shadow-none transition-all"
+  className="bg-[#f2a134] text-white p-2 rounded-xl border-[3px] border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-1 active:translate-y-0 active:shadow-none transition-all"
   aria-label="Contact on WhatsApp"
 >
   <img
