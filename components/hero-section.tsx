@@ -84,7 +84,7 @@ export default function HeroSection() {
                   <div className="flex gap-0.5 text-[#F59E0B]">
                     {[...Array(5)].map((_, i) => <Star key={i} size={14} fill="currentColor" />)}
                   </div>
-                  <p className="text-[10px] font-black text-slate-400 uppercase tracking-tighter">Loved by 10k+ Parents</p>
+                  <p className="text-[10px] font-black text-slate- uppercase tracking-tighter">Loved by 10k+ Parents</p>
                 </div>
               </div>
             </motion.div>
@@ -97,9 +97,9 @@ export default function HeroSection() {
               className="grid grid-cols-3 gap-3 md:gap-4 pt-4 md:pt-8"
             >
               {[
-                { icon: <Globe size={20} />, label: "Countries", val: "50+" },
-                { icon: <ShieldCheck size={20} />, label: "Experts", val: "400+" },
-                { icon: <Users size={20} />, label: "Kids", val: "10k+" },
+                { icon: <Globe size={20} />, label: "Countries", val: "20+" },
+                { icon: <ShieldCheck size={20} />, label: "Experts", val: "20+" },
+                { icon: <Users size={20} />, label: "Kids", val: "2k+" },
               ].map((stat, i) => (
                 <div key={i} className="bg-white p-3 md:p-4 rounded-2xl md:rounded-3xl border-b-4 border-r-2 border-slate-200 flex flex-col items-center lg:items-start gap-1">
                    <div className="text-[#2563EB]">{stat.icon}</div>
