@@ -10,7 +10,7 @@ export default function HeroSection() {
   const { openDemoModal } = useDemoModal();
 
   return (
-    <section className="relative min-h-screen bg-[#F8FBFF] flex items-center pt-14 md:pt-36 pb-12 md:pb-20 overflow-hidden font-sans">
+    <section className="relative min-h-screen bg-[#F8FBFF] flex items-center pt-30 md:pt-36 pb-12 md:pb-20 overflow-hidden font-sans">
       
       {/* Decorative Background Blobs */}
       <div className="absolute top-[-5%] left-[-10%] w-[70%] md:w-[50%] h-[50%] bg-[#EBF2FF] opacity-60 blur-[80px] md:blur-[120px] rounded-full -z-10" />
@@ -129,10 +129,18 @@ export default function HeroSection() {
               </div>
               
               {/* Character Accent (Play Button) */}
-              <div className="absolute -top-4 -right-4 md:-top-6 md:-right-6 w-16 h-16 md:w-24 md:h-24 bg-[#2563EB] rounded-full border-[6px] md:border-[8px] border-[#F8FBFF] flex items-center justify-center text-white rotate-12 shadow-xl">
-                 <Play size={24} fill="white" className="ml-1 md:hidden" />
-                 <Play size={32} fill="white" className="ml-1 hidden md:block" />
-              </div>
+              <div className="absolute -top-4 -right-4 md:-top-6 md:-right-6 w-16 h-16 md:w-29 md:h-29 bg-[#2563EB] rounded-full border-[6px] md:border-[8px] border-[#F8FBFF] flex items-center justify-center rotate-12 shadow-xl overflow-hidden">
+  
+  <Image
+    src="/play.gif"   // place gif in public folder
+    alt="Play"
+    width={40}
+    height={40}
+    className="md:w-18 md:h-18 object-contain"
+    priority
+  />
+
+</div>
             </div>
 
             {/* Background Spinning Shape */}

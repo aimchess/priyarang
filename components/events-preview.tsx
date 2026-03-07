@@ -72,7 +72,7 @@ const courses = [
       bg: "bg-[#FFFFFF]", text: "text-[#7C3AED]", btn: "bg-[#8B5CF6]", btnShadow: "shadow-[0_6px_0_#6D28D9]", accent: "bg-[#8B5CF6]/10", border: "hover:border-[#7C3AED]"
     },
     points: [
-      "Universal Opening Thoeries","Endgame Strategies","Positional Play","Thinking (ASP Method)","Tactics","Easy Combinations","Psychology","Play & Win"
+      "Universal Opening Theories","Endgame Strategies","Positional Play","Thinking (ASP Method)","Tactics","Easy Combinations","Psychology","Play & Win"
     ],
     months: [
       { name: "Month 1 - Specific", topics: ["Kings Indian setup", "London system", "QvsP - Shortcut and magic square", "Diagonal/Distant opposition", "Semi-stalemate", "Outside passed pawn", "Shouldering", "Invasion"] },

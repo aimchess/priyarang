@@ -163,22 +163,7 @@ export default function CourseExtras() {
         </div>
       </section>
 
-      {/* --- FINAL COMPACT CTA --- */}
-      <section className="py-12 md:py-16 bg-white px-4 sm:px-6">
-        <div className="container mx-auto max-w-6xl">
-          <div className="bg-[#1A1A1A] rounded-[2rem] md:rounded-[2.5rem] p-7 md:p-8 lg:px-12 flex flex-col md:flex-row items-center justify-between gap-6 md:gap-8 shadow-2xl shadow-blue-900/10 border border-slate-100 text-center md:text-left">
-            <div className="space-y-1">
-              <h3 className="text-2xl md:text-3xl lg:text-4xl font-[1000] text-white uppercase italic tracking-tighter leading-none">Ready To Move?</h3>
-              <p className="text-[#F59E0B] font-bold uppercase text-[9px] md:text-[10px] tracking-[0.2em]">Next batch enrollment closes soon.</p>
-            </div>
-            
-            <button className="w-full md:w-auto group px-8 md:px-10 py-4 md:py-5 bg-[#F59E0B] text-white font-[1000] uppercase italic tracking-widest rounded-xl md:rounded-2xl shadow-xl hover:bg-[#2563EB] hover:scale-105 active:scale-95 transition-all flex items-center justify-center gap-3 text-sm">
-              Claim Your Seat
-              <ChevronRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-            </button>
-          </div>
-        </div>
-      </section>
+      
 
     </div>
   );

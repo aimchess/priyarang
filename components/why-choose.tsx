@@ -8,9 +8,10 @@ import {
   Search, 
   Gamepad2, 
   UserCheck, 
-  CheckCircle2 
+  CheckCircle2
 } from 'lucide-react';
 import { motion } from 'framer-motion';
+import Link from 'next/link';
 
 export default function WhyChooseUsSection() {
   const points = [
@@ -98,10 +99,12 @@ export default function WhyChooseUsSection() {
 
             {/* CTA */}
             <div className="pt-4">
-              <button className="w-full sm:w-auto flex items-center justify-center gap-4 bg-[#2563EB] text-white px-8 py-4 rounded-full font-black text-sm md:text-md shadow-xl hover:bg-black hover:scale-105 active:scale-95 transition-all uppercase tracking-wider">
-                Explore Our Program
-                <CheckCircle2 size={20} className="text-[#F59E0B]" />
-              </button>
+              <Link href="/courses">
+  <button className="w-full sm:w-auto flex items-center justify-center gap-4 bg-[#2563EB] text-white px-8 py-4 rounded-full font-black text-sm md:text-md shadow-xl hover:bg-black hover:scale-105 active:scale-95 transition-all uppercase tracking-wider">
+    Explore Our Program
+    <CheckCircle2 size={20} className="text-[#F59E0B]" />
+  </button>
+</Link>
             </div>
           </div>
 

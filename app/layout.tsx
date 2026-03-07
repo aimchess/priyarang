@@ -61,7 +61,7 @@ export default function RootLayout({
             "email": "contact@priyarang.com"
           },
           "sameAs": [
-            "https://www.facebook.com/priyarang",
+            "https://www.facebook.com/PriyaRangChessAcademy",
             "https://www.instagram.com/priyarang"
           ]
         }

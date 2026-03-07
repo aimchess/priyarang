@@ -164,9 +164,14 @@ export default function BookDemoModal() {
                     value={formData.experience}
                     onChange={(e) => setFormData({...formData, experience: e.target.value})}
                   >
-                    <option value="beginner">Beginner</option>
-                    <option value="intermediate">Intermediate</option>
-                    <option value="advanced">Advanced</option>
+                   <option value="basic">Basic</option>
+<option value="beginner">Beginner</option>
+<option value="novice">Novice</option>
+<option value="transitional">Transitional</option>
+<option value="intermediate">Intermediate</option>
+<option value="advanced">Advanced</option>
+<option value="expert">Expert</option>
+<option value="master">Master</option>
                   </select>
                   <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none opacity-40">
                     <ArrowRight className="w-4 h-4 rotate-90" />

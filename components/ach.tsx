@@ -4,6 +4,7 @@ import React from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { Trophy, Medal, Star, Rocket, Sparkles, ChevronRight } from "lucide-react";
+import Link from "next/link";
 
 export default function AchievementPageContent() {
   return (
@@ -158,14 +159,21 @@ export default function AchievementPageContent() {
             </p>
             
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
-              <button className="flex items-center justify-center gap-2 px-8 md:px-10 py-4 md:py-5 bg-[#2563EB] text-white rounded-xl md:rounded-2xl font-black text-[10px] md:text-xs uppercase tracking-widest shadow-[0_5px_0_#1E40AF] md:shadow-[0_6px_0_#1E40AF] hover:translate-y-[2px] md:hover:translate-y-[4px] active:shadow-none transition-all w-full sm:w-auto">
-                Book a Free Demo
-                <Rocket className="w-4 h-4 md:w-[18px] md:h-[18px]" />
-              </button>
-              <button className="flex items-center justify-center gap-2 px-8 md:px-10 py-4 md:py-5 bg-white text-slate-900 border-2 border-slate-200 rounded-xl md:rounded-2xl font-black text-[10px] md:text-xs uppercase tracking-widest hover:border-slate-900 transition-all w-full sm:w-auto">
-                View Courses
-                <ChevronRight className="w-4 h-4 md:w-[18px] md:h-[18px]" />
-              </button>
+              <Link
+    href="/contact"
+    className="flex items-center justify-center gap-2 px-8 md:px-10 py-4 md:py-5 bg-[#2563EB] text-white rounded-xl md:rounded-2xl font-black text-[10px] md:text-xs uppercase tracking-widest shadow-[0_5px_0_#1E40AF] md:shadow-[0_6px_0_#1E40AF] hover:translate-y-[2px] md:hover:translate-y-[4px] active:shadow-none transition-all w-full sm:w-auto"
+  >
+    Book a Free Demo
+    <Rocket className="w-4 h-4 md:w-[18px] md:h-[18px]" />
+  </Link>
+
+  <Link
+    href="/courses"
+    className="flex items-center justify-center gap-2 px-8 md:px-10 py-4 md:py-5 bg-white text-slate-900 border-2 border-slate-200 rounded-xl md:rounded-2xl font-black text-[10px] md:text-xs uppercase tracking-widest hover:border-slate-900 transition-all w-full sm:w-auto"
+  >
+    View Courses
+    <ChevronRight className="w-4 h-4 md:w-[18px] md:h-[18px]" />
+  </Link>
             </div>
           </div>
         </motion.div>

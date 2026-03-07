@@ -4,7 +4,7 @@ import React from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { Zap, Brain, Trophy, Rocket, Target, Sparkles } from "lucide-react";
-
+import Link from "next/link";
 const perks = [
   {
     icon: <Zap className="w-5 h-5" />,
@@ -76,10 +76,13 @@ export default function WhyDifferentCompact() {
 
             {/* Quick CTA */}
             <div className="pt-2 flex justify-center lg:justify-start">
-              <button className="w-full sm:w-auto flex items-center justify-center gap-3 bg-[#2563EB] text-white px-8 py-4 rounded-2xl font-black text-xs uppercase tracking-widest shadow-[0_5px_0_#1E40AF] hover:shadow-[0_2px_0_#1E40AF] hover:translate-y-[3px] active:translate-y-[5px] active:shadow-none transition-all">
-                Join the Academy
-                <Rocket size={16} />
-              </button>
+              <Link
+  href="/contact"
+  className="w-full sm:w-auto flex items-center justify-center gap-3 bg-[#2563EB] text-white px-8 py-4 rounded-2xl font-black text-xs uppercase tracking-widest shadow-[0_5px_0_#1E40AF] hover:shadow-[0_2px_0_#1E40AF] hover:translate-y-[3px] active:translate-y-[5px] active:shadow-none transition-all"
+>
+  Join the Academy
+  <Rocket size={16} />
+</Link>
             </div>
           </div>
 

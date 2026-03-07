@@ -16,6 +16,29 @@ import {
   Heart,
   Trophy
 } from "lucide-react";
+const links = [
+  { name: "Policy", url: "/policy" },
+  { name: "Blog", url: "/blog" },
+  { name: "Contact", url: "/contact" }
+];
+const socials = [
+  {
+    icon: Facebook,
+    link: "https://www.facebook.com/PriyaRangChessAcademy",
+    color: "text-[#1877F2] hover:bg-[#1877F2]"
+  },
+  {
+    icon: Instagram,
+    link: "https://www.instagram.com/anishpv02?igsh=MW9tOWZvZ2xucm94cg==",
+    color: "text-[#E4405F] hover:bg-[#E4405F]"
+  },
+  {
+    icon: MapPin, // Google Business
+    link: "https://share.google/4hrO73AuEb9MertWM",
+    color: "text-[#EA4335] hover:bg-[#EA4335]"
+  }
+];
+
 
 export function Footer() {
   const [showScrollTop, setShowScrollTop] = useState(false);
@@ -54,18 +77,24 @@ export function Footer() {
             </div>
           </div>
           
-          <div className="flex flex-wrap justify-center gap-3">
-            {[Facebook, Twitter, Youtube, Linkedin, Instagram].map((Icon, i) => (
-              <a 
-                key={i} 
-                href="#" 
-                className="w-10 h-10 bg-white border-2 border-black rounded-xl flex items-center justify-center text-[#2563EB] hover:bg-[#F59E0B] hover:text-white transition-all hover:-translate-y-1 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] active:shadow-none active:translate-y-0"
-                aria-label="Social Media"
-              >
-                <Icon size={18} fill="currentColor" className="stroke-none" />
-              </a>
-            ))}
-          </div>
+<div className="flex flex-wrap justify-center gap-3">
+  {socials.map((social, i) => {
+    const Icon = social.icon;
+
+    return (
+      <a
+        key={i}
+        href={social.link}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={`w-10 h-10 bg-white border-2 border-black rounded-xl flex items-center justify-center ${social.color} hover:text-white transition-all hover:-translate-y-1 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] active:shadow-none active:translate-y-0`}
+        aria-label="Social Media"
+      >
+        <Icon size={18} fill="currentColor" className="stroke-none" />
+      </a>
+    );
+  })}
+</div>
         </div>
 
         {/* --- MAIN CONTENT GRID --- */}
@@ -77,15 +106,21 @@ export function Footer() {
               Explore
             </h4>
             <ul className="grid grid-cols-2 sm:grid-cols-1 gap-3">
-              {['Policy',  'Blog', 'Contact'].map((link) => (
-                <li key={link}>
-                  <a href="#" className="group flex items-center gap-2 font-bold hover:text-[#F59E0B] transition-colors text-xs md:text-sm">
-                    <ChevronRight size={14} className="group-hover:translate-x-1 transition-transform text-[#F59E0B]" />
-                    <span className="uppercase tracking-wider">{link}</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
+  {links.map((item) => (
+    <li key={item.name}>
+      <a
+        href={item.url}
+        className="group flex items-center gap-2 font-bold hover:text-[#F59E0B] transition-colors text-xs md:text-sm"
+      >
+        <ChevronRight
+          size={14}
+          className="group-hover:translate-x-1 transition-transform text-[#F59E0B]"
+        />
+        <span className="uppercase tracking-wider">{item.name}</span>
+      </a>
+    </li>
+  ))}
+</ul>
           </div>
 
           {/* 2. CONTACT INFO */}

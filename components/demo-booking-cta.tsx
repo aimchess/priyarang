@@ -3,6 +3,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { Play, Trophy, Star } from "lucide-react";
+import Link from "next/link";
 
 export default function CompactPriyarangCTA() {
   return (
@@ -32,10 +33,13 @@ export default function CompactPriyarangCTA() {
               </h2>
               
               <div className="flex flex-col sm:flex-row items-center gap-6 justify-center lg:justify-start">
-                <button className="w-full sm:w-auto group relative px-8 py-5 bg-[#F59E0B] border-[3px] md:border-4 border-black text-white font-[1000] uppercase tracking-widest text-base md:text-lg rounded-xl shadow-[5px_5px_0px_0px_rgba(0,0,0,1)] hover:shadow-none hover:translate-x-1 hover:translate-y-1 transition-all flex items-center justify-center gap-3">
-                  BOOK FREE DEMO
-                  <Play size={20} fill="white" className="group-hover:scale-110 transition-transform" />
-                </button>
+               <Link
+  href="/contact"
+  className="w-full sm:w-auto group relative px-8 py-5 bg-[#F59E0B] border-[3px] md:border-4 border-black text-white font-[1000] uppercase tracking-widest text-base md:text-lg rounded-xl shadow-[5px_5px_0px_0px_rgba(0,0,0,1)] hover:shadow-none hover:translate-x-1 hover:translate-y-1 transition-all flex items-center justify-center gap-3"
+>
+  BOOK FREE DEMO
+  <Play size={20} fill="white" className="group-hover:scale-110 transition-transform" />
+</Link>
                 
                 <div className="text-center sm:text-left">
                   <p className="text-white font-black text-xl md:text-2xl leading-none">10,000+</p>

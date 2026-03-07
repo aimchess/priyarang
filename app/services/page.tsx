@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import CompactPriyarangCTA from '@/components/demo-booking-cta';
 import ServicesBanner from '@/components/ui/serviceBanner';
+import Link from 'next/link';
 
 export default function ServicesPage() {
   return (
@@ -58,9 +59,12 @@ export default function ServicesPage() {
                     </li>
                   ))}
                 </ul>
-                <button className="w-full py-4 bg-[#1A1A1A] text-white rounded-2xl font-black uppercase tracking-widest hover:bg-[#2563EB] active:scale-95 transition-all text-xs">
-                  Book Private Session
-                </button>
+                <Link
+  href="/contact"
+  className="w-full py-4 bg-[#1A1A1A] text-white rounded-2xl font-black uppercase tracking-widest hover:bg-[#2563EB] active:scale-95 transition-all text-xs flex items-center justify-center"
+>
+  Book Private Session
+</Link>
               </div>
             </motion.div>
 
@@ -94,9 +98,12 @@ export default function ServicesPage() {
                     </li>
                   ))}
                 </ul>
-                <button className="w-full py-4 bg-[#F59E0B] text-white rounded-2xl font-black uppercase tracking-widest hover:bg-orange-700 active:scale-95 transition-all text-xs">
-                  Join A Batch
-                </button>
+                <Link
+  href="/contact"
+  className="w-full py-4 bg-[#F59E0B] text-white rounded-2xl font-black uppercase tracking-widest hover:bg-orange-700 active:scale-95 transition-all text-xs flex items-center justify-center"
+>
+  Join A Batch
+</Link>
               </div>
             </motion.div>
           </div>

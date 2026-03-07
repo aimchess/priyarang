@@ -50,9 +50,9 @@ export default function AchievementsSection() {
   ];
 
   const stats = [
-    { value: "10K+", label: "Champions", icon: Trophy, color: "#2563EB" },
-    { value: "400+", label: "Expert Coaches", icon: Users, color: "#EA580C" },
-    { value: "50+", label: "Countries", icon: Globe, color: "#F59E0B" },
+    { value: "2K+", label: "Champions", icon: Trophy, color: "#2563EB" },
+    { value: "20+", label: "Expert Coaches", icon: Users, color: "#EA580C" },
+    { value: "20+", label: "Countries", icon: Globe, color: "#F59E0B" },
     { value: "15+", label: "Years Exp", icon: Award, color: "#1A1A1A" },
   ];
 
