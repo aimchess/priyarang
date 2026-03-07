@@ -4,6 +4,7 @@
 // import React, { useState, useEffect } from "react";
 // import { MenuIcon, XIcon } from "./ui/BannerIcon";
 
+
 // interface NavItem {
 //   name: string;
 //   href: string;
