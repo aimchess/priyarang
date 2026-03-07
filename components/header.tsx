@@ -41,13 +41,16 @@ export default function Navbar() {
               />
             </div>
             <div className="hidden lg:flex flex-col">
-              <span className="text-sm xl:text-lg font-[900] text-gray-900 leading-none uppercase tracking-tighter">
-                Priyarang
-              </span>
-              <span className="text-[9px] xl:text-[11px] font-bold text-[#4461d7] tracking-[0.1em] uppercase">
-                Chess Academy
-              </span>
-            </div>
+  {/* Main Brand Name with Gradient */}
+  <span className="text-xl xl:text-2xl font-[1000] leading-none uppercase tracking-tighter bg-[#f2a134] bg-clip-text text-transparent">
+    Priyarang
+  </span>
+  
+  {/* Subtitle with the Yellow Color and Elegant Spacing */}
+  <span className="text-[9px] xl:text-[11px] font-black text-[#2563EB] tracking-[0.25em] uppercase mt-1 leading-none">
+    Chess Academy
+  </span>
+</div>
           </Link>
 
           {/* DESKTOP NAV - Perfectly spaced for 8 items */}

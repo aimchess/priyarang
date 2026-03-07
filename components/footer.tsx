@@ -49,7 +49,7 @@ export function Footer() {
                <Trophy size={28} className="text-[#2563EB]" />
             </div>
             <div>
-              <h3 className="text-xl font-black uppercase tracking-widest leading-none">Priyarang Academy</h3>
+              <h3 className="text-xl font-black uppercase tracking-widest leading-none">Priyarang Chess Academy</h3>
               <p className="text-sm font-medium opacity-80 italic mt-1">Nurturing chess champions.</p>
             </div>
           </div>
@@ -134,7 +134,7 @@ export function Footer() {
         {/* --- BOTTOM STRIP --- */}
         <div className="py-6 border-t border-white/20 flex flex-col md:flex-row justify-between items-center gap-4 -mx-4 sm:-mx-6 lg:-mx-12 px-4 sm:px-6 lg:px-12 bg-black/20">
           <p className="text-[10px] font-black uppercase tracking-[0.2em] text-center md:text-left">
-            © {new Date().getFullYear()} Priyarang Academy. All Rights Reserved.
+            © {new Date().getFullYear()} Priyarang Chess Academy. All Rights Reserved.
           </p>
           <div className="flex items-center gap-1.5 text-[10px] font-black uppercase tracking-widest">
             Made with <Heart size={12} className="fill-red-500 text-red-500 animate-pulse" /> by 

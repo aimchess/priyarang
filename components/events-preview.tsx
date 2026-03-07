@@ -126,8 +126,13 @@ const courses = [
     level: "Level 7",
     image: "/expert-pro.png",
     theme: {
-      bg: "bg-[#FFFFFF]", text: "text-[#475569]", btn: "bg-[#64748B]", btnShadow: "shadow-[0_6px_0_#334155]", accent: "bg-[#64748B]/10", border: "hover:border-[#475569]"
-    },
+    bg: "bg-[#FFFFFF]",
+    text: "text-[#0891B2]",
+    btn: "bg-[#22D3EE]",
+    btnShadow: "shadow-[0_6px_0_#0E7490]",
+    accent: "bg-[#22D3EE]/10",
+    border: "hover:border-[#0891B2]"
+  },
     points: [
       "Deep Calculation & Visualization","Dynamic vs Static Evaluation","Advanced Positional Play","Pawn Structure Mastery","Tactical Pattern Expansion","Endgame Expertise","Opening Depth Preparation","Psychological & Practical Skills"
     ],
@@ -145,8 +150,13 @@ const courses = [
     level: "Level 8",
     image: "/grandmaster.png",
     theme: {
-      bg: "bg-[#FFFFFF]", text: "text-[#0F172A]", btn: "bg-[#1E293B]", btnShadow: "shadow-[0_6px_0_#020617]", accent: "bg-[#1E293B]/10", border: "hover:border-[#0F172A]"
-    },
+    bg: "bg-[#FFFFFF]",
+    text: "text-[#B45309]",
+    btn: "bg-[#FBBF24]",
+    btnShadow: "shadow-[0_6px_0_#B45309]",
+    accent: "bg-[#FBBF24]/10",
+    border: "hover:border-[#D97706]"
+  },
     points: [
       "Advanced Thinking System","Dynamic Imbalance Mastery","Advanced Positional Play","Opening Preparation (Master Depth)","Advanced Middlegame Strategy","Psychological & Tournament Skills","Analysis & Improvement System","Professional Preparation Habits"
     ],

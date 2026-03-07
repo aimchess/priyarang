@@ -151,7 +151,7 @@ export default function PracticePortal() {
                   type="password" 
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  placeholder="PRMMYYYY"
+                  placeholder="Enter Passcode"
                   className={`w-full pl-11 pr-4 py-3 sm:py-4 bg-slate-50 border-2 ${error ? 'border-red-500' : 'border-slate-100'} rounded-xl sm:rounded-2xl focus:outline-none focus:ring-4 focus:ring-blue-500/10 focus:border-blue-600 transition-all font-bold tracking-widest text-sm sm:text-base`}
                 />
               </div>
