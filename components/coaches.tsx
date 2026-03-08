@@ -27,16 +27,6 @@ const coaches = [
     bg: "bg-[#2563EB]",
   },
   {
-    id: 3,
-    name: "Shashank Shekhar",
-    role: "Trainer",
-    specialty: "Tactical Patterns",
-    isFideRated: false,
-    image: "/shashank.jpeg",
-    accent: "border-[#F59E0B]",
-    bg: "bg-[#F59E0B]",
-  },
-  {
     id: 4,
     name: "Abhijeet Kumar",
     role: "Trainer",
@@ -55,6 +45,16 @@ const coaches = [
     image: "/pratik.jpeg",
     accent: "border-[#10B981]",
     bg: "bg-[#10B981]",
+  },
+  {
+    id: 3,
+    name: "Shashank Shekhar",
+    role: "Trainer",
+    specialty: "Tactical Patterns",
+    isFideRated: false,
+    image: "/shashank.jpeg",
+    accent: "border-[#F59E0B]",
+    bg: "bg-[#F59E0B]",
   },
 ];
 
