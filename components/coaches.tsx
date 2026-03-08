@@ -5,6 +5,7 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import { Award, Zap, ChevronLeft, ChevronRight, Quote } from "lucide-react";
 
+
 const coaches = [
   {
     id: 1,
