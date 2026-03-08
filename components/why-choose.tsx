@@ -32,7 +32,7 @@ export default function WhyChooseUsSection() {
     },
     {
       title: "Skill Training",
-      description: "Specific drills focused on endgames, tactics, and openings.",
+      description: "Specific drills focused on life skills. Memory, thinking, visualization, vision, time management etc.",
       icon: <Target className="text-[#F59E0B]" size={24} />,
     },
     {

@@ -5,7 +5,7 @@ import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Check, Trophy, BookOpen, ChevronRight, X, Star, Zap } from 'lucide-react';
 
-// ... (courses data remains the same as your provided code)
+// ... (courses data remains the same)
 const courses = [
   {
     title: "Basic",
@@ -208,10 +208,25 @@ export default function CourseSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: idx * 0.05 }}
-              className={`flex flex-col bg-white rounded-[2rem] p-6 border-b-[6px] border-slate-200 ${course.theme.border} transition-all relative group h-full`}
+              className={`flex flex-col bg-white rounded-[2rem] p-6 border-b-[6px] border-slate-200 ${course.theme.border} transition-all relative group h-full overflow-hidden`}
             >
+              {/* --- CHESSBOARD BACKGROUND LAYER --- */}
+              <div 
+                className="absolute inset-0 opacity-[0.05] pointer-events-none"
+                style={{
+                  backgroundImage: `
+                    linear-gradient(45deg, #000 25%, transparent 25%), 
+                    linear-gradient(-45deg, #000 25%, transparent 25%), 
+                    linear-gradient(45deg, transparent 75%, #000 75%), 
+                    linear-gradient(-45deg, transparent 75%, #000 75%)
+                  `,
+                  backgroundSize: '40px 40px',
+                  backgroundPosition: '0 0, 0 20px, 20px -20px, -20px 0px'
+                }}
+              />
+
               {/* Level Badge + SkillMate Right Side */}
-              <div className="flex items-center justify-between mb-6">
+              <div className="flex items-center justify-between mb-6 relative z-10">
                 <div className={`${course.theme.btn} text-white text-[9px] font-black px-3 py-1 rounded-full uppercase`}>
                   {course.level}
                 </div>
@@ -221,17 +236,17 @@ export default function CourseSection() {
                 </div>
               </div>
 
-              <div className="h-32 flex items-center justify-center mb-4">
+              <div className="h-32 flex items-center justify-center mb-4 relative z-10">
                 <div className="relative w-32 h-32 group-hover:scale-110 transition-transform duration-500">
                   <Image src={course.image} alt={course.title} fill className="object-contain" />
                 </div>
               </div>
 
-              <h3 className="text-lg font-black text-slate-900 mb-4 h-12 flex items-center leading-tight">
+              <h3 className="text-lg font-black text-slate-900 mb-4 h-12 flex items-center leading-tight relative z-10">
                 {course.title}
               </h3>
               
-              <ul className="space-y-2 mb-8 flex-grow">
+              <ul className="space-y-2 mb-8 flex-grow relative z-10">
                 {course.points.map((point, pIdx) => (
                   <li key={pIdx} className="flex items-start gap-2">
                     <Check size={14} className={`${course.theme.text} mt-0.5 shrink-0`} />
@@ -240,7 +255,7 @@ export default function CourseSection() {
                 ))}
               </ul>
 
-              <div className="mt-auto pt-2">
+              <div className="mt-auto pt-2 relative z-10">
                 <button 
                   onClick={() => setSelectedCourse(course)}
                   className={`w-full py-4 ${course.theme.btn} text-white rounded-2xl font-black text-[11px] uppercase tracking-widest ${course.theme.btnShadow} active:translate-y-1 active:shadow-none transition-all flex items-center justify-center gap-2`}
@@ -262,9 +277,19 @@ export default function CourseSection() {
                 exit={{ opacity: 0, scale: 0.9, y: 20 }}
                 className="bg-white rounded-[2.5rem] w-full max-w-3xl max-h-[90vh] overflow-hidden flex flex-col shadow-2xl"
               >
-                {/* MODAL HEADER UPDATED */}
-                <div className={`p-6 md:p-8 ${selectedCourse.theme.btn} text-white flex justify-between items-start`}>
-                  <div>
+                {/* MODAL HEADER */}
+                <div className={`p-6 md:p-8 ${selectedCourse.theme.btn} text-white flex justify-between items-start relative`}>
+                   {/* Chessboard pattern also inside modal header for consistency */}
+                  <div 
+                    className="absolute inset-0 opacity-10 pointer-events-none"
+                    style={{
+                      backgroundImage: `linear-gradient(45deg, #000 25%, transparent 25%), linear-gradient(-45deg, #000 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #000 75%), linear-gradient(-45deg, transparent 75%, #000 75%)`,
+                      backgroundSize: '30px 30px',
+                      backgroundPosition: '0 0, 0 15px, 15px -15px, -15px 0px'
+                    }}
+                  />
+                  
+                  <div className="relative z-10">
                     <div className="flex items-center gap-2 mb-1">
                         <Trophy size={14} />
                         <p className="text-[10px] font-black uppercase tracking-widest opacity-90">{selectedCourse.level} Full Roadmap</p>
@@ -272,14 +297,13 @@ export default function CourseSection() {
                     <h2 className="text-2xl md:text-3xl font-black leading-tight">{selectedCourse.title}</h2>
                   </div>
 
-                  <div className="flex flex-col items-end gap-4">
+                  <div className="flex flex-col items-end gap-4 relative z-10">
                     <button 
                       onClick={() => setSelectedCourse(null)} 
                       className="bg-white/20 p-2 rounded-xl hover:bg-white/40 transition-colors"
                     >
                       <X size={20} strokeWidth={3} />
                     </button>
-                    {/* POWERED BY SKILLMATE ON RIGHT */}
                     <div className="bg-white/10 px-3 py-1.5 rounded-full border border-white/20 flex items-center gap-1.5">
                        <Zap size={12} className="fill-white" />
                        <p className="text-[9px] font-black uppercase tracking-widest">Powered by SkillMate™</p>

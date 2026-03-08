@@ -134,25 +134,31 @@ const ContactSection: React.FC = () => {
 
         {/* --- MAP SECTION --- */}
         <div className="mt-16 md:mt-24 space-y-8 md:space-y-10">
-          <div className="flex flex-col items-center text-center space-y-3 md:space-y-4">
-             <div className="px-5 py-2 bg-[#FDF6E9] border border-[#E5D3B3] rounded-full text-[9px] md:text-[10px] font-black uppercase tracking-[0.2em] md:tracking-[0.3em] text-[#8B5E3C]">
-               Campus Location
-             </div>
-             <h3 className="text-3xl md:text-5xl font-[1000] text-[#1A1A1A] uppercase tracking-tighter">Locate Our <span className="text-[#2563EB]">Academy.</span></h3>
-          </div>
+  <div className="flex flex-col items-center text-center space-y-3 md:space-y-4">
+    <div className="px-5 py-2 bg-[#FDF6E9] border border-[#E5D3B3] rounded-full text-[9px] md:text-[10px] font-black uppercase tracking-[0.2em] md:tracking-[0.3em] text-[#8B5E3C]">
+      Campus Location
+    </div>
+    <h3 className="text-3xl md:text-5xl font-[1000] text-[#1A1A1A] uppercase tracking-tighter">
+      Locate Our <span className="text-[#2563EB]">Academy.</span>
+    </h3>
+  </div>
 
-          <div className="relative group max-w-5xl mx-auto">
-             <div className="absolute inset-0 bg-[#2563EB]/5 rounded-[2rem] md:rounded-[3.5rem] rotate-1 group-hover:rotate-0 transition-transform duration-700" />
-             <div className="relative w-full h-[300px] sm:h-[400px] md:h-[450px] rounded-[1.8rem] md:rounded-[3rem] overflow-hidden border-4 md:border-8 border-white shadow-2xl bg-slate-100">
-                <iframe
-                  title="Academy Location"
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3770.7937404179373!2d72.9034!3d19.0834!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTnCsDA1JzAwLjIiTiA3MsKwNTQnMTIuMiJF!5e0!3m2!1sen!2sin!4v1614000000000!5m2!1sen!2sin"
-                  className="w-full h-full border-0"
-                  loading="lazy"
-                />
-             </div>
-          </div>
-        </div>
+  <div className="relative group max-w-5xl mx-auto">
+    <div className="absolute inset-0 bg-[#2563EB]/5 rounded-[2rem] md:rounded-[3.5rem] rotate-1 group-hover:rotate-0 transition-transform duration-700" />
+    
+    <div className="relative w-full h-[300px] sm:h-[400px] md:h-[450px] rounded-[1.8rem] md:rounded-[3rem] overflow-hidden border-4 md:border-8 border-white shadow-2xl bg-slate-100">
+      
+      <iframe
+        title="PriyaRang Chess Academy Location"
+        src="https://maps.google.com/maps?q=PriyaRang%20Chess%20Academy,%20Flat%20122,%20Sunnyvale%20Apt,%201st%20Main,%20Bethel%20Nagar,%20Seegehalli%20Main%20Rd,%20Krishnarajapuram,%20Bengaluru,%20Karnataka%20560036&output=embed"
+        className="w-full h-full border-0"
+        loading="lazy"
+        referrerPolicy="no-referrer-when-downgrade"
+      />
+
+    </div>
+  </div>
+</div>
       </div>
     </section>
   );

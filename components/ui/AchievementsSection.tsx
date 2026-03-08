@@ -15,43 +15,33 @@ import { motion } from 'framer-motion';
 const achievers = [
   {
     id: 1,
-    name: "SUVEER ANGIRASHR",
-    age: 12,
-    achievement: "Won Second Prize In",
-    highlight: "Dubai School Games",
-    description: "Chess Championship.",
-    flag: "https://flagcdn.com/w160/ae.png",
-    image: "/1.jpeg",
+    name: "VIHA JAIN",
+    age: "Elite",
+    achievement: "Outstanding Performance In",
+    highlight: "INTER-SCHOOL CHESS",
+    description: "Secured 2nd Place in Team Competition and 3rd Place Individually on the First Board.",
+    flag: "https://flagcdn.com/w160/in.png",
+    image: "/ach1.jpeg", // Replace with actual image path
   },
   {
     id: 2,
-    name: "SAIEN NAIDU",
-    age: 11,
-    achievement: "Acquiring First Position In",
-    highlight: "South Africa",
-    description: "U-12 Ilembe District Tournament.",
-    flag: "https://flagcdn.com/w160/za.png",
-    image: "/2.jpeg",
+    name: "AAMIR YASSAR",
+    age: "Rated",
+    achievement: "Officially Achieved",
+    highlight: "FIDE RATING",
+    description: "Earned official international recognition and a global chess ranking from FIDE.",
+    flag: "https://flagcdn.com/w160/in.png",
+    image: "/ach2.jpeg", // Replace with actual image path
   },
   {
     id: 3,
-    name: "IVAAN BANSAL",
-    age: 9,
-    achievement: "Ranked Top 5 In",
-    highlight: "International Junior",
-    description: "Dominating the board with precision.",
+    name: "ARYASH",
+    age: "Rising Star",
+    achievement: "Podium Finish At",
+    highlight: "SEIGLE CUP 2026",
+    description: "Demonstrated exceptional strategy to be crowned Runner-Up in this prestigious tournament.",
     flag: "https://flagcdn.com/w160/in.png",
-    image: "/3.webp",
-  },
-  {
-    id: 4,
-    name: "SUVEER ANGIRASHR", 
-    age: 12,
-    achievement: "Won Second Prize In",
-    highlight: "Dubai School Games",
-    description: "Chess Championship.",
-    flag: "https://flagcdn.com/w160/ae.png",
-    image: "/4.avif",
+    image: "/ach3.jpeg", // Replace with actual image path
   },
 ];
 
@@ -79,7 +69,7 @@ export default function AchieversSection() {
               </span>
             </div>
             <h2 className="text-3xl md:text-5xl font-black text-slate-900 leading-none tracking-tight">
-              Little <span className="text-[#2563EB]">Legends</span>
+              Our Chess <span className="text-[#2563EB]">Achievers</span>
               <span className="text-[#F59E0B]">!</span>
             </h2>
           </div>
@@ -116,6 +106,7 @@ export default function AchieversSection() {
             >
               {/* Profile Image Overlay */}
               <div className="absolute -top-12 left-6 z-30 w-28 h-36 md:w-32 md:h-40 rounded-[1.5rem] md:rounded-[2rem] border-[4px] md:border-[6px] border-white shadow-xl overflow-hidden -rotate-3 bg-slate-200">
+                {/* Fallback to a color or specific image if file doesn't exist yet */}
                 <Image src={item.image} alt={item.name} fill className="object-cover" />
                 <div className="absolute top-2 left-2 bg-[#F59E0B] p-1.5 rounded-lg md:rounded-xl border border-white shadow-md">
                     <Crown className="w-2.5 h-2.5 md:w-3 md:h-3 text-white fill-white" />
@@ -131,12 +122,12 @@ export default function AchieversSection() {
                   <Sparkles className="w-[60px] h-[60px] md:w-[80px] md:h-[80px]" strokeWidth={1} />
                 </div>
 
-                {/* Name & Age Block */}
+                {/* Name & Title Block */}
                 <div className="absolute top-6 right-6 md:top-8 md:right-8 text-right">
                   <h3 className="text-base md:text-lg font-black text-white leading-tight tracking-tight uppercase max-w-[120px] md:max-w-[140px]">
                     {item.name}
                   </h3>
-                  <p className="text-[9px] md:text-[10px] font-black text-blue-200 uppercase tracking-widest mt-1">Age: {item.age}</p>
+                  <p className="text-[9px] md:text-[10px] font-black text-blue-200 uppercase tracking-widest mt-1">{typeof item.age === 'number' ? `Age: ${item.age}` : item.age}</p>
                 </div>
 
                 {/* Achievement Body */}
@@ -150,7 +141,7 @@ export default function AchieversSection() {
                       {item.highlight}
                     </p>
                   </div>
-                  <p className="text-white/70 text-[10px] md:text-[11px] font-bold italic leading-snug">
+                  <p className="text-white/90 text-[11px] md:text-[13px] font-bold leading-snug">
                     {item.description}
                   </p>
                 </div>
@@ -162,11 +153,11 @@ export default function AchieversSection() {
                   <div className="flex items-center gap-1.5 md:gap-2 bg-white text-[#2563EB] px-3 md:px-4 py-2 md:py-2.5 rounded-xl md:rounded-2xl rotate-[-4deg] shadow-lg border-2 border-blue-400/20">
                     <Star className="w-3 h-3 md:w-3.5 md:h-3.5 fill-[#F59E0B] text-[#F59E0B]" />
                     <span className="text-[7px] md:text-[8px] font-black uppercase tracking-wider leading-tight">
-                      Academy<br/>Verified
+                      Priyarang<br/>Verified
                     </span>
                   </div>
 
-                  {/* Flag "Stamp" */}
+                  {/* Flag Stamp */}
                   <div className="w-12 h-8 md:w-16 md:h-10 rounded-lg md:rounded-xl border-[3px] md:border-[4px] border-white overflow-hidden shadow-lg bg-white rotate-6">
                     <img src={item.flag} alt="Country Flag" className="w-full h-full object-cover" />
                   </div>

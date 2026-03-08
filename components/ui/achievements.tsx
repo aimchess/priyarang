@@ -112,28 +112,7 @@ export default function AchievementsSection() {
           ))}
         </div>
 
-        {/* --- RECOGNITION STRIP (Dark Banner) --- */}
-        <div className="bg-[#1A1A1A] rounded-[2rem] md:rounded-[3rem] p-8 md:p-14 mb-16 md:mb-24 relative overflow-hidden group">
-          <div className="absolute top-0 right-0 w-48 h-48 md:w-64 md:h-64 bg-[#2563EB]/10 rounded-full blur-[60px] md:blur-[80px] -z-0" />
-          
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12 relative z-10">
-            {[
-              { title: 'Best Academy 2024', org: 'Global Chess Federation', icon: <ShieldCheck className="w-5 h-5" /> },
-              { title: 'Excellence Award', org: 'International Arbiter Council', icon: <Star className="w-5 h-5" /> },
-              { title: 'Top Ranked', org: 'Online Learning Summit', icon: <Zap className="w-5 h-5" /> },
-            ].map((award, idx) => (
-              <div key={idx} className="flex gap-4 items-center">
-                <div className="w-10 h-10 md:w-12 md:h-12 rounded-lg md:rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-[#F59E0B] shrink-0">
-                  {award.icon}
-                </div>
-                <div>
-                  <h4 className="text-white font-black uppercase text-xs md:text-sm tracking-tight">{award.title}</h4>
-                  <p className="text-slate-500 font-bold text-[9px] md:text-[10px] uppercase tracking-widest">{award.org}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
+      
 
         {/* --- STATS SUMMARY (2x2 on Mobile, 4 Cols on Desktop) --- */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 md:gap-12 pt-12 border-t border-slate-100">

@@ -40,16 +40,20 @@ const galleryImages: GalleryImage[] = [
   { id: 6, src: "/14.jpeg", alt: "Tournament Hall", category: "tournaments", title: "Intense Battles", description: "The atmosphere of the tournaments.", span: "md:col-span-1 md:row-span-1" },
   { id: 7, src: "/15.jpeg", alt: "Trophy", category: "tournaments", title: "The Gold Standard", description: "Taking home the prestigious gold trophy.", span: "md:col-span-1 md:row-span-1" },
   { id: 8, src: "/13.jpeg", alt: "Trophy", category: "tournaments", title: "Tournament Experiences", description: "Celebrating consistent tournament success.", span: "md:col-span-1 md:row-span-1" },
-  { id: 9, src: "/17.jpeg", alt: "Fide Arbiter", category: "certificate", title: "Official Certification", description: "Official certification ceremony with international arbiters.", span: "md:col-span-1 md:row-span-2" },
+  { id: 9, src: "/17.jpeg", alt: "Fide Arbiter", category: "tournaments", title: "Official Certification", description: "Official certification ceremony with international arbiters.", span: "md:col-span-1 md:row-span-2" },
   { id: 10, src: "/18.jpeg", alt: "Chess Workshop", category: "events", title: "Podium Finish", description: "Deep dive into tactics.", span: "md:col-span-1 md:row-span-1" },
-  { id: 11, src: "/16.jpeg", alt: "Award Ceremony", category: "certificate", title: "Award Ceremony", description: "Awarding the top performers of the season.", span: "md:col-span-2 md:row-span-1" },
+  { id: 11, src: "/16.jpeg", alt: "Award Ceremony", category: "events", title: "Award Ceremony", description: "Awarding the top performers of the season.", span: "md:col-span-2 md:row-span-1" },
   { id: 12, src: "/24.jpeg", alt: "Tournament Hall", category: "tournaments", title: "Young Champions", description: "Winning tournaments.", span: "md:col-span-1 md:row-span-1" },
   { id: 13, src: "/21.jpeg", alt: "Trophy", category: "tournaments", title: "The Gold Standard", description: "Taking home the prestigious gold trophy.", span: "md:col-span-1 md:row-span-1" },
-  { id: 14, src: "/22.jpeg", alt: "Trophy", category: "tournaments", title: "Young champions", description: "Celebrating consistent tournament success.", span: "md:col-span-1 md:row-span-1" },
-  { id: 15, src: "/25.jpeg", alt: "Fide Arbiter", category: "certificate", title: "International Glory", description: "Winning at International Levels.", span: "md:col-span-1 md:row-span-2" },
-  { id: 16, src: "/23.jpeg", alt: "Chess Workshop", category: "events", title: "Awarding Champions.", description: "Students Bringing glory.", span: "md:col-span-1 md:row-span-1" },
-  { id: 17, src: "/20.jpeg", alt: "Award Ceremony", category: "certificate", title: "International Glory", description: "Awarding the top performers of the season.", span: "md:col-span-2 md:row-span-1" },
-    
+  { id: 14, src: "/22.jpeg", alt: "Trophy", category: "events", title: "Young champions", description: "Celebrating consistent tournament success.", span: "md:col-span-1 md:row-span-1" },
+  { id: 15, src: "/25.jpeg", alt: "Fide Arbiter", category: "events", title: "Our champions", description: "Winning at all Levels.", span: "md:col-span-1 md:row-span-2" },
+  { id: 16, src: "/26.jpeg", alt: "Chess Workshop", category: "tournaments", title: "Awarding Champions.", description: "Students Bringing glory.", span: "md:col-span-1 md:row-span-1" },
+  { id: 17, src: "/30.jpeg", alt: "Award Ceremony", category: "events", title: "International Glory", description: "Awarding the top performers of the season.", span: "md:col-span-2 md:row-span-1" },
+  { id: 13, src: "/28.jpeg", alt: "Trophy", category: "tournaments", title: "The Silver Standard", description: "Taking home the prestigious Silver trophy.", span: "md:col-span-1 md:row-span-1" },
+  { id: 14, src: "/29.jpeg", alt: "Trophy", category: "tournaments", title: "Young champions", description: "Celebrating consistent tournament success.", span: "md:col-span-1 md:row-span-1" },
+  { id: 15, src: "/27.jpeg", alt: "Fide Arbiter", category: "tournaments", title: "Tournament Excellence", description: "Winning at International Levels.", span: "md:col-span-1 md:row-span-2" },
+  { id: 16, src: "/31.jpeg", alt: "Chess Workshop", category: "events", title: "Chamions Competing.", description: "Students Bringing glory.", span: "md:col-span-1 md:row-span-1" },
+  { id: 17, src: "/32.jpeg", alt: "Award Ceremony", category: "events", title: "Young Champions Bringing Glory", description: "Top performers of the season.", span: "md:col-span-2 md:row-span-1" },      
 ];
 
 export default function GallerySection() {

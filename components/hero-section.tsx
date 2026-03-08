@@ -119,7 +119,7 @@ export default function HeroSection() {
             <div className="relative z-10 p-3 md:p-4 bg-white rounded-[2.5rem] md:rounded-[3rem] border-b-[8px] md:border-b-[12px] border-r-[4px] md:border-r-[6px] border-slate-200 group mx-auto max-w-[450px] lg:max-w-none">
               <div className="overflow-hidden rounded-[2rem] md:rounded-[2.5rem] relative aspect-square">
                 <Image 
-                  src="/hero3.png" 
+                  src="/heroimage.png" 
                   alt="Chess Master Student"
                   fill
                   className="object-cover group-hover:scale-105 transition-transform duration-700"

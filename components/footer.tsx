@@ -161,7 +161,7 @@ export function Footer() {
               <div className="bg-white/5 p-4 rounded-2xl border border-white/10">
                 <span className="text-[#F59E0B] font-black uppercase text-[10px] tracking-widest block mb-2">India Head Office</span>
                 <p className="text-xs font-bold leading-relaxed opacity-90">
-                  PriyaRang Chess Academy, Flat #122, Sunnyvale apt 1st Main, Seegehalli Main Rd, Bethel Nagar, Krishnarajapuram, Bengaluru, Karnataka 560036
+                  PriyaRang Chess Academy, Flat #122, Sunnyvale apt 1st Main, Bethel Nagar,  Seegehalli Main Rd, Krishnarajapuram, Bengaluru, Karnataka 560036
                 </p>
               </div>
             </div>
