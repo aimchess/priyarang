@@ -83,11 +83,7 @@ export default function HeroSection() {
                   <div className="flex gap-0.5 text-[#F59E0B]">
                     {[...Array(5)].map((_, i) => <Star key={i} size={14} fill="currentColor" />)}
                   </div>
-<<<<<<< HEAD
                   <p className="text-[10px] font-black text-slate-400 uppercase tracking-tighter">Loved by 2k+ Parents</p>
-=======
-                  <p className="text-[10px] font-black text-slate- uppercase tracking-tighter">Loved by 10k+ Parents</p>
->>>>>>> 855783d2fbb30ced045584f615c53881f0630f91
                 </div>
               </div>
             </motion.div>
