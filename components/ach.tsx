@@ -102,12 +102,12 @@ export default function AchievementPageContent() {
              <div className="flex justify-between items-start">
                <div className="text-white">
                  <p className="text-[9px] md:text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] mb-1">Global Impact</p>
-                 <h4 className="text-4xl md:text-5xl font-black">50+</h4>
+                 <h4 className="text-4xl md:text-5xl font-black">20+</h4>
                </div>
                <span className="text-3xl md:text-4xl">🌍</span>
              </div>
              <p className="text-slate-400 font-bold text-xs md:text-sm mt-4">
-               From beginners to future masters across 50+ countries learning the royal game.
+               From beginners to future masters across 20+ countries learning the royal game.
              </p>
           </motion.div>
 
@@ -133,7 +133,7 @@ export default function AchievementPageContent() {
                 <div className="bg-[#EBF2FF] text-[#2563EB] px-3 md:px-4 py-2 rounded-lg md:rounded-xl font-black text-[9px] md:text-[10px] uppercase tracking-widest">
                   Active Community
                 </div>
-                <p className="text-slate-400 font-bold text-[10px] md:text-[11px]">10,000+ Students Strong</p>
+                <p className="text-slate-400 font-bold text-[10px] md:text-[11px]">2,000+ Students Strong</p>
             </div>
           </motion.div>
         </div>

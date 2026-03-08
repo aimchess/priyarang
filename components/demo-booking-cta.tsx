@@ -42,7 +42,7 @@ export default function CompactPriyarangCTA() {
 </Link>
                 
                 <div className="text-center sm:text-left">
-                  <p className="text-white font-black text-xl md:text-2xl leading-none">10,000+</p>
+                  <p className="text-white font-black text-xl md:text-2xl leading-none">2,000+</p>
                   <p className="text-[#F59E0B] font-bold text-[9px] uppercase tracking-[0.2em] mt-1">Happy Students</p>
                 </div>
               </div>

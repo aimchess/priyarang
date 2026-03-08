@@ -125,7 +125,7 @@ export default function ServicesPage() {
               { title: "Flexibility", desc: "Learn at your own pace from the comfort of home.", icon: Clock, color: "#2563EB" },
               { title: "Interactive", desc: "Gamified puzzles and interactive digital tools.", icon: Gamepad2, color: "#EA580C" },
               { title: "24/7 Access", desc: "Revisit lessons and practice anytime, anywhere.", icon: Zap, color: "#F59E0B" },
-              { title: "Global Reach", desc: "Connect with chess enthusiasts across 50+ nations.", icon: Globe, color: "#2563EB" }
+              { title: "Global Reach", desc: "Connect with chess enthusiasts across 20+ nations.", icon: Globe, color: "#2563EB" }
             ].map((feature, i) => (
               <div key={i} className="bg-white p-6 md:p-8 rounded-[2rem] border border-slate-100 shadow-xl group hover:border-[#2563EB] transition-all">
                 <feature.icon size={32} style={{ color: feature.color }} className="mb-4 md:mb-6 group-hover:scale-110 transition-transform" />

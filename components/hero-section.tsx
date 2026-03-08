@@ -3,7 +3,7 @@
 import React from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { Play, Star, ShieldCheck, Users, Globe, Sparkles } from "lucide-react";
+import { Star, ShieldCheck, Users, Globe, Sparkles, Zap } from "lucide-react";
 import { useDemoModal } from "@/context/DemoContext";
 
 export default function HeroSection() {
@@ -49,7 +49,7 @@ export default function HeroSection() {
               transition={{ delay: 0.2 }}
               className="text-lg md:text-xl text-slate-600 max-w-xl leading-relaxed font-bold mx-auto lg:mx-0"
             >
-              We turn screen time into <span className="text-slate-900 underline decoration-[#F59E0B] decoration-4 underline-offset-4">brain power</span>. Join the elite academy where 10k+ kids learn strategy through play.
+              We turn screen time into <span className="text-slate-900 underline decoration-[#F59E0B] decoration-4 underline-offset-4">brain power</span>. Join the elite academy where 2k+ kids learn strategy through play.
             </motion.p>
 
             <motion.div 
@@ -58,7 +58,6 @@ export default function HeroSection() {
               transition={{ delay: 0.3 }}
               className="flex flex-col sm:flex-row gap-6 items-center lg:items-start justify-center lg:justify-start"
             >
-              {/* 3D Button Style */}
               <button 
                 onClick={openDemoModal}
                 className="w-full sm:w-auto group flex items-center justify-center gap-3 bg-[#2563EB] text-white px-8 md:px-10 py-4 md:py-5 rounded-2xl font-black text-lg md:text-xl uppercase tracking-wider shadow-[0_8px_0_#1E40AF] hover:shadow-[0_2px_0_#1E40AF] hover:translate-y-[6px] active:shadow-none transition-all"
@@ -84,12 +83,12 @@ export default function HeroSection() {
                   <div className="flex gap-0.5 text-[#F59E0B]">
                     {[...Array(5)].map((_, i) => <Star key={i} size={14} fill="currentColor" />)}
                   </div>
-                  <p className="text-[10px] font-black text-slate-400 uppercase tracking-tighter">Loved by 10k+ Parents</p>
+                  <p className="text-[10px] font-black text-slate-400 uppercase tracking-tighter">Loved by 2k+ Parents</p>
                 </div>
               </div>
             </motion.div>
 
-            {/* --- INVENTORY STYLE STATS --- */}
+            {/* --- STATS GRID --- */}
             <motion.div 
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -97,9 +96,9 @@ export default function HeroSection() {
               className="grid grid-cols-3 gap-3 md:gap-4 pt-4 md:pt-8"
             >
               {[
-                { icon: <Globe size={20} />, label: "Countries", val: "50+" },
-                { icon: <ShieldCheck size={20} />, label: "Experts", val: "400+" },
-                { icon: <Users size={20} />, label: "Kids", val: "10k+" },
+                { icon: <Globe size={20} />, label: "Countries", val: "20+" },
+                { icon: <ShieldCheck size={20} />, label: "Experts", val: "20+" },
+                { icon: <Users size={20} />, label: "Kids", val: "2k+" },
               ].map((stat, i) => (
                 <div key={i} className="bg-white p-3 md:p-4 rounded-2xl md:rounded-3xl border-b-4 border-r-2 border-slate-200 flex flex-col items-center lg:items-start gap-1">
                    <div className="text-[#2563EB]">{stat.icon}</div>
@@ -128,19 +127,22 @@ export default function HeroSection() {
                 />
               </div>
               
-              {/* Character Accent (Play Button) */}
-              <div className="absolute -top-4 -right-4 md:-top-6 md:-right-6 w-16 h-16 md:w-29 md:h-29 bg-[#2563EB] rounded-full border-[6px] md:border-[8px] border-[#F8FBFF] flex items-center justify-center rotate-12 shadow-xl overflow-hidden">
-  
-  <Image
-    src="/play.gif"   // place gif in public folder
-    alt="Play"
-    width={40}
-    height={40}
-    className="md:w-18 md:h-18 object-contain"
-    priority
-  />
+              {/* --- SKILLMATE BRANDING TAG (Top Right) --- */}
+              <div className="absolute -top-4 -right-2 md:-top-6 md:-right-4 flex flex-col items-end">
+                <div className="bg-white px-4 py-2 md:px-5 md:py-3 rounded-2xl shadow-xl border-2 border-blue-50/50 flex flex-col items-end">
+                  <div className="flex items-center gap-1.5 mb-0.5">
+                    <Zap size={12} className="text-[#2563EB] fill-[#2563EB]" />
+                    <span className="text-[10px] md:text-xs font-black text-slate-400 uppercase tracking-widest leading-none">
+                      Powered by
+                    </span>
+                  </div>
+                  <span className="text-sm md:text-lg font-[1000] text-[#2563EB] uppercase tracking-tighter leading-none">
+                    SkillMate™
+                  </span>
+                </div>
+                {/* Visual Connector Dot */}
+              </div>
 
-</div>
             </div>
 
             {/* Background Spinning Shape */}

@@ -34,7 +34,7 @@ export default function AchievementsSection() {
     {
       year: '2022',
       title: 'Global Outreach',
-      description: 'Expanded training presence to students across 50+ countries worldwide.',
+      description: 'Expanded training presence to students across 20+ countries worldwide.',
       icon: <Globe className="w-6 h-6 md:w-7 md:h-7" />,
       accent: '#F59E0B',
       bg: 'bg-amber-50'

@@ -16,6 +16,8 @@ import {
   Heart,
   Trophy
 } from "lucide-react";
+import { FaFacebook, FaInstagram } from "react-icons/fa";
+import { SiGooglemaps } from "react-icons/si";
 const links = [
   { name: "Policy", url: "/policy" },
   { name: "Blog", url: "/blog" },
@@ -23,19 +25,19 @@ const links = [
 ];
 const socials = [
   {
-    icon: Facebook,
+    icon: FaFacebook,
     link: "https://www.facebook.com/PriyaRangChessAcademy",
     color: "text-[#1877F2] hover:bg-[#1877F2]"
   },
   {
-    icon: Instagram,
+    icon: FaInstagram,
     link: "https://www.instagram.com/anishpv02?igsh=MW9tOWZvZ2xucm94cg==",
     color: "text-[#E4405F] hover:bg-[#E4405F]"
   },
   {
-    icon: MapPin, // Google Business
+    icon: SiGooglemaps, // Google Maps / Business
     link: "https://share.google/4hrO73AuEb9MertWM",
-    color: "text-[#EA4335] hover:bg-[#EA4335]"
+    color: "text-[#34A853] hover:bg-[#34A853]"
   }
 ];
 

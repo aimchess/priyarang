@@ -195,19 +195,20 @@ export default function GrowthPathway() {
         </div>
 
         {/* Bottom CTA Section */}
-        <motion.div 
-           initial={{ opacity: 0, scale: 0.98 }}
-           whileInView={{ opacity: 1, scale: 1 }}
-           viewport={{ once: true }}
-           className="mt-12 md:mt-16 p-6 md:p-8 bg-[#2563EB] rounded-[1.5rem] md:rounded-[2.5rem] border-b-[6px] border-[#1E40AF] text-center text-white"
-        >
-          <p className="text-lg md:text-xl font-black uppercase tracking-wider">
-            Ready to start the journey? ♟️
-          </p>
-          <p className="text-blue-100 text-xs md:text-sm font-bold mt-1 opacity-90 px-4">
-            Every Grandmaster started with Level 1: Cognitive Awakening.
-          </p>
-        </motion.div>
+        <motion.div
+  initial={{ opacity: 0, scale: 0.98 }}
+  whileInView={{ opacity: 1, scale: 1 }}
+  viewport={{ once: true }}
+  className="mt-12 md:mt-16 p-6 md:p-8 bg-[#2563EB] rounded-[1.5rem] md:rounded-[2.5rem] text-center text-white"
+>
+  <p className="text-lg md:text-xl font-black uppercase tracking-wider">
+    Ready to start the journey? ♟️
+  </p>
+
+  <p className="text-blue-100 text-xs md:text-sm font-bold mt-1 opacity-90 px-4">
+    Every Grandmaster started with Level 1: Cognitive Awakening.
+  </p>
+</motion.div>
       </div>
     </section>
   );

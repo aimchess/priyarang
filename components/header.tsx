@@ -30,7 +30,7 @@ export default function Navbar() {
         <div className="flex items-center h-16 sm:h-20 lg:h-24">
           
           {/* --- LOGO (Visible on all screens now) --- */}
-          <Link href="/" className="flex items-center gap-2 sm:gap-3 shrink-0">
+          <Link href="/" className="flex items-center gap-0 sm:gap-1 shrink-0">
             <div className="w-10 h-10 sm:w-12 sm:h-12 lg:w-14 lg:h-14 relative shrink-0">
               <Image
                 src="/logo1.jpeg"

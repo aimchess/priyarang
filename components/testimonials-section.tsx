@@ -11,23 +11,39 @@ const testimonials = [
   {
     id: 1,
     name: "Sangeeta",
-    text: "My daughter really has improved her game after joining Anish Sir's classes. Teaching method is really good according to the level of kids. She enjoys each activity in her class whether it's tournaments,puzzles or learning new techniques. Thank you so much.",
+    text: "My daughter has improved her game significantly after joining the classes. The teaching method is perfectly tailored to her level, and she enjoys every activity from tournaments to puzzles. Thank you for the wonderful support and techniques.",
     image: "/sangeeta.png", 
     country: "India",
     flag: "https://flagcdn.com/w160/in.png"
   },
   {
     id: 2,
-    name: "Ankita Jain",
-    text: "I enrolled my child with Deepa Ma’am a year back. She is patient too and hence hears all her problems and comes with the solution. I never felt that my child is disinterested in her class.My child has improved a lot under her guidance. Thank you Deepa Ma’am for your kind support.",
-    image: "/ankita.png", 
+    name: "Nilanjana Sarkar",
+    text: "My daughter loves the classes conducted by the academy. She has learned so much from the teachers, who teach effortlessly with great patience. Every query is resolved with practical moves and clear logic. We are very happy with the progress.",
+    image: "/nilanjana.png", 
     country: "India",
     flag: "https://flagcdn.com/w160/in.png"
   },
   {
     id: 3,
+    name: "Yassar Sharaafath",
+    text: "My 6-year-old son recently started chess classes and is thoroughly enjoying the experience. The passion and dedication shown by the mentor are remarkable. It's a fantastic environment for young beginners to develop a genuine love for the game.",
+    image: "/yassar.png", 
+    country: "India",
+    flag: "https://flagcdn.com/w160/in.png"
+  },
+  {
+    id: 4,
+    name: "Manasa Chamarthi",
+    text: "From day one, my son was actively engaged and asking questions with confidence. The 60-minute sessions are so interactive that kids never get bored. The modern teaching techniques and friendly materials make it the best way to learn chess.",
+    image: "/manasa.png", 
+    country: "India",
+    flag: "https://flagcdn.com/w160/in.png"
+  },
+  {
+    id: 5,
     name: "Smitha Vinod",
-    text: "The structured curriculum and the individual attention given to each student is what sets Priyarang apart. My daughter's FIDE rating improved significantly within 6 months. I think it is the one of best chess academy in India.",
+    text: "The structured curriculum and individual attention set Priyarang apart from others. My daughter's strategic thinking and rating improved significantly within six months. It is definitely one of the best chess academies for dedicated learning.",
     image: "/smitha.png", 
     country: "India",
     flag: "https://flagcdn.com/w160/in.png"

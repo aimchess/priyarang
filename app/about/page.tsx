@@ -8,6 +8,7 @@ import TeamSection from "@/components/ui/team-section";
 import FinalCTASection from "@/components/ui/final-cta-section";
 import DemoBookingCTA from "@/components/demo-booking-cta";
 import MissionVisionSection from "@/components/ui/vision";
+import CoachesSection from "@/components/coaches";
 
 export default function AboutPage() {
   return (
@@ -17,6 +18,7 @@ export default function AboutPage() {
       <MissionVisionSection/>
       <AchievementsSection />
       <TeamSection />
+      <CoachesSection/>
       <FaqSection />
       <TestimonialsSection />
       <DemoBookingCTA />

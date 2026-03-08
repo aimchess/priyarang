@@ -11,14 +11,13 @@ import {
   Crown,
   Sword,
   CheckCircle2,
-  Phone,
   KeyRound,
   AlertCircle,
   LogOut
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
-// --- DATA ---
+// ... (practiceData remains the same)
 const practiceData = [
     {
       category: "The Foundations",
@@ -124,154 +123,118 @@ export default function PracticePortal() {
     }
   };
 
-  // --- LOCK SCREEN UI ---
   if (!isAuthenticated) {
     return (
-      <div className="pt-25 min-h-screen bg-slate-50 flex items-center justify-center p-4 sm:p-6">
-        <motion.div 
-          initial={{ opacity: 0, scale: 0.95 }}
-          animate={{ opacity: 1, scale: 1 }}
-          className="max-w-md w-full bg-white rounded-[2rem] sm:rounded-[2.5rem] shadow-2xl border border-slate-100 overflow-hidden"
-        >
-          <div className="bg-blue-600 p-8 sm:p-10 text-center text-white relative">
-            <div className="inline-flex items-center justify-center w-16 h-16 sm:w-20 sm:h-20 bg-white/20 backdrop-blur-md rounded-2xl sm:rounded-3xl mb-4 sm:mb-6">
-              <Lock size={32} className="text-white sm:hidden" />
-              <Lock size={40} className="text-white hidden sm:block" />
+        <div className="pt-25 min-h-screen bg-slate-50 flex items-center justify-center p-4">
+          <motion.div 
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            className="max-w-md w-full bg-white rounded-[2.5rem] shadow-2xl border border-slate-100 overflow-hidden"
+          >
+            <div className="bg-blue-600 p-8 text-center text-white">
+              <div className="inline-flex items-center justify-center w-16 h-16 bg-white/20 backdrop-blur-md rounded-2xl mb-4">
+                <Lock size={32} className="text-white" />
+              </div>
+              <h2 className="text-2xl font-[900] uppercase tracking-tight">Private Access</h2>
             </div>
-            <h2 className="text-2xl sm:text-3xl font-[900] tracking-tight uppercase">Private Access</h2>
-            <p className="text-blue-100 text-xs sm:text-sm mt-2 font-medium opacity-90">PriyaRang Chess Academy Portal</p>
-          </div>
-
-          <form onSubmit={handleLogin} className="p-6 sm:p-10 space-y-5 sm:space-y-6">
-            <div className="space-y-2">
-              <label className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500 ml-1">Monthly Passcode</label>
-              <div className="relative">
-                <KeyRound className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" size={18} />
+            <form onSubmit={handleLogin} className="p-8 space-y-6">
+              <div className="space-y-2">
+                <label className="text-[10px] font-black uppercase tracking-widest text-slate-400 ml-1">Passcode</label>
                 <input 
                   type="password" 
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  placeholder="Enter Passcode"
-                  className={`w-full pl-11 pr-4 py-3 sm:py-4 bg-slate-50 border-2 ${error ? 'border-red-500' : 'border-slate-100'} rounded-xl sm:rounded-2xl focus:outline-none focus:ring-4 focus:ring-blue-500/10 focus:border-blue-600 transition-all font-bold tracking-widest text-sm sm:text-base`}
+                  placeholder="••••••"
+                  className="w-full px-6 py-4 bg-slate-50 border-2 border-slate-100 rounded-2xl focus:border-blue-600 outline-none font-bold text-center tracking-[0.5em]"
                 />
               </div>
-              {error && (
-                <p className="text-red-500 text-[11px] font-bold flex items-center gap-1 mt-2">
-                  <AlertCircle size={14} /> Incorrect password.
-                </p>
-              )}
-            </div>
-
-            <button 
-              type="submit"
-              className="w-full bg-slate-900 text-white py-4 sm:py-5 rounded-xl sm:rounded-2xl font-black uppercase tracking-widest hover:bg-blue-600 transition-all shadow-lg active:scale-[0.98] text-sm sm:text-base"
-            >
-              Unlock Training
-            </button>
-
-            <p className="text-slate-400 text-[9px] sm:text-[10px] uppercase font-bold tracking-widest text-center leading-relaxed">
-              Confidential Document<br/>Sharing strictly prohibited
-            </p>
-          </form>
-        </motion.div>
-      </div>
+              <button type="submit" className="w-full bg-slate-900 text-white py-5 rounded-2xl font-black uppercase tracking-widest hover:bg-blue-600 transition-all">Unlock</button>
+            </form>
+          </motion.div>
+        </div>
     );
   }
 
-  // --- AUTHENTICATED PORTAL UI ---
   return (
     <div className="pt-25 min-h-screen bg-[#F8FAFC]">
       <header className="bg-white border-b sticky top-0 z-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 sm:py-4 flex flex-col md:flex-row justify-between items-center gap-4">
-          <div className="flex items-center justify-between w-full md:w-auto gap-3">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col md:flex-row justify-between items-center gap-4">
+          <div className="flex items-center justify-between w-full md:w-auto">
             <div className="flex items-center gap-3">
-              <div className="w-9 h-9 sm:w-10 sm:h-10 bg-blue-600 rounded-lg sm:rounded-xl flex items-center justify-center text-white shadow-lg shadow-blue-200 flex-shrink-0">
-                <Trophy size={20} className="sm:hidden" />
-                <Trophy size={24} className="hidden sm:block" />
+              <div className="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center text-white shadow-lg">
+                <Trophy size={22} />
               </div>
               <div>
-                <h1 className="text-base sm:text-xl font-black text-slate-900 tracking-tight uppercase leading-none">PriyaRang</h1>
-                <p className="text-[9px] sm:text-[10px] font-bold text-green-600 uppercase tracking-widest mt-1">Authorized</p>
+                <h1 className="text-xl font-black text-slate-900 uppercase leading-none">PriyaRang</h1>
+                <p className="text-[10px] font-bold text-green-600 uppercase tracking-widest mt-1">Authorized</p>
               </div>
             </div>
-            
-            {/* Mobile Logout Icon */}
-            <button 
-                onClick={() => { localStorage.removeItem('pr_auth'); window.location.reload(); }}
-                className="md:hidden p-2 text-slate-400 hover:text-red-500 transition-colors"
-            >
-                <LogOut size={20} />
-            </button>
+            <button onClick={() => { localStorage.removeItem('pr_auth'); window.location.reload(); }} className="md:hidden p-2 text-slate-400"><LogOut size={20} /></button>
           </div>
           
-          <div className="flex items-center gap-3 sm:gap-6 w-full md:w-auto">
-            <div className="relative flex-grow md:w-64">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" size={14} />
-              <input 
-                type="text" 
-                placeholder="Find module..." 
-                className="w-full pl-9 pr-4 py-2 bg-slate-100 border-none rounded-full text-xs sm:text-sm focus:ring-2 focus:ring-blue-500 transition-all font-medium"
-                onChange={(e) => setSearchTerm(e.target.value)}
-              />
-            </div>
-            <button 
-                onClick={() => { localStorage.removeItem('pr_auth'); window.location.reload(); }}
-                className="hidden md:block text-xs font-black text-slate-400 hover:text-red-500 uppercase tracking-widest transition-colors"
-            >
-                Lock Portal
-            </button>
+          <div className="relative w-full md:w-64">
+            <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" size={16} />
+            <input 
+              type="text" 
+              placeholder="Search modules..." 
+              className="w-full pl-10 pr-4 py-2.5 bg-slate-100 border-none rounded-full text-sm font-medium focus:ring-2 focus:ring-blue-500"
+              onChange={(e) => setSearchTerm(e.target.value)}
+            />
           </div>
         </div>
       </header>
 
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
-        <div className="mb-10 sm:mb-16 text-center md:text-left">
-          <motion.h2 
-            initial={{ opacity: 0 }} animate={{ opacity: 1 }}
-            className="text-2xl sm:text-4xl md:text-5xl font-[900] text-slate-900 mb-3 tracking-tight"
-          >
-            Practice Makes <span className="italic font-serif text-amber-500">Perfect.</span>
-          </motion.h2>
-          <p className="text-slate-500 max-w-2xl text-sm sm:text-lg font-medium leading-relaxed">
-            Welcome back, Champion. Select a module below to begin your training sessions.
-          </p>
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div className="mb-16 text-center md:text-left">
+          <h2 className="text-3xl md:text-5xl font-[900] text-slate-900 mb-4 tracking-tight">
+            Practice Makes <span className="text-blue-600 italic">Perfect.</span>
+          </h2>
+          <p className="text-slate-500 text-lg font-medium">Select a training module to begin your session.</p>
         </div>
 
-        <div className="space-y-12 sm:space-y-16">
+        <div className="space-y-16">
           {practiceData.map((section, sIdx) => (
             <section key={sIdx}>
-              <div className="flex items-center gap-3 mb-6 sm:mb-8">
-                <div className="p-1.5 sm:p-2 bg-white rounded-lg shadow-sm border border-slate-100 flex-shrink-0">
-                  {section.icon}
-                </div>
-                <h3 className="text-sm sm:text-xl font-extrabold text-slate-800 uppercase tracking-wider truncate">
-                  {section.category}
-                </h3>
-                <div className="flex-grow h-[1px] bg-slate-200 ml-2"></div>
+              <div className="flex items-center gap-3 mb-8">
+                <div className="p-2 bg-white rounded-xl shadow-sm border border-slate-100">{section.icon}</div>
+                <h3 className="text-lg font-black text-slate-800 uppercase tracking-widest">{section.category}</h3>
+                <div className="flex-grow h-[1px] bg-slate-200"></div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {section.items
                   .filter(item => item.title.toLowerCase().includes(searchTerm.toLowerCase()))
-                  .map((item, iIdx) => (
+                  .map((item) => (
                   <motion.a
                     key={item.id}
                     href={item.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    whileHover={{ y: -4 }}
+                    whileHover={{ y: -5, scale: 1.01 }}
                     whileTap={{ scale: 0.98 }}
-                    className="group bg-white p-4 sm:p-5 rounded-xl sm:rounded-2xl border border-slate-100 shadow-sm hover:shadow-md hover:border-blue-100 transition-all flex justify-between items-center"
+                    className="group relative bg-white p-8 rounded-[2rem] border border-slate-100 shadow-sm hover:shadow-xl transition-all duration-300 flex items-center justify-between overflow-hidden"
                   >
-                    <div className="space-y-1 overflow-hidden">
-                      <span className="text-[9px] font-bold text-blue-600 uppercase tracking-widest bg-blue-50 px-1.5 py-0.5 rounded">M{item.id}</span>
-                      <h4 className="font-bold text-slate-800 group-hover:text-blue-600 transition-colors text-sm sm:text-base truncate pr-2">
-                        {item.title}
-                      </h4>
+                    {/* Badge & Title Column */}
+                    <div className="flex flex-col items-start gap-1">
+                        {/* The "M0" Styled Badge */}
+                        <div className="px-2 py-0.5 bg-[#F0F7FF] rounded-md mb-1.5">
+                            <span className="text-[10px] font-black text-[#2563EB] tracking-tighter uppercase">
+                                M{item.id}
+                            </span>
+                        </div>
+                        {/* The Title - styled specifically like your request */}
+                        <h4 className="text-xl md:text-2xl font-[800] text-[#1E293B] tracking-tight group-hover:text-blue-600 transition-colors">
+                            {item.title}
+                        </h4>
                     </div>
-                    <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-slate-50 flex items-center justify-center text-slate-400 group-hover:bg-blue-600 group-hover:text-white transition-all flex-shrink-0">
-                      <ChevronRight size={16} />
+
+                    {/* Right Circular Button - Exact look from your image */}
+                    <div className="shrink-0 w-12 h-12 rounded-full bg-[#F8FAFC] flex items-center justify-center text-[#64748B] group-hover:bg-blue-600 group-hover:text-white transition-all duration-300 shadow-sm">
+                        <ChevronRight size={22} strokeWidth={2.5} />
                     </div>
+
+                    {/* Subtle Hover Glow Effect */}
+                    <div className="absolute -inset-1 bg-gradient-to-r from-blue-600/0 to-blue-600/5 opacity-0 group-hover:opacity-100 transition-opacity" />
                   </motion.a>
                 ))}
               </div>
@@ -280,19 +243,8 @@ export default function PracticePortal() {
         </div>
       </main>
 
-      <footer className="mt-20 border-t bg-slate-900 text-white py-10 px-6">
-        <div className="max-w-7xl mx-auto flex flex-col items-center text-center gap-6">
-          <div className="flex flex-col items-center">
-            <div className="flex items-center gap-2 mb-2">
-              <Lock size={12} className="text-amber-500" />
-              <p className="text-amber-500 text-[10px] font-black uppercase tracking-[0.2em]">Confidential Portal</p>
-            </div>
-            <p className="text-slate-400 text-xs sm:text-sm">Mob: +91 - 9900514272</p>
-          </div>
-          <p className="text-slate-600 text-[9px] uppercase font-bold tracking-[0.3em]">
-            PriyaRang Chess Academy © 2026
-          </p>
-        </div>
+      <footer className="mt-20 border-t bg-slate-900 py-12 text-center">
+        <p className="text-slate-500 text-[10px] font-black uppercase tracking-[0.4em]">PriyaRang Chess Academy © 2026</p>
       </footer>
     </div>
   );

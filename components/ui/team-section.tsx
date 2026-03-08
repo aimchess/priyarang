@@ -44,7 +44,7 @@ export default function TeamSection() {
               {/* Main Profile Image */}
               <div className="relative rounded-[2rem] md:rounded-[3rem] border-[6px] md:border-[8px] border-white overflow-hidden shadow-2xl bg-slate-100 aspect-[4/5] z-10">
                 <Image 
-                  src="/coach.png" 
+                  src="/anish.png" 
                   alt="Anish PV" 
                   fill
                   className="object-cover transition-transform duration-700 group-hover:scale-105"

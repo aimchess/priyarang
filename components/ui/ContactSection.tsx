@@ -70,7 +70,7 @@ const ContactSection: React.FC = () => {
               </div>
               
               <div className="space-y-6 md:space-y-8">
-                <ContactInfoItem icon={<Phone />} label="Direct Line" value="++91 99005 14272" />
+                <ContactInfoItem icon={<Phone />} label="Direct Line" value="+91 99005 14272" />
                 <ContactInfoItem icon={<Mail />} label="Academic Support" value="contact@priyarang.com" />
                 <ContactInfoItem icon={<MapPin />} label="Global HQ" value="Bengaluru, Karnataka" />
               </div>
