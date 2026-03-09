@@ -89,7 +89,7 @@ export default function BlogPage() {
   });
 
   return (
-    <div className="bg-white font-sans selection:bg-[#F59E0B] selection:text-white overflow-hidden">
+    <div className="bg-white font-sans selection:bg-[#F59E0B] selection:text-white overflow-hidden py-14">
       <JournalBanner/>
 
       <section className="py-12 md:py-20">

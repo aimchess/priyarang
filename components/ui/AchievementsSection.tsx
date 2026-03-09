@@ -15,7 +15,7 @@ import { motion } from 'framer-motion';
 const achievers = [
   { id: 1, name: "VIHA JAIN", age: "Elite", achievement: "Outstanding Performance In", highlight: "INTER-SCHOOL CHESS", description: "Secured 2nd Place in Team Competition and 3rd Place Individually on the First Board.", flag: "https://flagcdn.com/w160/in.png", image: "/ach1.jpeg" },
   { id: 2, name: "AAMIR YASSAR", age: "Rated", achievement: "Officially Achieved", highlight: "FIDE RATING", description: "Earned official international recognition and a global chess ranking from FIDE.", flag: "https://flagcdn.com/w160/in.png", image: "/ach2.jpeg" },
-  { id: 3, name: "AARYASH", age: "Rising Star", achievement: "Podium Finish At", highlight: "SEIGLE CUP 2026", description: "Demonstrated exceptional strategy to be crowned Runner-Up in this prestigious tournament.", flag: "https://flagcdn.com/w160/in.png", image: "/ach3.jpeg" },
+  { id: 3, name: "AARYASH", age: "Rising Star", achievement: "Podium Finish At", highlight: "SEIGLE CUP 2026", description: "Demonstrated exceptional strategy to be crowned Runner-Up in this prestigious tournament.", flag: "https://flagcdn.com/w160/us.png", image: "/ach3.jpeg" },
   { id: 4, name: "Laasya", age: "Rated", achievement: "Champion", highlight: "USA OPEN CHESS TOURNAMENT", description: "Won first prize in the USA open chess tournament.", flag: "https://flagcdn.com/w160/us.png", image: "/laasya.jpeg" },
 ];
 
@@ -58,7 +58,7 @@ export default function AchieversSection() {
         {/* --- CARDS ROW --- */}
         <div 
           ref={scrollRef}
-          className="flex gap-6 md:gap-8 overflow-x-auto no-scrollbar snap-x snap-mandatory pb-12 pt-32 md:pt-40 px-4 scroll-pl-4 md:scroll-pl-0"
+          className="flex gap-6 md:gap-8 overflow-x-auto no-scrollbar snap-x snap-mandatory pb-12 pt-32 md:pt-20 px-4 scroll-pl-4 md:scroll-pl-0"
         >
           {achievers.map((item, index) => (
             <motion.div 

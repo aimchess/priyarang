@@ -5,8 +5,12 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import { Trophy, Medal, Star, Rocket, Sparkles, ChevronRight } from "lucide-react";
 import Link from "next/link";
+import { useDemoModal } from "@/context/DemoContext"; 
+
 
 export default function AchievementPageContent() {
+  const { openDemoModal } = useDemoModal();
+
   return (
     <section className="py-12 md:py-20 bg-[#F8FBFF] font-sans overflow-hidden">
       <div className="container mx-auto px-4 sm:px-6 lg:px-12 max-w-7xl">
@@ -139,44 +143,45 @@ export default function AchievementPageContent() {
         </div>
 
         {/* --- COMPACT CTA --- */}
-        <motion.div 
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="relative bg-white rounded-[2rem] md:rounded-[2.5rem] p-6 sm:p-8 md:p-12 border-b-[6px] md:border-b-[8px] border-r-[3px] md:border-r-[4px] border-slate-200 text-center overflow-hidden group"
-        >
-          {/* Decorative Sparks */}
-          <Sparkles className="absolute top-4 left-4 md:top-6 md:left-6 text-[#F59E0B] opacity-20 group-hover:rotate-12 transition-transform w-8 h-8 md:w-10 md:h-10" />
-          <Sparkles className="absolute bottom-4 right-4 md:bottom-6 md:right-6 text-[#2563EB] opacity-20 group-hover:-rotate-12 transition-transform w-8 h-8 md:w-10 md:h-10" />
+       <motion.div 
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      className="relative bg-white rounded-[2rem] md:rounded-[2.5rem] p-6 sm:p-8 md:p-12 border-b-[6px] md:border-b-[8px] border-r-[3px] md:border-r-[4px] border-slate-200 text-center overflow-hidden group"
+    >
+      {/* Decorative Sparks */}
+      <Sparkles className="absolute top-4 left-4 md:top-6 md:left-6 text-[#F59E0B] opacity-20 group-hover:rotate-12 transition-transform w-8 h-8 md:w-10 md:h-10" />
+      <Sparkles className="absolute bottom-4 right-4 md:bottom-6 md:right-6 text-[#2563EB] opacity-20 group-hover:-rotate-12 transition-transform w-8 h-8 md:w-10 md:h-10" />
 
-          <div className="relative z-10 max-w-2xl mx-auto space-y-4 md:space-y-6">
-            <h3 className="text-2xl sm:text-3xl md:text-4xl font-black text-slate-900 leading-tight">
-              Ready to Write Your <br />
-              <span className="text-[#2563EB]">Success Story?</span>
-            </h3>
-            <p className="text-slate-500 font-bold text-sm md:text-base">
-              Join the academy and take your first step toward becoming a chess legend.
-            </p>
-            
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
-              <Link
-    href="/contact"
-    className="flex items-center justify-center gap-2 px-8 md:px-10 py-4 md:py-5 bg-[#2563EB] text-white rounded-xl md:rounded-2xl font-black text-[10px] md:text-xs uppercase tracking-widest shadow-[0_5px_0_#1E40AF] md:shadow-[0_6px_0_#1E40AF] hover:translate-y-[2px] md:hover:translate-y-[4px] active:shadow-none transition-all w-full sm:w-auto"
-  >
-    Book a Free Demo
-    <Rocket className="w-4 h-4 md:w-[18px] md:h-[18px]" />
-  </Link>
+      <div className="relative z-10 max-w-2xl mx-auto space-y-4 md:space-y-6">
+        <h3 className="text-2xl sm:text-3xl md:text-4xl font-black text-slate-900 leading-tight">
+          Ready to Write Your <br />
+          <span className="text-[#2563EB]">Success Story?</span>
+        </h3>
+        <p className="text-slate-500 font-bold text-sm md:text-base">
+          Join the academy and take your first step toward becoming a chess legend.
+        </p>
+        
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
+          {/* 3. Changed from Link to button + added onClick */}
+          <button
+            onClick={openDemoModal}
+            className="flex items-center justify-center gap-2 px-8 md:px-10 py-4 md:py-5 bg-[#2563EB] text-white rounded-xl md:rounded-2xl font-black text-[10px] md:text-xs uppercase tracking-widest shadow-[0_5px_0_#1E40AF] md:shadow-[0_6px_0_#1E40AF] hover:translate-y-[2px] md:hover:translate-y-[4px] active:translate-y-[6px] active:shadow-none transition-all w-full sm:w-auto"
+          >
+            Book a Free Demo
+            <Rocket className="w-4 h-4 md:w-[18px] md:h-[18px]" />
+          </button>
 
-  <Link
-    href="/courses"
-    className="flex items-center justify-center gap-2 px-8 md:px-10 py-4 md:py-5 bg-white text-slate-900 border-2 border-slate-200 rounded-xl md:rounded-2xl font-black text-[10px] md:text-xs uppercase tracking-widest hover:border-slate-900 transition-all w-full sm:w-auto"
-  >
-    View Courses
-    <ChevronRight className="w-4 h-4 md:w-[18px] md:h-[18px]" />
-  </Link>
-            </div>
-          </div>
-        </motion.div>
+          <Link
+            href="/courses"
+            className="flex items-center justify-center gap-2 px-8 md:px-10 py-4 md:py-5 bg-white text-slate-900 border-2 border-slate-200 rounded-xl md:rounded-2xl font-black text-[10px] md:text-xs uppercase tracking-widest hover:border-slate-900 transition-all w-full sm:w-auto"
+          >
+            View Courses
+            <ChevronRight className="w-4 h-4 md:w-[18px] md:h-[18px]" />
+          </Link>
+        </div>
+      </div>
+    </motion.div>
 
       </div>
     </section>

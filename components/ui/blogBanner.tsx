@@ -6,12 +6,11 @@ import {
   ChevronRight, 
   Home, 
   Newspaper, 
-  PenTool,
-  Sparkles
+  PenTool, 
+  Sparkles 
 } from "lucide-react";
 
 const JournalBanner: React.FC = () => {
-  // Placeholder images for the Netflix-style journal/blog grid
   const bgImages = [
     "/about1.jpeg",
     "/about2.webp",
@@ -24,14 +23,16 @@ const JournalBanner: React.FC = () => {
   ];
 
   return (
-    <div className="relative w-full bg-white pt-32 pb-12 md:pt-48 px-4 sm:px-6 overflow-hidden font-sans border-b border-slate-100">
+    // Standardized padding to py-22 md:py-30 to match Gallery exactly
+    // This provides the perfect "frame" for the tilted background grid
+    <div className="relative w-full bg-white py-22 md:py-30 px-4 sm:px-6 overflow-hidden font-sans border-b border-slate-100">
       
       {/* --- LIGHT NETFLIX GRID BACKGROUND --- */}
       <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
         {/* Radial White Mask (Centers focus for text legibility) */}
         <div className="absolute inset-0 z-10" />
         
-        {/* Tilted Image Grid - Responsive columns */}
+        {/* Tilted Image Grid - Positioned identically to the gallery grid */}
         <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-3 md:gap-4 w-[115%] h-[115%] -translate-x-[5%] -translate-y-[5%] rotate-[-3deg] opacity-[0.12] grayscale">
           {bgImages.map((src, i) => (
             <div key={i} className="aspect-square rounded-xl md:rounded-2xl bg-slate-100 overflow-hidden border border-slate-200">
@@ -59,12 +60,13 @@ const JournalBanner: React.FC = () => {
             animate={{ y: 0, opacity: 1 }}
             className="relative inline-block"
           >
-            <h1 className="text-3xl sm:text-5xl md:text-7xl font-[1000] leading-none tracking-tighter uppercase italic">
+            {/* Standardized size: text-4xl sm:text-5xl md:text-7xl */}
+            <h1 className="text-4xl sm:text-5xl md:text-7xl font-[1000] leading-none tracking-tighter uppercase italic">
               <span className="text-[#2563EB]">THE</span> <span className="text-[#F59E0B]">JOURNAL</span>
               <span className="text-[#2563EB]">.</span>
             </h1>
             
-            {/* Small Floating Newspaper Badge - Adjusted for mobile safety */}
+            {/* Floating Newspaper Badge - Exactly same position as Gallery Camera badge */}
             <div className="absolute -top-4 -right-6 sm:-top-6 sm:-right-14 rotate-12 bg-[#2563EB] text-white p-2 md:p-2.5 rounded-xl md:rounded-2xl shadow-xl border-2 border-white shrink-0">
               <Newspaper className="w-4 h-4 md:w-5 md:h-5" fill="currentColor" />
             </div>

@@ -22,7 +22,7 @@ import Link from 'next/link';
 
 export default function ServicesPage() {
   return (
-    <div className="bg-white font-sans selection:bg-[#F59E0B] selection:text-white overflow-hidden">
+    <div className="bg-white font-sans selection:bg-[#F59E0B] selection:text-white overflow-hidden py-14">
       
       <ServicesBanner/>
 

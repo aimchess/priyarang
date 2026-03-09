@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 
 export default function VideoOnlySection() {
   // Replace with your actual YouTube ID
-  const videoId = "OCSbzArwB10"; 
+  const videoId = "YdnvlntAQH8"; 
 
   return (
     <section className="py-12 md:py-20 bg-white flex justify-center items-center">

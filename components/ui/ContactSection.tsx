@@ -14,6 +14,7 @@ const ContactSection: React.FC = () => {
     fatherName: "",
     lastName: "",
     kidName: "",
+    kidAge: "", // Added kidAge to state
     email: "",
     phone: "",
     waNumber: "",
@@ -31,6 +32,7 @@ const ContactSection: React.FC = () => {
       `-------------------------------------------%0A` +
       `*Parent:* ${formData.fatherName} ${formData.lastName}%0A` +
       `*Kid Name:* ${formData.kidName}%0A` +
+      `*Kid Age:* ${formData.kidAge}%0A` + // Added to WhatsApp message
       `*Email:* ${formData.email}%0A` +
       `*Phone:* ${formData.phone}%0A` +
       `*WhatsApp:* ${formData.waNumber}%0A` +
@@ -76,7 +78,6 @@ const ContactSection: React.FC = () => {
               </div>
             </div>
 
-            {/* Quote / Trust Badge */}
             <div className="relative z-10 mt-12 md:mt-16 p-6 md:p-8 bg-white/5 border border-white/10 rounded-[1.5rem] md:rounded-[2rem] backdrop-blur-sm">
               <div className="flex items-center gap-3 mb-3">
                 <ShieldCheck className="text-[#F59E0B] w-4 h-4 md:w-5 md:h-5" />
@@ -99,11 +100,14 @@ const ContactSection: React.FC = () => {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6">
                 <EditorialInput name="fatherName" value={formData.fatherName} onChange={handleChange} placeholder="Parent's First Name" required />
                 <EditorialInput name="lastName" value={formData.lastName} onChange={handleChange} placeholder="Last Name" required />
-                <div className="sm:col-span-2">
-                  <EditorialInput name="kidName" value={formData.kidName} onChange={handleChange} placeholder="Student's Full Name" required />
-                </div>
+                
+                {/* Reorganized row for Name and Age */}
+                <EditorialInput name="kidName" value={formData.kidName} onChange={handleChange} placeholder="Student's Name" required />
+                <EditorialInput name="kidAge" type="number" value={formData.kidAge} onChange={handleChange} placeholder="Student's Age" required />
+                
                 <EditorialInput name="email" type="email" value={formData.email} onChange={handleChange} placeholder="Email Address" required />
                 <EditorialInput name="phone" type="tel" value={formData.phone} onChange={handleChange} placeholder="Contact Number" required />
+                
                 <div className="sm:col-span-2">
                   <EditorialInput name="waNumber" type="tel" value={formData.waNumber} onChange={handleChange} placeholder="WhatsApp Number (With Country Code)" required />
                 </div>
@@ -114,7 +118,7 @@ const ContactSection: React.FC = () => {
                     onChange={handleChange} 
                     rows={4}
                     className="w-full px-5 py-4 md:px-6 md:py-5 bg-slate-50 border border-slate-200 rounded-xl md:rounded-2xl font-bold text-slate-700 focus:ring-2 focus:ring-[#2563EB]/20 focus:bg-white focus:border-[#2563EB] outline-none transition-all placeholder:text-slate-400 text-sm" 
-                    placeholder="Tell us about your child's current chess level (Beginner, Intermediate, etc.)..." 
+                    placeholder="Tell us about your child's current chess level (Beginner, Intermediate, etc.)" 
                   />
                 </div>
               </div>
@@ -134,31 +138,29 @@ const ContactSection: React.FC = () => {
 
         {/* --- MAP SECTION --- */}
         <div className="mt-16 md:mt-24 space-y-8 md:space-y-10">
-  <div className="flex flex-col items-center text-center space-y-3 md:space-y-4">
-    <div className="px-5 py-2 bg-[#FDF6E9] border border-[#E5D3B3] rounded-full text-[9px] md:text-[10px] font-black uppercase tracking-[0.2em] md:tracking-[0.3em] text-[#8B5E3C]">
-      Campus Location
-    </div>
-    <h3 className="text-3xl md:text-5xl font-[1000] text-[#1A1A1A] uppercase tracking-tighter">
-      Locate Our <span className="text-[#2563EB]">Academy.</span>
-    </h3>
-  </div>
+          <div className="flex flex-col items-center text-center space-y-3 md:space-y-4">
+            <div className="px-5 py-2 bg-[#FDF6E9] border border-[#E5D3B3] rounded-full text-[9px] md:text-[10px] font-black uppercase tracking-[0.2em] md:tracking-[0.3em] text-[#8B5E3C]">
+              Campus Location
+            </div>
+            <h3 className="text-3xl md:text-5xl font-[1000] text-[#1A1A1A] uppercase tracking-tighter">
+              Locate Our <span className="text-[#2563EB]">Academy.</span>
+            </h3>
+          </div>
 
-  <div className="relative group max-w-5xl mx-auto">
-    <div className="absolute inset-0 bg-[#2563EB]/5 rounded-[2rem] md:rounded-[3.5rem] rotate-1 group-hover:rotate-0 transition-transform duration-700" />
-    
-    <div className="relative w-full h-[300px] sm:h-[400px] md:h-[450px] rounded-[1.8rem] md:rounded-[3rem] overflow-hidden border-4 md:border-8 border-white shadow-2xl bg-slate-100">
-      
-      <iframe
-        title="PriyaRang Chess Academy Location"
-        src="https://maps.google.com/maps?q=PriyaRang%20Chess%20Academy,%20Flat%20122,%20Sunnyvale%20Apt,%201st%20Main,%20Bethel%20Nagar,%20Seegehalli%20Main%20Rd,%20Krishnarajapuram,%20Bengaluru,%20Karnataka%20560036&output=embed"
-        className="w-full h-full border-0"
-        loading="lazy"
-        referrerPolicy="no-referrer-when-downgrade"
-      />
-
-    </div>
-  </div>
-</div>
+          <div className="relative group max-w-5xl mx-auto">
+            <div className="absolute inset-0 bg-[#2563EB]/5 rounded-[2rem] md:rounded-[3.5rem] rotate-1 group-hover:rotate-0 transition-transform duration-700" />
+            
+            <div className="relative w-full h-[300px] sm:h-[400px] md:h-[450px] rounded-[1.8rem] md:rounded-[3rem] overflow-hidden border-4 md:border-8 border-white shadow-2xl bg-slate-100">
+              <iframe
+                title="PriyaRang Chess Academy Location"
+                src="https://maps.google.com/maps?q=PriyaRang%20Chess%20Academy,%20Flat%20122,%20Sunnyvale%20Apt,%201st%20Main,%20Bethel%20Nagar,%20Seegehalli%20Main%20Rd,%20Krishnarajapuram,%20Bengaluru,%20Karnataka%20560036&output=embed"
+                className="w-full h-full border-0"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+              />
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );

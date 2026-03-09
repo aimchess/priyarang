@@ -11,7 +11,7 @@ import {
 } from "lucide-react";
 
 const ServicesBanner: React.FC = () => {
-  // Placeholder images for the Netflix-style background grid
+  // Standardized images for the background grid
   const bgImages = [
     "/about1.jpeg",
     "/about2.webp",
@@ -24,18 +24,19 @@ const ServicesBanner: React.FC = () => {
   ];
 
   return (
-    <div className="relative w-full bg-white pt-32 md:pt-54 px-4 sm:px-6 overflow-hidden font-sans border-b border-slate-100">
+    // Standardized padding: py-22 md:py-30
+    <div className="relative w-full bg-white py-22 md:py-30 px-4 sm:px-6 overflow-hidden font-sans border-b border-slate-100">
       
       {/* --- LIGHT NETFLIX GRID BACKGROUND --- */}
       <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
-        {/* Radial White Mask (Centers focus for text legibility) */}
+        {/* Radial White Mask */}
         <div className="absolute inset-0 z-10" />
         
-        {/* Tilted Image Grid - Responsive columns */}
+        {/* Tilted Image Grid - Standardized positioning */}
         <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-3 md:gap-4 w-[115%] h-[115%] -translate-x-[5%] -translate-y-[5%] rotate-[-3deg] opacity-[0.12] grayscale">
           {bgImages.map((src, i) => (
             <div key={i} className="aspect-square rounded-xl md:rounded-2xl bg-slate-100 overflow-hidden border border-slate-200">
-              <img src={src} alt="chess academy services" className="w-full h-full object-cover" />
+              <img src={src} alt="academy services" className="w-full h-full object-cover" />
             </div>
           ))}
         </div>
@@ -59,12 +60,13 @@ const ServicesBanner: React.FC = () => {
             animate={{ y: 0, opacity: 1 }}
             className="relative inline-block"
           >
+            {/* Standardized Title Scale */}
             <h1 className="text-4xl sm:text-5xl md:text-7xl font-[1000] leading-none tracking-tighter uppercase italic">
               <span className="text-[#2563EB]">OUR</span> <span className="text-[#F59E0B]">SERVICES</span>
               <span className="text-[#2563EB]">.</span>
             </h1>
             
-            {/* Small Floating Rocket Badge - Adjusted for mobile safety */}
+            {/* Floating Rocket Badge - Standardized position */}
             <div className="absolute -top-4 -right-6 sm:-top-6 sm:-right-14 rotate-12 bg-[#2563EB] text-white p-2 md:p-2.5 rounded-xl md:rounded-2xl shadow-xl border-2 border-white shrink-0">
               <Rocket className="w-4 h-4 md:w-5 md:h-5" fill="currentColor" />
             </div>
