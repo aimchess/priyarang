@@ -24,7 +24,7 @@ const GalleryBanner: React.FC = () => {
   ];
 
   return (
-    <div className="relative w-full bg-white py-12 md:py-24 px-4 sm:px-6 overflow-hidden font-sans border-b border-slate-100">
+    <div className="relative w-full bg-white py-22 md:py-30 px-4 sm:px-6 overflow-hidden font-sans border-b border-slate-100">
       
       {/* --- LIGHT NETFLIX GRID BACKGROUND --- */}
       <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">

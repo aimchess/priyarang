@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
-import { Search, User, Calendar, ArrowRight, Mail } from "lucide-react";
+import { Search, User, Calendar, ArrowRight, Mail, CheckCircle2 } from "lucide-react";
 import JournalBanner from "@/components/ui/blogBanner";
 
 // --- UPDATED DATA WITH SLUGS ---
@@ -71,6 +71,14 @@ export const BLOG_POSTS = [
 ];
 
 export default function BlogPage() {
+   const [email, setEmail] = useState("")
+  const [submitted, setSubmitted] = useState(false)
+
+  const handleSubmit = () => {
+    // We don't preventDefault() because we want the form to submit to the iframe
+    setSubmitted(true)
+    setEmail("")
+  }
   const [filter, setFilter] = useState("All");
   const [searchQuery, setSearchQuery] = useState("");
 
@@ -155,61 +163,72 @@ export default function BlogPage() {
         </div>
       </section>
       <section className="pb-16 md:pb-24 px-4 sm:px-6">
-  <div className="container mx-auto max-w-5xl">
-    <div className="bg-[#1A1A1A] rounded-[2rem] md:rounded-[3rem] p-8 md:p-16 text-center relative overflow-hidden shadow-2xl shadow-blue-900/10">
-      
-      {/* Background Glow */}
-      <div className="absolute top-0 right-0 w-64 h-64 md:w-80 md:h-80 bg-[#2563EB]/10 rounded-full blur-[80px] md:blur-[100px]" />
+      <div className="container mx-auto max-w-5xl">
+        <div className="bg-[#1A1A1A] rounded-[2rem] md:rounded-[3rem] p-8 md:p-16 text-center relative overflow-hidden shadow-2xl">
+          
+          {/* Decorative background */}
+          <div className="absolute top-0 right-0 w-64 h-64 bg-[#2563EB]/10 rounded-full blur-[100px]" />
 
-      <div className="relative z-10 flex flex-col items-center">
-        
-        {/* Icon */}
-        <div className="w-12 h-12 md:w-16 md:h-16 bg-[#F59E0B] rounded-xl md:rounded-2xl flex items-center justify-center mb-6 shadow-xl rotate-3 shrink-0">
-          <Mail className="text-black w-6 h-6 md:w-8 md:h-8" />
+          <div className="relative z-10 flex flex-col items-center">
+            <div className="w-12 h-12 md:w-16 md:h-16 bg-[#F59E0B] rounded-xl flex items-center justify-center mb-6 shadow-xl rotate-3">
+              <Mail className="text-black w-6 h-6 md:w-8 md:h-8" />
+            </div>
+
+            <h2 className="text-3xl sm:text-4xl md:text-6xl font-[1000] text-white uppercase italic mb-4 tracking-tighter">
+              Join the <span className="text-[#F59E0B]">Master</span> List.
+            </h2>
+
+            {!submitted ? (
+              <>
+                <p className="text-slate-400 font-bold text-xs md:text-lg mb-8 max-w-md">
+                  Get grandmaster tactical puzzles delivered to your inbox weekly.
+                </p>
+
+                {/* REAL HTML FORM targeting the hidden iframe */}
+                <form
+                  action="https://0cedd0ed.sibforms.com/serve/MUIFAIjQR-hUG9bBkHwtPhuAurUx6rH1fQlEEmx6gShanuJg_2kZUPVOYI2V7B24rHaltGtKNIfxeSHgwAsJIQUq8BngHtLUCU1MOg1rfFWG8-lSsj-B4bxw62eVteYfi64AC8MVy3rBgTEZrzKQnLfV1w9cNJIEchacYeU9cp8J1dZQd97yofIf28D0mihnbTHBg0lzJ38tI1PpOw=="
+                  method="POST"
+                  target="hidden_iframe"
+                  onSubmit={handleSubmit}
+                  className="w-full max-w-lg flex flex-col sm:flex-row gap-3 md:gap-4"
+                >
+                  <input
+                    type="email"
+                    name="EMAIL" // Critical: Must match Brevo field name
+                    required
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="ENTER YOUR EMAIL"
+                    className="flex-1 bg-white/5 border-2 border-white/10 px-6 py-3.5 md:py-4 rounded-xl text-white outline-none focus:border-[#2563EB]/50 transition-all font-bold"
+                  />
+                  <button
+                    type="submit"
+                    className="bg-[#2563EB] text-white px-8 py-3.5 md:py-4 rounded-xl font-black uppercase text-xs tracking-widest hover:bg-[#F59E0B] transition-all"
+                  >
+                    Subscribe
+                  </button>
+                </form>
+              </>
+            ) : (
+              <div className="py-4 animate-in fade-in zoom-in duration-500">
+                <div className="flex items-center gap-3 text-[#F59E0B] bg-white/5 px-6 py-4 rounded-2xl border border-white/10">
+                   <CheckCircle2 className="w-6 h-6" />
+                   <span className="font-black text-sm md:text-lg uppercase tracking-widest">Welcome to the inner circle!</span>
+                </div>
+              </div>
+            )}
+
+            {/* THE SECRET SAUCE: A hidden iframe */}
+            <iframe 
+              name="hidden_iframe" 
+              id="hidden_iframe" 
+              style={{ display: 'none' }} 
+            />
+
+          </div>
         </div>
-
-        {/* Title */}
-        <h2 className="text-3xl sm:text-4xl md:text-6xl font-[1000] text-white uppercase italic leading-[1] md:leading-[0.85] mb-4 md:mb-6 tracking-tighter">
-          Join the <span className="text-[#F59E0B]">Master</span> List.
-        </h2>
-
-        {/* Subtitle */}
-        <p className="text-slate-400 font-bold text-xs md:text-lg mb-8 md:mb-10 max-w-md">
-          Get grandmaster tactical puzzles and academy news delivered to your inbox weekly.
-        </p>
-
-        {/* Brevo Form */}
-        <form
-          action="https://0cedd0ed.sibforms.com/serve/MUIFAIjQR-hUG9bBkHwtPhuAurUx6rH1fQlEEmx6gShanuJg_2kZUPVOYI2V7B24rHaltGtKNIfxeSHgwAsJIQUq8BngHtLUCU1MOg1rfFWG8-lSsj-B4bxw62eVteYfi64AC8MVy3rBgTEZrzKQnLfV1w9cNJIEchacYeU9cp8J1dZQd97yofIf28D0mihnbTHBg0lzJ38tI1PpOw=="
-          method="POST"
-          target="_blank"
-          className="w-full max-w-lg flex flex-col sm:flex-row gap-3 md:gap-4"
-        >
-          <input
-            type="email"
-            name="EMAIL"
-            required
-            placeholder="ENTER YOUR EMAIL"
-            className="flex-1 bg-white/5 border-2 border-white/10 px-6 py-3.5 md:py-4 rounded-xl md:rounded-2xl font-black text-[10px] md:text-xs uppercase tracking-widest text-white placeholder:text-slate-500 focus:bg-white/10 outline-none transition-all"
-          />
-
-          <button
-            type="submit"
-            className="bg-[#2563EB] text-white px-8 py-3.5 md:py-4 rounded-xl md:rounded-2xl font-[1000] uppercase text-[10px] md:text-xs tracking-widest shadow-lg hover:bg-[#F59E0B] active:scale-95 transition-all"
-          >
-            Subscribe
-          </button>
-        </form>
-
-        {/* Small note */}
-        <p className="text-[10px] md:text-xs text-slate-500 mt-4 font-semibold">
-          No spam. Only chess tactics and academy updates.
-        </p>
-
       </div>
-    </div>
-  </div>
-</section>
+    </section>
     </div>
   );
 }
