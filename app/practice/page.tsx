@@ -156,7 +156,7 @@ export default function PracticePortal() {
   }
 
   return (
-    <div className="pt-25 min-h-screen bg-[#F8FAFC]">
+    <div className="pt-25 md:pt-35 min-h-screen bg-[#F8FAFC]">
       <header className="bg-white border-b sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col md:flex-row justify-between items-center gap-4">
           <div className="flex items-center justify-between w-full md:w-auto">

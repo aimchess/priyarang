@@ -65,10 +65,10 @@ export default function Navbar() {
                 <div className="w-[1px] h-3 bg-white/20 sm:hidden" />
 
                 {/* Phone */}
-                <a href="tel:+919152022123" className="flex items-center gap-1.5 hover:text-blue-100 transition-colors shrink-0">
+                <a href="tel:+919900514272" className="flex items-center gap-1.5 hover:text-blue-100 transition-colors shrink-0">
                   <Phone size={12} className="text-white sm:w-3.5 sm:h-3.5" />
                   <span className="text-[9px] sm:text-[11px] font-black uppercase tracking-tight sm:tracking-widest whitespace-nowrap">
-                    +91 91520 22123
+                    +91 99005 14272
                   </span>
                 </a>
               </div>

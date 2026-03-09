@@ -17,8 +17,8 @@ export default function AchievementsSection() {
   const milestones = [
     {
       year: '2024',
-      title: 'Academy of the Year',
-      description: 'Awarded for excellence in digital chess pedagogy by the Global Chess Council.',
+      title: 'Unique Training Methodology',
+      description: 'Life skills through chess powered by the 8 level SkillMate™ Curriculum.',
       icon: <Trophy className="w-6 h-6 md:w-7 md:h-7" />,
       accent: '#2563EB',
       bg: 'bg-blue-50'

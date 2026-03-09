@@ -117,7 +117,7 @@ export default function HeroSection() {
             className="lg:col-span-5 relative order-1 lg:order-2 px-4 md:px-0"
           >
             <div className="relative z-10 p-3 md:p-4 bg-white rounded-[2.5rem] md:rounded-[3rem] border-b-[8px] md:border-b-[12px] border-r-[4px] md:border-r-[6px] border-slate-200 group mx-auto max-w-[450px] lg:max-w-none">
-              <div className="overflow-hidden rounded-[2rem] md:rounded-[2.5rem] relative aspect-square">
+              <div className="overflow-visible rounded-[2rem] md:rounded-[2.5rem] relative aspect-square">
                 <Image 
                   src="/heroimage.png" 
                   alt="Chess Master Student"
