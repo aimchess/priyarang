@@ -36,7 +36,7 @@ export default function WhyChooseUsSection() {
       icon: <Target className="text-[#F59E0B]" size={24} />,
     },
     {
-      title: "Activity & Fun Based",
+      title: "Activity & Fun",
       description: "Interactive games and challenges to keep kids engaged.",
       icon: <Gamepad2 className="text-[#2563EB]" size={24} />,
     },

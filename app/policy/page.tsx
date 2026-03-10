@@ -13,8 +13,16 @@ import {
   Users, 
   Trophy, 
   Heart,
-  ShieldCheck
+  ShieldCheck,
+  UserCheck,
+  Scale,
+  RefreshCcw,
+  FileText,
+  Lock,
+  Eye,
+  Mail
 } from "lucide-react";
+import Link from "next/link";
 
 const policies = [
   {
@@ -47,10 +55,10 @@ const policies = [
   },
   {
     id: "05",
-    title: "Practice Support",
-    desc: "We encourage parents to ensure students practice at home. Chess is a muscle that grows with use!",
-    icon: <Gamepad2 className="w-6 h-6 text-orange-600" />,
-    color: "border-orange-200"
+    title: "Trainer Assignment",
+    desc: "Classes for the same batch may occasionally be conducted by different trainers from the PriyaRang Academy team.",
+    icon: <UserCheck className="w-6 h-6 text-indigo-600" />,
+    color: "border-indigo-200"
   },
   {
     id: "06",
@@ -63,35 +71,35 @@ const policies = [
     id: "07",
     title: "Device Readiness",
     desc: "For online classes, ensure a stable internet connection, charged device, and updated apps before the start time.",
-    icon: <Laptop className="w-6 h-6 text-indigo-600" />,
-    color: "border-indigo-200"
+    icon: <Laptop className="w-6 h-6 text-cyan-600" />,
+    color: "border-cyan-200"
   },
   {
     id: "08",
-    title: "Respectful Communication",
-    desc: "Parents and students should maintain respectful communication with coaches and fellow academy peers.",
-    icon: <Users className="w-6 h-6 text-teal-600" />,
+    title: "Batch Optimization",
+    desc: "Ratio is 1:4 for younger children and 1:6 for older students to ensure personalized attention and growth.",
+    icon: <Scale className="w-6 h-6 text-teal-600" />,
     color: "border-teal-200"
   },
   {
     id: "09",
-    title: "Tournament Participation",
+    title: "Tournament Focus",
     desc: "We highly encourage participating in tournaments to gain practical experience and resilience.",
     icon: <Trophy className="w-6 h-6 text-yellow-600" />,
     color: "border-yellow-200"
   },
   {
     id: "10",
-    title: "Positive Support",
-    desc: "Focus on learning and improvement. Encourage the effort and the strategy, not just the win.",
-    icon: <Heart className="w-6 h-6 text-pink-600" />,
+    title: "Policy Updates",
+    desc: "PriyaRang Academy reserves the right to modify or update policies when necessary for operational excellence.",
+    icon: <RefreshCcw className="w-6 h-6 text-pink-600" />,
     color: "border-pink-200"
   }
 ];
 
 export default function PolicyPage() {
   return (
-    <div className="min-h-screen bg-[#FDFBF7] pt-32 pb-20 font-sans">
+    <div className="min-h-screen bg-[#F8FAFC] pt-42 pb-20 font-sans">
       <div className="container mx-auto px-6 max-w-7xl">
         
         {/* Header Section */}
@@ -102,15 +110,15 @@ export default function PolicyPage() {
             className="inline-flex items-center gap-2 bg-blue-50 text-[#2563EB] px-5 py-2 rounded-full border-2 border-blue-100 mb-6"
           >
             <ShieldCheck size={16} />
-            <span className="text-xs font-black uppercase tracking-widest">Academy Standards</span>
+            <span className="text-[10px] font-black uppercase tracking-[0.2em]">Academy Standards</span>
           </motion.div>
 
           <motion.h1 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="text-4xl md:text-6xl font-black text-slate-900 leading-tight mb-6"
+            className="text-4xl md:text-6xl font-[900] text-slate-900 leading-none mb-6 tracking-tighter"
           >
-            Our Parent <span className="text-[#2563EB]">Policies</span><span className="text-[#f2a134]">.</span>
+            Our <span className="text-blue-600">Policies</span><span className="text-amber-500">.</span>
           </motion.h1>
           
           <motion.p 
@@ -119,11 +127,11 @@ export default function PolicyPage() {
             transition={{ delay: 0.1 }}
             className="text-lg text-slate-500 font-bold"
           >
-            We believe that the best results come from a strong partnership between the academy, the student, and the parents.
+            Clear communication and fair guidelines ensure that every student has the best possible environment to master chess.
           </motion.p>
         </div>
 
-        {/* Policies Grid */}
+        {/* Operational Policies Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
           {policies.map((policy, index) => (
             <motion.div
@@ -134,9 +142,9 @@ export default function PolicyPage() {
               transition={{ delay: index * 0.05 }}
               className="group"
             >
-              <div className={`h-full bg-white p-8 rounded-[2rem] border-b-8 border-r-4 border-slate-200 ${policy.color} hover:translate-y-[-5px] transition-all duration-300`}>
+              <div className={`h-full bg-white p-8 rounded-[2.5rem] border-b-8 border-r-4 border-slate-200 ${policy.color} hover:translate-y-[-5px] transition-all duration-300 shadow-sm`}>
                 <div className="flex items-start justify-between mb-6">
-                  <div className="p-3 bg-slate-50 rounded-2xl group-hover:scale-110 transition-transform">
+                  <div className="p-4 bg-slate-50 rounded-2xl group-hover:bg-white group-hover:shadow-md transition-all">
                     {policy.icon}
                   </div>
                   <span className="text-3xl font-black text-slate-100 group-hover:text-slate-200 transition-colors">
@@ -148,7 +156,7 @@ export default function PolicyPage() {
                   {policy.title}
                 </h3>
                 
-                <p className="text-slate-600 font-bold leading-relaxed">
+                <p className="text-slate-500 font-bold leading-relaxed text-sm">
                   {policy.desc}
                 </p>
               </div>
@@ -156,19 +164,111 @@ export default function PolicyPage() {
           ))}
         </div>
 
-        {/* Footer Note */}
+        {/* --- PRIVACY POLICY SECTION --- */}
+        <motion.div 
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="mt-32 bg-white rounded-[3rem] shadow-xl border border-slate-100 overflow-hidden"
+        >
+            <div className="bg-slate-900 p-8 md:p-12 text-white flex flex-col md:flex-row justify-between items-center gap-6">
+                <div>
+                    <div className="flex items-center gap-3 mb-2">
+                        <Lock className="text-blue-400" size={24} />
+                        <h2 className="text-3xl font-black uppercase tracking-tighter">Privacy Policy</h2>
+                    </div>
+                    <p className="text-slate-400 text-xs font-black uppercase tracking-widest">Last Updated: March 2026</p>
+                </div>
+                <div className="px-6 py-3 bg-white/10 backdrop-blur-md rounded-2xl border border-white/10">
+                    <p className="text-sm font-bold text-blue-200">Secure Data Protocol v2.0</p>
+                </div>
+            </div>
+
+            <div className="p-8 md:p-16 grid md:grid-cols-2 gap-12">
+                <div className="space-y-10">
+                    <div>
+                        <div className="flex items-center gap-3 mb-4">
+                            <Eye className="text-blue-600" size={20} />
+                            <h4 className="font-black text-slate-900 uppercase text-sm tracking-widest">1. Information We Collect</h4>
+                        </div>
+                        <p className="text-slate-600 font-bold text-sm leading-relaxed mb-4">
+                            We collect Parent/Guardian names, Student details (Name, Age), contact information (Email/Phone), and demo requests.
+                        </p>
+                        <div className="bg-slate-50 p-4 rounded-xl border border-slate-100 space-y-2">
+                            <p className="text-[10px] font-black text-blue-600 uppercase tracking-widest">• Submitted via contact forms</p>
+                            <p className="text-[10px] font-black text-blue-600 uppercase tracking-widest">• Class registration details</p>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div className="flex items-center gap-3 mb-4">
+                            <RefreshCcw className="text-blue-600" size={20} />
+                            <h4 className="font-black text-slate-900 uppercase text-sm tracking-widest">2. How We Use Data</h4>
+                        </div>
+                        <p className="text-slate-600 font-bold text-sm leading-relaxed">
+                            Data is exclusively used to respond to inquiries, manage batch scheduling, maintain student records, and communicate academy updates.
+                        </p>
+                    </div>
+
+                    <div>
+                        <div className="flex items-center gap-3 mb-4">
+                            <ShieldCheck className="text-blue-600" size={20} />
+                            <h4 className="font-black text-slate-900 uppercase text-sm tracking-widest">3. Children's Privacy</h4>
+                        </div>
+                        <p className="text-slate-600 font-bold text-sm leading-relaxed">
+                            Our services are intended for children, but all personal information MUST be provided by parents or guardians. We do not collect data directly from children.
+                        </p>
+                    </div>
+                </div>
+
+                <div className="space-y-10">
+                    <div>
+                        <div className="flex items-center gap-3 mb-4">
+                            <Scale className="text-blue-600" size={20} />
+                            <h4 className="font-black text-slate-900 uppercase text-sm tracking-widest">4. Data Sharing & Tools</h4>
+                        </div>
+                        <p className="text-slate-600 font-bold text-sm leading-relaxed">
+                            We **DO NOT** sell or rent your data. Information is only shared with essential operational tools (Email/Learning platforms) under strict confidentiality.
+                        </p>
+                    </div>
+
+                    <div>
+                        <div className="flex items-center gap-3 mb-4">
+                            <Mail className="text-blue-600" size={20} />
+                            <h4 className="font-black text-slate-900 uppercase text-sm tracking-widest">5. Contact & Consent</h4>
+                        </div>
+                        <p className="text-slate-600 font-bold text-sm leading-relaxed mb-6">
+                            By using our website, you agree to these standards. For any privacy concerns, please contact our support desk immediately.
+                        </p>
+                        <Link href="/contact">
+                            <button className="flex items-center gap-2 bg-blue-600 text-white px-6 py-3 rounded-xl font-black uppercase text-xs tracking-widest hover:bg-slate-900 transition-all shadow-lg shadow-blue-200">
+                                Contact Privacy Officer <FileText size={14} />
+                            </button>
+                        </Link>
+                    </div>
+                </div>
+            </div>
+        </motion.div>
+
+        {/* Footer Support CTA */}
         <motion.div 
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
-          className="mt-20 p-8 md:p-12 bg-white rounded-[3rem] border-4 border-dashed border-slate-200 text-center"
+          className="mt-20 p-10 md:p-16 bg-slate-900 rounded-[3rem] text-center text-white relative overflow-hidden"
         >
-          <h4 className="text-2xl font-black text-slate-900 mb-4">Have Questions?</h4>
-          <p className="text-slate-500 font-bold max-w-xl mx-auto mb-8">
-            These policies help us maintain a world-class learning environment for your child. If you need clarification on any point, please reach out to our support team.
+          <div className="absolute top-0 right-0 p-10 opacity-10">
+            <Trophy size={120} />
+          </div>
+          
+          <h4 className="text-3xl md:text-5xl font-black mb-6 tracking-tighter">Need more <span className="text-blue-400">clarity?</span></h4>
+          <p className="text-slate-400 font-bold max-w-xl mx-auto mb-10 text-lg">
+            Our mission is a transparent and thriving chess community. Reach out if you have specific questions about batches or coaching.
           </p>
-          <button className="bg-slate-900 text-white px-8 py-4 rounded-2xl font-black uppercase tracking-widest hover:bg-[#2563EB] transition-colors shadow-xl">
-            Contact Support
-          </button>
+          <Link href="/contact">
+            <button className="bg-blue-600 text-white px-10 py-5 rounded-2xl font-black uppercase tracking-[0.2em] hover:bg-white hover:text-slate-900 transition-all shadow-2xl">
+                Get in touch
+            </button>
+          </Link>
         </motion.div>
       </div>
     </div>

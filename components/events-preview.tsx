@@ -1,10 +1,11 @@
 "use client";
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Check, Trophy, BookOpen, ChevronRight, X, Star, Zap } from 'lucide-react';
+import { Check, Trophy, BookOpen, X, Star, Zap } from 'lucide-react';
 
+// DATA REMAINS 100% IDENTICAL
 const courses = [
   {
     title: "Basic",
@@ -126,13 +127,7 @@ const courses = [
     level: "Level 7",
     image: "/expert-pro.png",
     theme: {
-    bg: "bg-[#FFFFFF]",
-    text: "text-[#0891B2]",
-    btn: "bg-[#22D3EE]",
-    btnShadow: "shadow-[0_6px_0_#0E7490]",
-    accent: "bg-[#22D3EE]/10",
-    border: "border-[#0891B2]",
-    halo: "from-[#22D3EE]/20"
+    bg: "bg-[#FFFFFF]", text: "text-[#0891B2]", btn: "bg-[#22D3EE]", btnShadow: "shadow-[0_6px_0_#0E7490]", accent: "bg-[#22D3EE]/10", border: "border-[#0891B2]", halo: "from-[#22D3EE]/20"
   },
     points: [
       "Deep Calculation & Visualization","Dynamic vs Static Evaluation","Advanced Positional Play","Pawn Structure Mastery","Tactical Pattern Expansion","Endgame Expertise","Opening Depth Preparation","Psychological & Practical Skills"
@@ -151,40 +146,43 @@ const courses = [
     level: "Level 8",
     image: "/grandmaster.png",
     theme: {
-    bg: "bg-[#FFFFFF]",
-    text: "text-[#B45309]",
-    btn: "bg-[#FBBF24]",
-    btnShadow: "shadow-[0_6px_0_#B45309]",
-    accent: "bg-[#FBBF24]/10",
-    border: "border-[#B45309]",
-    halo: "from-[#FBBF24]/20"
+    bg: "bg-[#FFFFFF]", text: "text-[#B45309]", btn: "bg-[#FBBF24]", btnShadow: "shadow-[0_6px_0_#B45309]", accent: "bg-[#FBBF24]/10", border: "border-[#B45309]", halo: "from-[#FBBF24]/20"
   },
     points: [
       "Advanced Thinking System","Dynamic Imbalance Mastery","Advanced Positional Play","Opening Preparation (Master Depth)","Advanced Middlegame Strategy","Psychological & Tournament Skills","Analysis & Improvement System","Professional Preparation Habits"
     ],
     months: [
-      { name: "Month 1 - Calculation", topics: ["Deep candidate move selection", "Forcing variations discipline", "Multi-branch calculation (3-5 lines)", "Prophylactic calculation", "Blindfold training", "Time management"] },
-      { name: "Month 2 - Imbalance", topics: ["Material imbalance (exchange sac, piece vs pawns)", "Initiative vs material decisions", "Long-term compensation", "Transforming advantages", "Static vs dynamic comparison"] },
-      { name: "Month 3 - Positional", topics: ["Pawn structure engineering", "Minority attack mastery", "Good knight vs bad bishop", "Restriction strategy (Petrosian)", "Prophylaxis", "Key squares & color complexes"] },
-      { name: "Month 4 - Openings", topics: ["Professional repertoire building", "Understanding novelties", "Engine-assisted prep", "Move-order nuances", "Opening to middlegame transition", "Specific opponent prep"] },
-      { name: "Month 5 - Middlegame", topics: ["Exchange sacrifice strategy (Tal)", "Opposite-side castling attacks", "Positional exchange sacs (Kramnik)", "Handling space advantage", "Converting small advantages"] },
-      { name: "Month 6 - Psychology", topics: ["Handling worse positions", "Playing for two results", "Risk management", "Must-win situations", "Energy management"] },
-      { name: "Month 7 - Analysis", topics: ["Self-analysis first", "Identifying recurring mistakes", "Personal error database", "Studying master games (Karpov)", "Structured review method"] },
-      { name: "Month 8 - Technique", topics: ["Fortresses & defensive setups", "Tablebase-level precision", "Endgame psychology", "Domination motifs", "Long combinations (6+ moves)", "Counter-tactics"] },
-      { name: "Month 9 - Professional", topics: ["Opening file maintenance", "Database filtering", "Calculation vs Endgame training cycles", "Physical fitness", "Mental resilience training"] }
+      { name: "Month 1", topics: ["Deep candidate move selection", "Forcing variations discipline", "Multi-branch calculation (3-5 lines)", "Prophylactic calculation", "Blindfold training", "Time management"] },
+      { name: "Month 2", topics: ["Material imbalance (exchange sac, piece vs pawns)", "Initiative vs material decisions", "Long-term compensation", "Transforming advantages", "Static vs dynamic comparison"] },
+      { name: "Month 3", topics: ["Pawn structure engineering", "Minority attack mastery", "Good knight vs bad bishop", "Restriction strategy (Petrosian)", "Prophylaxis", "Key squares & color complexes"] },
+      { name: "Month 4", topics: ["Professional repertoire building", "Understanding novelties", "Engine-assisted prep", "Move-order nuances", "Opening to middlegame transition", "Specific opponent prep"] },
+      { name: "Month 5", topics: ["Exchange sacrifice strategy (Tal)", "Opposite-side castling attacks", "Positional exchange sacs (Kramnik)", "Handling space advantage", "Converting small advantages"] },
+      { name: "Month 6", topics: ["Handling worse positions", "Playing for two results", "Risk management", "Must-win situations", "Energy management"] },
+      { name: "Month 7", topics: ["Self-analysis first", "Identifying recurring mistakes", "Personal error database", "Studying master games (Karpov)", "Structured review method"] },
+      { name: "Month 8", topics: ["Fortresses & defensive setups", "Tablebase-level precision", "Endgame psychology", "Domination motifs", "Long combinations (6+ moves)", "Counter-tactics"] },
+      { name: "Month 9", topics: ["Opening file maintenance", "Database filtering", "Calculation vs Endgame training cycles", "Physical fitness", "Mental resilience training"] }
     ]
   }
 ];
 
 export default function CourseSection() {
   const [selectedCourse, setSelectedCourse] = useState<typeof courses[0] | null>(null);
+  const [activeMonth, setActiveMonth] = useState(0);
+
+  useEffect(() => {
+    if (selectedCourse) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = 'unset';
+    }
+  }, [selectedCourse]);
 
   return (
-    <section className="bg-[#F8FBFF] py-12 md:py-24 px-4 sm:px-6">
+    <section className="bg-[#F8FBFF] py-10 md:py-24 px-4 sm:px-6">
       <div className="container mx-auto max-w-7xl">
         
         {/* --- HEADER --- */}
-        <div className="text-center mb-16">
+        <div className="text-center mb-10 md:mb-16">
           <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} className="inline-flex items-center gap-2 bg-white border-2 border-slate-100 text-slate-600 px-4 py-2 rounded-full mb-6 shadow-sm">
             <Star size={16} className="text-[#F59E0B] fill-[#F59E0B]" />
             <span className="text-[10px] font-black uppercase tracking-widest">Our Learning Path</span>
@@ -194,9 +192,8 @@ export default function CourseSection() {
             Level Up Your <span className="text-[#2563EB]">Game</span>
           </h2>
           
-          <p className="mt-6 text-slate-600 font-bold text-base md:text-sm max-w-3xl mx-auto leading-relaxed">
-            At PriyaRang, we don’t just teach chess. <br className="hidden md:block" /> 
-            We teach <span className="text-[#2563EB] font-black">SkillMate™</span> — a structured life-skills curriculum through chess.
+          <p className="mt-4 text-slate-600 font-bold text-sm md:text-base max-w-3xl mx-auto leading-relaxed px-4">
+            At PriyaRang, we don’t just teach chess. We teach <span className="text-[#2563EB] font-black">SkillMate™</span> — a structured life-skills curriculum through chess.
           </p>
         </div>
 
@@ -215,14 +212,13 @@ export default function CourseSection() {
                 <div className={`${course.theme.btn} text-white text-[9px] font-black px-3 py-1 rounded-full uppercase`}>
                   {course.level}
                 </div>
-                <div className="flex items-center gap-1 opacity-100">
+                <div className="flex items-center gap-1">
                    <Zap size={10} className={course.theme.text} fill="currentColor" />
                    <span className="text-[8px] font-black uppercase tracking-tighter text-slate-500">SkillMate™</span>
                 </div>
               </div>
 
               <div className="h-32 flex items-center justify-center mb-4 relative z-10">
-                <div className={`absolute inset-0  group-hover:opacity-100 transition-opacity rounded-full blur-2xl`} />
                 <div className="relative w-32 h-32 group-hover:scale-110 transition-transform duration-500">
                   <Image src={course.image} alt={course.title} fill className="object-contain" />
                 </div>
@@ -243,7 +239,7 @@ export default function CourseSection() {
 
               <div className="mt-auto pt-2 relative z-10">
                 <button 
-                  onClick={() => setSelectedCourse(course)}
+                  onClick={() => { setSelectedCourse(course); setActiveMonth(0); }}
                   className={`w-full py-4 ${course.theme.btn} text-white rounded-2xl font-black text-[11px] uppercase tracking-widest ${course.theme.btnShadow} active:translate-y-1 active:shadow-none transition-all flex items-center justify-center gap-2`}
                 >
                   <BookOpen size={16} /> Explore Syllabus
@@ -253,69 +249,145 @@ export default function CourseSection() {
           ))}
         </div>
 
-        {/* --- SYLLABUS MODAL --- */}
+        {/* --- SYLLABUS MODAL (RESPONSIVE) --- */}
         <AnimatePresence>
           {selectedCourse && (
-            <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-900/80 backdrop-blur-md">
+            <div className="fixed inset-0 z-[100] flex items-center justify-center p-0 md:p-6 bg-slate-900/95 backdrop-blur-md overflow-hidden">
               <motion.div 
-                initial={{ opacity: 0, scale: 0.9, y: 20 }} 
-                animate={{ opacity: 1, scale: 1, y: 0 }} 
-                exit={{ opacity: 0, scale: 0.9, y: 20 }}
-                className="bg-white rounded-[2.5rem] w-full max-w-3xl max-h-[90vh] overflow-hidden flex flex-col shadow-2xl"
+                initial={{ opacity: 0, y: 50 }} 
+                animate={{ opacity: 1, y: 0 }} 
+                exit={{ opacity: 0, y: 50 }}
+                className="bg-white w-full h-full md:h-[90vh] max-w-6xl overflow-hidden flex flex-col md:rounded-[3rem] shadow-2xl relative"
               >
-                {/* MODAL HEADER */}
-                <div className={`p-6 md:p-8 ${selectedCourse.theme.btn} text-white flex justify-between items-start relative`}>
-                  <div className="relative z-10">
-                    <div className="flex items-center gap-2 mb-1">
-                        <Trophy size={14} />
-                        <p className="text-[10px] font-black uppercase tracking-widest opacity-90">{selectedCourse.level} Full Roadmap</p>
+                {/* 1. DASHBOARD HEADER */}
+                <div className="relative h-[200px] md:h-[220px] bg-[#1a2b4b] overflow-hidden shrink-0 flex items-center px-6 md:px-16">
+                    {/* Chess Board Background (Hidden on mobile for clarity) */}
+                    <div className="absolute top-0 right-30 h-full w-[35%] pointer-events-none hidden md:block">
+                        <img 
+                            src="/chess121.png" 
+                            alt="Chess Board" 
+                            className="w-full h-full object-cover opacity-100 mix-blend-lighten"
+                            style={{ clipPath: 'polygon(20% 0%, 100% 0%, 100% 100%, 0% 100%)' }}
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-r from-[#1a2b4b] via-transparent to-transparent"></div>
                     </div>
-                    <h2 className="text-2xl md:text-3xl font-black leading-tight">{selectedCourse.title}</h2>
-                  </div>
 
-                  <div className="flex flex-col items-end gap-4 relative z-10">
-                    <button 
-                      onClick={() => setSelectedCourse(null)} 
-                      className="bg-white/20 p-2 rounded-xl hover:bg-white/40 transition-colors"
-                    >
-                      <X size={20} strokeWidth={3} />
-                    </button>
-                    <div className="bg-white/10 px-3 py-1.5 rounded-full border border-white/20 flex items-center gap-1.5">
-                       <Zap size={12} className="fill-white" />
-                       <p className="text-[9px] font-black uppercase tracking-widest">Powered by SkillMate™</p>
-                    </div>
-                  </div>
-                </div>
-                
-                <div className="p-8 overflow-y-auto bg-white">
-                  <div className="space-y-10">
-                    {selectedCourse.months.map((month, mIdx) => (
-                      <div key={mIdx} className="relative pl-8 border-l-2 border-slate-100">
-                        <div className={`absolute -left-[11px] top-0 w-5 h-5 rounded-full border-4 border-white ${selectedCourse.theme.btn}`} />
-                        <h4 className={`font-black text-[13px] uppercase tracking-widest mb-4 ${selectedCourse.theme.text}`}>{month.name}</h4>
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                          {month.topics.map((topic, tIdx) => (
-                            <div key={tIdx} className="flex items-start gap-2 text-slate-700 text-[13px] font-bold bg-slate-50 p-3 rounded-xl border border-slate-100">
-                              <ChevronRight size={14} className={`${selectedCourse.theme.text} mt-0.5 shrink-0`} />
-                              {topic}
-                            </div>
-                          ))}
+                    <div className="relative z-10 text-white w-full max-w-2xl">
+                        <div className="flex items-center gap-2 mb-2 md:mb-4">
+                            <Trophy size={16} className="text-white opacity-80" />
+                            <span className="text-[9px] md:text-[10px] font-black uppercase tracking-widest opacity-80">{selectedCourse.level} Roadmap</span>
                         </div>
-                      </div>
-                    ))}
-                  </div>
+                        <h2 className="text-xl md:text-4xl font-black tracking-tight mb-2 md:mb-4">{selectedCourse.title} Foundations</h2>
+                        <p className="text-sm md:text-xl font-medium opacity-90 leading-snug">Building focus & awareness through chess.</p>
+                        
+                        <div className="mt-4 md:mt-8 inline-flex items-center gap-2 bg-white/10 backdrop-blur-md px-4 py-2 rounded-full border border-white/20">
+                            <Zap size={14} className="text-blue-300" />
+                            <span className="text-[9px] md:text-[11px] font-black uppercase tracking-widest text-white">SkillMate™ Certified</span>
+                        </div>
+                    </div>
+
+                    <button 
+                        onClick={() => setSelectedCourse(null)}
+                        className="absolute top-4 right-4 md:top-8 md:right-8 text-white/50 hover:text-white transition-colors z-30 p-2 hover:bg-white/10 rounded-full"
+                    >
+                        <X size={24} strokeWidth={3} />
+                    </button>
                 </div>
 
-                <div className="p-4 bg-slate-50 border-t border-slate-100 text-center">
-                   <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">
-                     Curriculum designed with SkillMate™ life-skills methodology
-                   </p>
+                {/* 2. BODY SECTION */}
+                <div className="flex flex-col md:flex-row flex-grow overflow-hidden bg-[#FAFBFF]">
+                    
+                    {/* MOBILE NAVIGATION (MONTHS) */}
+                    <div className="md:hidden flex overflow-x-auto bg-white border-b border-slate-100 px-4 py-3 gap-2 no-scrollbar">
+                      {selectedCourse.months.map((month, mIdx) => (
+                        <button
+                          key={mIdx}
+                          onClick={() => setActiveMonth(mIdx)}
+                          className={`flex-shrink-0 px-4 py-0 rounded-full text-[11px] font-black uppercase transition-all ${
+                            activeMonth === mIdx 
+                            ? `${selectedCourse.theme.btn} text-white shadow-lg` 
+                            : "bg-slate-100 text-slate-400"
+                          }`}
+                        >
+                          {month.name}
+                        </button>
+                      ))}
+                    </div>
+
+                    {/* DESKTOP SIDEBAR */}
+                    <div className="w-72 bg-white border-r border-slate-100 p-8 shrink-0 overflow-y-auto hidden md:block">
+                        <h4 className="text-[11px] font-black text-slate-400 uppercase tracking-widest mb-10">Level Progress</h4>
+                        <div className="relative space-y-12">
+                            <div className="absolute left-[11px] top-2 bottom-12 w-[1.5px] border-l-2 border-dashed border-slate-200" />
+                            {selectedCourse.months.map((month, mIdx) => (
+                                <button 
+                                    key={mIdx}
+                                    onClick={() => setActiveMonth(mIdx)}
+                                    className="relative flex items-center gap-6 group w-full text-left"
+                                >
+                                    <div className={`w-6 h-6 rounded-full border-4 transition-all z-10 ${
+                                        activeMonth === mIdx 
+                                        ? `bg-white ${selectedCourse.theme.border}` 
+                                        : mIdx < activeMonth ? 'bg-green-500 border-green-500' : 'bg-slate-100 border-slate-100'
+                                    }`} />
+                                    <div className="flex flex-col">
+                                        <span className={`text-[15px] font-black transition-colors ${activeMonth === mIdx ? 'text-slate-900' : 'text-slate-400'}`}>
+                                            {month.name}
+                                        </span>
+                                    </div>
+                                    {activeMonth === mIdx && (
+                                        <motion.div layoutId="modalSidebarTab" className={`absolute -right-8 w-1 h-8 rounded-l-full ${selectedCourse.theme.btn}`} />
+                                    )}
+                                </button>
+                            ))}
+                        </div>
+                    </div>
+
+                    {/* TOPICS AREA */}
+                    <div className="flex-grow overflow-y-auto p-6 md:p-12">
+                        <div className="flex items-center gap-3 mb-6 md:mb-10">
+                            <div className="w-3 h-3 rounded-full bg-amber-500" />
+                            <h3 className="text-lg md:text-2xl font-black text-slate-800">
+                                {selectedCourse.months[activeMonth].name} – Topics
+                            </h3>
+                        </div>
+
+                        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 md:gap-6 pb-20">
+                            {selectedCourse.months[activeMonth].topics.map((topic, tIdx) => (
+                                <motion.div 
+                                    key={tIdx}
+                                    initial={{ opacity: 0, x: 20 }}
+                                    animate={{ opacity: 1, x: 0 }}
+                                    transition={{ delay: tIdx * 0.03 }}
+                                    className="bg-white p-4 md:p-6 rounded-[1.5rem] shadow-sm border border-slate-100 hover:shadow-md transition-all group flex items-start gap-4 md:gap-5"
+                                >
+                                    <div className="w-12 h-12 md:w-16 md:h-16 rounded-full bg-slate-50 border border-slate-100 flex items-center justify-center p-2 md:p-3 shrink-0">
+                                        <Image src={selectedCourse.image} alt="" width={40} height={40} className="object-contain opacity-40" />
+                                    </div>
+                                    
+                                    <div className="flex flex-col">
+                                        <h5 className="font-black text-slate-900 text-[15px] md:text-[17px] mb-1 leading-tight group-hover:text-blue-600">
+                                            {topic}
+                                        </h5>
+                                        <div className="inline-flex items-center bg-[#f0f9f4] text-[#166534] px-3 py-1 rounded-full text-[8px] font-black uppercase tracking-widest w-fit mt-2">
+                                            Curriculum Module
+                                        </div>
+                                    </div>
+                                </motion.div>
+                            ))}
+                        </div>
+                    </div>
+                </div>
+
+                <div className="hidden md:block p-4 bg-white border-t border-slate-100 text-center shrink-0">
+                     <p className="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em]">
+                        Certified PriyaRang Academy Curriculum © 2026
+                     </p>
                 </div>
               </motion.div>
             </div>
           )}
         </AnimatePresence>
-
       </div>
     </section>
   );

@@ -8,16 +8,16 @@ import {
   ChevronRight, 
   ShieldCheck, 
   Target, 
-  Crown,
-  Sword,
-  CheckCircle2,
-  LogOut,
-  Gamepad2,
-  Sparkles
+  Crown, 
+  Sword, 
+  CheckCircle2, 
+  LogOut, 
+  Sparkles,
+  KeyRound
 } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 
-// ... (practiceData remains the same)
+// ... practiceData remains the same as your source
 const practiceData = [
     {
       category: "The Foundations",
@@ -125,32 +125,46 @@ export default function PracticePortal() {
 
   if (!isAuthenticated) {
     return (
-        <div className="pt-25 min-h-screen bg-slate-50 flex items-center justify-center p-4">
+        <div className="min-h-screen bg-[#F0F2F5] flex flex-col items-center justify-center p-4">
           <motion.div 
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            className="max-w-md w-full bg-white rounded-[2.5rem] shadow-2xl border border-slate-100 overflow-hidden"
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="w-full max-w-[420px] bg-white rounded-[2.5rem] shadow-[0_20px_50px_rgba(0,0,0,0.1)] border border-white overflow-hidden"
           >
-            <div className="bg-blue-600 p-8 text-center text-white">
-              <div className="inline-flex items-center justify-center w-16 h-16 bg-white/20 backdrop-blur-md rounded-2xl mb-4">
-                <Lock size={32} className="text-white" />
+            <div className="bg-slate-900 pt-10 pb-8 px-8 text-center relative">
+              <div className="relative inline-flex items-center justify-center w-14 h-14 bg-blue-600 rounded-2xl mb-4 shadow-lg shadow-blue-500/30">
+                <KeyRound size={28} className="text-white" />
               </div>
-              <h2 className="text-2xl font-[900] uppercase tracking-tight">Private Access</h2>
+              <h2 className="text-2xl font-[900] text-white uppercase tracking-tighter">Portal Login</h2>
+              <p className="text-[10px] text-blue-400 font-black uppercase tracking-[0.3em] mt-1">PriyaRang Academy</p>
             </div>
-            <form onSubmit={handleLogin} className="p-8 space-y-6">
-              <div className="space-y-2">
-                <label className="text-[10px] font-black uppercase tracking-widest text-slate-400 ml-1">Passcode</label>
+
+            <div className="p-8 space-y-8">
+              <form onSubmit={handleLogin} className="space-y-4">
                 <input 
                   type="password" 
                   value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  placeholder="••••••"
-                  className="w-full px-6 py-4 bg-slate-50 border-2 border-slate-100 rounded-2xl focus:border-blue-600 outline-none font-bold text-center tracking-[0.5em]"
+                  onChange={(e) => { setPassword(e.target.value); setError(false); }}
+                  placeholder="ENTER PASSCODE"
+                  className={`w-full px-6 py-4 bg-slate-50 border-2 rounded-2xl outline-none font-black text-center tracking-[0.3em] text-sm ${error ? 'border-red-200 bg-red-50 text-red-900' : 'border-slate-100 focus:border-blue-600'}`}
                 />
-                {error && <p className="text-red-500 text-[10px] font-bold uppercase text-center mt-2">Invalid Passcode</p>}
+                <button type="submit" className="w-full bg-blue-600 text-white py-4 rounded-2xl font-black uppercase tracking-widest hover:bg-blue-700 transition-all">Unlock Portal</button>
+              </form>
+
+              <div className="pt-6 border-t border-slate-100">
+                <div className="flex items-center gap-2 mb-4">
+                    <Sparkles size={14} className="text-amber-600" />
+                    <span className="text-[11px] font-black uppercase tracking-widest text-slate-500">Daily Warm-up</span>
+                </div>
+                <div className="relative aspect-square w-full rounded-2xl overflow-hidden border border-slate-200 bg-black shadow-inner">
+                  <iframe 
+                    src="https://lichess.org/training/frame?theme=auto&bg=auto"
+                    className="absolute inset-0 w-full h-full border-none"
+                    title="Chess Puzzle"
+                  ></iframe>
+                </div>
               </div>
-              <button type="submit" className="w-full bg-slate-900 text-white py-5 rounded-2xl font-black uppercase tracking-widest hover:bg-blue-600 transition-all">Unlock</button>
-            </form>
+            </div>
           </motion.div>
         </div>
     );
@@ -186,59 +200,26 @@ export default function PracticePortal() {
       </header>
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid lg:grid-cols-12 gap-12 items-start">
-            
-            {/* LEFT SIDE: Text Content */}
-            <div className="lg:col-span-7 mb-16 text-center md:text-left">
-                <h2 className="text-3xl md:text-5xl font-[900] text-slate-900 mb-4 tracking-tight leading-tight">
-                    Practice Makes <br/>
-                    <span className="text-blue-600 italic">Perfect.</span>
-                </h2>
-                <p className="text-slate-500 text-lg font-medium max-w-lg">Select a training module to begin your session or solve today's challenge.</p>
-                
-                {/* Visual indicator for Puzzle on Mobile */}
-                <div className="mt-8 lg:hidden bg-blue-50 p-4 rounded-2xl border-2 border-dashed border-blue-200 inline-flex items-center gap-2">
-                    <Sparkles className="text-blue-600" size={18} />
-                    <p className="text-[10px] font-black uppercase text-blue-600">Solve Today's Puzzle Below</p>
-                </div>
-            </div>
-
-            {/* RIGHT SIDE: PUZZLE OF THE DAY */}
-            <div className="lg:col-span-5 flex justify-center lg:justify-end">
-                <motion.div 
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    className="w-full max-w-[400px] bg-white p-4 rounded-[2.5rem] shadow-2xl border-b-[8px] border-r-[4px] border-slate-200 relative group"
-                >
-                    <div className="absolute -top-4 -right-2 bg-amber-500 text-white px-4 py-2 rounded-xl shadow-lg rotate-6 flex items-center gap-2 z-10">
-                        <Gamepad2 size={16} />
-                        <span className="text-[10px] font-black uppercase tracking-widest whitespace-nowrap">Daily Challenge</span>
-                    </div>
-
-                    <div className="overflow-hidden rounded-2xl bg-slate-50 border border-slate-100">
-                        <iframe 
-                            src="https://lichess.org/training/frame?theme=auto&bg=auto"
-                            width="100%" 
-                            height="450" 
-                            frameBorder="0"
-                            className="block"
-                        ></iframe>
-                    </div>
-
-                    <p className="mt-4 text-center text-[9px] font-black uppercase tracking-[0.2em] text-slate-400">
-                        Powered by Lichess.org
-                    </p>
-                </motion.div>
-            </div>
+        <div className="mb-16">
+            <h2 className="text-3xl md:text-5xl font-[900] text-slate-900 mb-4 tracking-tight leading-tight">
+                Practice Makes <br/>
+                <span className="text-blue-600 italic">Perfect.</span>
+            </h2>
+            <p className="text-slate-500 text-lg font-medium max-w-lg">Select a training module to begin your session.</p>
         </div>
 
         {/* Training Modules Grid */}
-        <div className="space-y-16 mt-20">
+        <div className="space-y-16">
           {practiceData.map((section, sIdx) => (
             <section key={sIdx}>
               <div className="flex items-center gap-3 mb-8">
                 <div className="p-2 bg-white rounded-xl shadow-sm border border-slate-100">{section.icon}</div>
-                <h3 className="text-lg font-black text-slate-800 uppercase tracking-widest">{section.category}</h3>
+                
+                {/* CATEGORY NAME - DARK SLATE COLOR */}
+                <h3 className="text-lg font-black text-slate-900 uppercase tracking-widest">
+                    {section.category}
+                </h3>
+                
                 <div className="flex-grow h-[1px] bg-slate-200"></div>
               </div>
 
@@ -261,7 +242,9 @@ export default function PracticePortal() {
                                 M{item.id}
                             </span>
                         </div>
-                        <h4 className="text-xl md:text-2xl font-[800] text-[#1E293B] tracking-tight group-hover:text-blue-600 transition-colors">
+                        
+                        {/* MODULE NAME - VIBRANT BLUE COLOR */}
+                        <h4 className="text-xl md:text-2xl font-[800] text-blue-600 tracking-tight group-hover:text-slate-900 transition-colors duration-300">
                             {item.title}
                         </h4>
                     </div>
@@ -269,8 +252,6 @@ export default function PracticePortal() {
                     <div className="shrink-0 w-12 h-12 rounded-full bg-[#F8FAFC] flex items-center justify-center text-[#64748B] group-hover:bg-blue-600 group-hover:text-white transition-all duration-300 shadow-sm">
                         <ChevronRight size={22} strokeWidth={2.5} />
                     </div>
-
-                    <div className="absolute -inset-1 bg-gradient-to-r from-blue-600/0 to-blue-600/5 opacity-0 group-hover:opacity-100 transition-opacity" />
                   </motion.a>
                 ))}
               </div>

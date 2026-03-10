@@ -32,7 +32,7 @@ const GalleryBanner: React.FC = () => {
         <div className="absolute inset-0 z-10" />
         
         {/* Tilted Image Grid - Responsive columns */}
-        <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-3 md:gap-4 w-[115%] h-[115%] -translate-x-[5%] -translate-y-[5%] rotate-[-3deg] opacity-[0.12] grayscale">
+        <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-3 md:gap-4 w-[115%] h-[115%] -translate-x-[5%] -translate-y-[5%] rotate-[-3deg] opacity-[0.4] grayscale">
           {bgImages.map((src, i) => (
             <div key={i} className="aspect-square rounded-xl md:rounded-2xl bg-slate-100 overflow-hidden border border-slate-200">
               <img src={src} alt="gallery grid" className="w-full h-full object-cover" />
