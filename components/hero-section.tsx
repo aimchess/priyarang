@@ -38,7 +38,7 @@ export default function HeroSection() {
               transition={{ delay: 0.1 }}
               className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black text-slate-900 leading-[0.95] tracking-tight"
             >
-              Master Logic.<br />
+              Master Skills.<br />
               Make Your <span className="text-[#2563EB]">Move</span>
               <span className="text-[#F59E0B]">!</span>
             </motion.h1>
