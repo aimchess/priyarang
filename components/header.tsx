@@ -46,24 +46,25 @@ export default function Navbar() {
   return (
     <header className="fixed top-0 w-full z-[100] bg-white border-b-[6px] border-[#F1F5F9] transition-all duration-300">
       
-      {/* --- TOP CONTACT BAR (Desktop only - Hidden on Mobile) --- */}
+      {/* --- TOP CONTACT BAR (Now Visible on Mobile and Desktop) --- */}
       <AnimatePresence>
         {!isScrolled && (
           <motion.div 
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            className="hidden lg:block bg-[#2563EB] text-white overflow-hidden"
+            className="bg-[#2563EB] text-white overflow-hidden"
           >
-            <div className="py-2.5 px-12 border-b border-white/10">
-              <div className="max-w-[1440px] mx-auto flex justify-end items-center gap-x-6">
+            {/* Added px-4 for mobile and flex-wrap so it fits smaller screens */}
+            <div className="py-2 px-4 lg:py-2.5 lg:px-12 border-b border-white/10">
+              <div className="max-w-[1440px] mx-auto flex flex-wrap justify-center lg:justify-end items-center gap-x-4 gap-y-1 lg:gap-x-6">
                 <a href="mailto:info@priyarang.com" className="flex items-center gap-1.5 hover:text-blue-100 transition-colors">
-                  <Mail size={14} />
-                  <span className="text-[11px] font-black uppercase tracking-widest">info@priyarang.com</span>
+                  <Mail size={12} className="lg:w-[14px]" />
+                  <span className="text-[9px] lg:text-[11px] font-black uppercase tracking-widest">info@priyarang.com</span>
                 </a>
                 <a href="tel:+919900514272" className="flex items-center gap-1.5 hover:text-blue-100 transition-colors">
-                  <Phone size={14} />
-                  <span className="text-[11px] font-black uppercase tracking-widest">+91 99005 14272</span>
+                  <Phone size={12} className="lg:w-[14px]" />
+                  <span className="text-[9px] lg:text-[11px] font-black uppercase tracking-widest">+91 99005 14272</span>
                 </a>
               </div>
             </div>
@@ -168,7 +169,7 @@ export default function Navbar() {
                 </Link>
               ))}
 
-              {/* --- MOBILE SIDEBAR ACTION BUTTONS (Added Here) --- */}
+              {/* --- MOBILE SIDEBAR ACTION BUTTONS --- */}
               <div className="mt-4 pt-6 border-t border-slate-100 flex flex-col gap-3">
                 <Link
                   href="/contact"
@@ -181,7 +182,7 @@ export default function Navbar() {
                 <button
                   onClick={() => { 
                     setIsOpen(false); 
-                    setTimeout(openDemoModal, 300); // Close drawer smoothly then open modal
+                    setTimeout(openDemoModal, 300); 
                   }}
                   className="w-full py-4 rounded-2xl bg-[#f2a134] text-white font-black text-[11px] uppercase tracking-widest shadow-[0_4px_0_#b45309] flex items-center justify-center gap-2 active:translate-y-1 active:shadow-none transition-all"
                 >

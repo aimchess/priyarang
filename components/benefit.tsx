@@ -12,8 +12,11 @@ import {
   Trophy, 
   Crown, 
   Compass,
-  CheckCircle2
+  CheckCircle2,
+  BookOpen,
+  ArrowUpRight
 } from "lucide-react";
+import Link from "next/link";
 
 const pathwayData = [
   {
@@ -193,21 +196,74 @@ export default function GrowthPathway() {
             </motion.div>
           ))}
         </div>
+        <motion.div
+  initial={{ opacity: 0, y: 20 }}
+  whileInView={{ opacity: 1, y: 0 }}
+  viewport={{ once: true }}
+  className="mt-6 md:mt-8 p-8 md:p-10 bg-white border-2 border-slate-100 rounded-[2.5rem] md:rounded-[3rem] text-center shadow-xl shadow-slate-200/50 flex flex-col md:flex-row items-center justify-between gap-8 relative overflow-hidden"
+>
+  {/* Left Section: Text */}
+  <div className="text-center md:text-left relative z-10">
+    <div className="flex items-center justify-center md:justify-start gap-2 mb-3">
+        <div className="bg-blue-50 p-2 rounded-lg">
+            <BookOpen size={20} className="text-[#2563EB]" />
+        </div>
+        <span className="text-[10px] font-black uppercase tracking-[0.2em] text-[#2563EB]">For Partners</span>
+    </div>
+    
+    <h3 className="text-2xl md:text-3xl font-[1000] text-slate-900 uppercase tracking-tighter leading-none italic">
+      Want to start an <span className="text-[#2563EB]">Academy?</span>
+    </h3>
+    <p className="text-slate-500 font-bold text-sm md:text-base mt-2">
+      Save years of planning. Get our professionally ready-to-use curriculum.
+    </p>
+  </div>
+
+  {/* Right Section: Button */}
+  <div className="shrink-0 relative z-10">
+    <Link
+      href="/contact"
+      className="inline-flex items-center gap-3 px-8 py-4 bg-[#2563EB] text-white font-black text-xs md:text-sm uppercase tracking-[0.2em] rounded-2xl shadow-[0_6px_0_#1E40AF] hover:shadow-[0_3px_0_#1E40AF] hover:translate-y-[3px] active:shadow-none transition-all duration-200"
+    >
+      Buy Our Curriculum
+      <ArrowUpRight size={18} strokeWidth={3} />
+    </Link>
+  </div>
+
+  {/* Subtle Background Pattern */}
+  <div className="absolute -bottom-6 -left-6 opacity-[0.03] pointer-events-none">
+     <BookOpen size={120} strokeWidth={1} />
+  </div>
+</motion.div>
 
         {/* Bottom CTA Section */}
         <motion.div
   initial={{ opacity: 0, scale: 0.98 }}
   whileInView={{ opacity: 1, scale: 1 }}
   viewport={{ once: true }}
-  className="mt-12 md:mt-16 p-6 md:p-8 bg-[#2563EB] rounded-[1.5rem] md:rounded-[2.5rem] text-center text-white"
+  className="mt-12 md:mt-16 p-8 md:p-12 bg-[#2563EB] rounded-[2.5rem] md:rounded-[3rem] text-center text-white relative overflow-hidden shadow-2xl shadow-blue-200"
 >
-  <p className="text-lg md:text-xl font-black uppercase tracking-wider">
+  {/* Subtle Background Decoration */}
+  <div className="absolute top-0 right-0 w-32 h-32 bg-white/5 rounded-full -translate-y-1/2 translate-x-1/2 blur-2xl pointer-events-none" />
+
+  <p className="text-xl md:text-2xl font-[1000] uppercase tracking-wider mb-2">
     Ready to start the journey? ♟️
   </p>
 
-  <p className="text-blue-100 text-xs md:text-sm font-bold mt-1 opacity-90 px-4">
+  <p className="text-blue-100 text-sm md:text-base font-bold opacity-90 px-4 max-w-xl mx-auto">
     Every Grandmaster started with Level 1: Cognitive Awakening.
   </p>
+
+  {/* --- JOIN NOW BUTTON --- */}
+  <div className="mt-8">
+    <Link
+      href="/contact"
+      className="inline-flex items-center gap-3 px-10 py-4 bg-[#f59e0b] text-white font-black text-xs md:text-sm uppercase tracking-[0.2em] rounded-2xl shadow-[0_6px_0_#b45309] hover:shadow-[0_3px_0_#b45309] hover:translate-y-[3px] active:shadow-none transition-all duration-200"
+    >
+      Join Now
+      <ChevronRight size={18} strokeWidth={3} />
+    </Link>
+  </div>
 </motion.div>
       </div>
     </section>

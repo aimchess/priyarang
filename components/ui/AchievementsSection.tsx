@@ -8,7 +8,8 @@ import {
   Star,
   Sparkles,
   Trophy,
-  Crown
+  Crown,
+  Plus
 } from 'lucide-react';
 import { motion } from 'framer-motion';
 
@@ -67,7 +68,6 @@ export default function AchieversSection() {
               transition={{ type: "spring", stiffness: 300, damping: 20 }}
               className="snap-start shrink-0 relative z-10"
             >
-              {/* Profile Image Overlay - z-50 to stay on top */}
               <div className="absolute -top-16 left-6 z-50 w-28 h-36 md:w-32 md:h-40 rounded-[1.5rem] md:rounded-[2rem] border-[4px] md:border-[6px] border-white shadow-2xl overflow-hidden -rotate-3 bg-slate-200">
                 <Image src={item.image} alt={item.name} fill className="object-cover" />
                 <div className="absolute top-2 left-2 bg-[#F59E0B] p-1.5 rounded-lg md:rounded-xl border border-white shadow-md">
@@ -75,14 +75,7 @@ export default function AchieversSection() {
                 </div>
               </div>
 
-              {/* MAIN BLUE CARD - REMOVED overflow-hidden */}
               <div className="relative w-[280px] md:w-[310px] h-[420px] md:h-[450px] bg-[#2563EB] rounded-[2.5rem] md:rounded-[3rem] p-6 md:p-8 pt-32 md:pt-36 flex flex-col justify-between shadow-[0_20px_40px_-10px_rgba(37,99,235,0.3)] border-b-[6px] md:border-b-[8px] border-r-[3px] md:border-r-[4px] border-[#1E40AF]">
-                
-                {/* 
-                   NEW: BACKGROUND LAYER 
-                   We put overflow-hidden here so the blurs don't leak out, 
-                   but the profile image above is safe.
-                */}
                 <div className="absolute inset-0 overflow-hidden rounded-[2.5rem] md:rounded-[3rem] pointer-events-none">
                   <div className="absolute -top-10 -right-10 w-48 h-48 bg-white/10 rounded-full blur-3xl" />
                   <div className="absolute top-6 right-6 text-white/10">
@@ -90,7 +83,6 @@ export default function AchieversSection() {
                   </div>
                 </div>
 
-                {/* Name & Title Block */}
                 <div className="absolute top-6 right-6 md:top-8 md:right-8 text-right z-20">
                   <h3 className="text-base md:text-sm font-black text-white leading-tight tracking-tight uppercase max-w-[120px] md:max-w-[140px]">
                     {item.name}
@@ -100,7 +92,6 @@ export default function AchieversSection() {
                   </p>
                 </div>
 
-                {/* Achievement Body */}
                 <div className="relative z-20 space-y-2 md:space-y-3">
                   <div className="w-10 md:w-12 h-1 md:h-1.5 bg-[#F59E0B] rounded-full" />
                   <div className="space-y-0.5">
@@ -110,7 +101,6 @@ export default function AchieversSection() {
                   <p className="text-white/90 text-[11px] md:text-[13px] font-bold leading-snug">{item.description}</p>
                 </div>
 
-                {/* Bottom Section */}
                 <div className="relative z-20 flex justify-between items-end mt-4">
                   <div className="flex items-center gap-1.5 md:gap-2 bg-white text-[#2563EB] px-3 md:px-4 py-2 md:py-2.5 rounded-xl md:rounded-2xl rotate-[-4deg] shadow-lg border-2 border-blue-400/20">
                     <Star className="w-3 h-3 md:w-3.5 md:h-3.5 fill-[#F59E0B] text-[#F59E0B]" />
@@ -125,6 +115,31 @@ export default function AchieversSection() {
               </div>
             </motion.div>
           ))}
+
+          {/* --- "AND MANY MORE" BOX --- */}
+          <motion.div 
+            whileHover={{ y: -12 }}
+            transition={{ type: "spring", stiffness: 300, damping: 20 }}
+            className="snap-start shrink-0 relative z-10"
+          >
+            <div className="relative w-[280px] md:w-[310px] h-[420px] md:h-[450px] bg-white border-2 border-dashed border-blue-200 rounded-[2.5rem] md:rounded-[3rem] p-8 flex flex-col items-center justify-center text-center shadow-xl shadow-blue-100/20">
+              <div className="w-20 h-20 md:w-24 md:h-24 bg-blue-50 rounded-full flex items-center justify-center mb-6">
+                <Trophy className="w-10 h-10 md:w-12 md:h-12 text-[#2563EB]" />
+              </div>
+              <h3 className="text-2xl md:text-3xl font-black text-slate-900 tracking-tighter leading-none mb-3">
+                AND MANY <span className="text-[#2563EB]">MORE...</span>
+              </h3>
+              <p className="text-slate-500 font-bold text-xs md:text-sm max-w-[200px] leading-relaxed">
+                Celebrating hundreds of students reaching their chess goals every day.
+              </p>
+              <div className="mt-8 flex gap-2">
+                {[1, 2, 3].map((i) => (
+                  <Sparkles key={i} className={`w-5 h-5 text-blue-200 ${i === 2 ? 'mb-4' : ''}`} />
+                ))}
+              </div>
+            </div>
+          </motion.div>
+
         </div>
       </div>
 

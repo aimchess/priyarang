@@ -21,6 +21,7 @@ interface GalleryImage {
   category: string;
   title: string;
   description: string;
+  // span is no longer needed for rendering but kept in interface to avoid TS errors with your existing data
   span?: string;
 }
 
@@ -32,28 +33,28 @@ const categories = [
 ];
 
 const galleryImages: GalleryImage[] = [
-  { id: 1, src: "/12.jpeg", alt: "Chess Tournament 2024", category: "tournaments", title: "Our Champions", description: "Our students winning at every stage.", span: "md:col-span-2 md:row-span-2" },
-  { id: 2, src: "/cert2.jpeg", alt: "Beginner Chess Class", category: "certificate", title: "Completion Certificate", description: "Official certification.", span: "md:col-span-1 md:row-span-1" },
-  { id: 3, src: "/19.jpeg", alt: "Fide Arbiter", category: "tournaments", title: "Young prodigy", description: "Young students winning medals.", span: "md:col-span-1 md:row-span-2" },
-  { id: 4, src: "/cert1.jpeg", alt: "Chess Workshop", category: "certificate", title: "Completion Certificate", description: "Official certification.", span: "md:col-span-1 md:row-span-1" },
-  { id: 5, src: "/11.jpeg", alt: "Award Ceremony", category: "tournaments", title: "Award Ceremony", description: "Awarding the top performers of the season.", span: "md:col-span-2 md:row-span-1" },
-  { id: 6, src: "/14.jpeg", alt: "Tournament Hall", category: "tournaments", title: "Intense Battles", description: "The atmosphere of the tournaments.", span: "md:col-span-1 md:row-span-1" },
-  { id: 7, src: "/15.jpeg", alt: "Trophy", category: "tournaments", title: "The Gold Standard", description: "Taking home the prestigious gold trophy.", span: "md:col-span-1 md:row-span-1" },
-  { id: 8, src: "/13.jpeg", alt: "Trophy", category: "tournaments", title: "Tournament Experiences", description: "Celebrating consistent tournament success.", span: "md:col-span-1 md:row-span-1" },
-  { id: 9, src: "/17.jpeg", alt: "Fide Arbiter", category: "tournaments", title: "Official Certification", description: "Official certification ceremony with international arbiters.", span: "md:col-span-1 md:row-span-2" },
-  { id: 10, src: "/18.jpeg", alt: "Chess Workshop", category: "events", title: "Podium Finish", description: "Deep dive into tactics.", span: "md:col-span-1 md:row-span-1" },
-  { id: 11, src: "/16.jpeg", alt: "Award Ceremony", category: "events", title: "Award Ceremony", description: "Awarding the top performers of the season.", span: "md:col-span-2 md:row-span-1" },
-  { id: 12, src: "/24.jpeg", alt: "Tournament Hall", category: "tournaments", title: "Young Champions", description: "Winning tournaments.", span: "md:col-span-1 md:row-span-1" },
-  { id: 13, src: "/21.jpeg", alt: "Trophy", category: "tournaments", title: "The Gold Standard", description: "Taking home the prestigious gold trophy.", span: "md:col-span-1 md:row-span-1" },
-  { id: 14, src: "/22.jpeg", alt: "Trophy", category: "events", title: "Young champions", description: "Celebrating consistent tournament success.", span: "md:col-span-1 md:row-span-1" },
-  { id: 15, src: "/25.jpeg", alt: "Fide Arbiter", category: "events", title: "Our champions", description: "Winning at all Levels.", span: "md:col-span-1 md:row-span-2" },
-  { id: 16, src: "/26.jpeg", alt: "Chess Workshop", category: "tournaments", title: "Awarding Champions.", description: "Students Bringing glory.", span: "md:col-span-1 md:row-span-1" },
-  { id: 17, src: "/30.jpeg", alt: "Award Ceremony", category: "events", title: "International Glory", description: "Awarding the top performers of the season.", span: "md:col-span-2 md:row-span-1" },
-  { id: 13, src: "/28.jpeg", alt: "Trophy", category: "tournaments", title: "The Silver Standard", description: "Taking home the prestigious Silver trophy.", span: "md:col-span-1 md:row-span-1" },
-  { id: 14, src: "/29.jpeg", alt: "Trophy", category: "tournaments", title: "Young champions", description: "Celebrating consistent tournament success.", span: "md:col-span-1 md:row-span-1" },
-  { id: 15, src: "/27.jpeg", alt: "Fide Arbiter", category: "tournaments", title: "Tournament Excellence", description: "Winning at International Levels.", span: "md:col-span-1 md:row-span-2" },
-  { id: 16, src: "/31.jpeg", alt: "Chess Workshop", category: "events", title: "Chamions Competing.", description: "Students Bringing glory.", span: "md:col-span-1 md:row-span-1" },
-  { id: 17, src: "/32.jpeg", alt: "Award Ceremony", category: "events", title: "Young Champions Bringing Glory", description: "Top performers of the season.", span: "md:col-span-2 md:row-span-1" },      
+  { id: 1, src: "/12.jpeg", alt: "Chess Tournament 2024", category: "tournaments", title: "Our Champions", description: "Our students winning at every stage." },
+  { id: 2, src: "/cert2.jpeg", alt: "Beginner Chess Class", category: "certificate", title: "Completion Certificate", description: "Official certification." },
+  { id: 3, src: "/19.jpeg", alt: "Fide Arbiter", category: "tournaments", title: "Young prodigy", description: "Young students winning medals." },
+  { id: 4, src: "/cert1.jpeg", alt: "Chess Workshop", category: "certificate", title: "Completion Certificate", description: "Official certification." },
+  { id: 5, src: "/11.jpeg", alt: "Award Ceremony", category: "tournaments", title: "Award Ceremony", description: "Awarding the top performers of the season." },
+  { id: 6, src: "/14.jpeg", alt: "Tournament Hall", category: "tournaments", title: "Intense Battles", description: "The atmosphere of the tournaments." },
+  { id: 7, src: "/15.jpeg", alt: "Trophy", category: "tournaments", title: "The Gold Standard", description: "Taking home the prestigious gold trophy." },
+  { id: 8, src: "/13.jpeg", alt: "Trophy", category: "tournaments", title: "Tournament Experiences", description: "Celebrating consistent tournament success." },
+  { id: 9, src: "/17.jpeg", alt: "Fide Arbiter", category: "tournaments", title: "Official Certification", description: "Official certification ceremony with international arbiters." },
+  { id: 10, src: "/18.jpeg", alt: "Chess Workshop", category: "events", title: "Podium Finish", description: "Deep dive into tactics." },
+  { id: 11, src: "/16.jpeg", alt: "Award Ceremony", category: "events", title: "Award Ceremony", description: "Awarding the top performers of the season." },
+  { id: 12, src: "/24.jpeg", alt: "Tournament Hall", category: "tournaments", title: "Young Champions", description: "Winning tournaments." },
+  { id: 13, src: "/21.jpeg", alt: "Trophy", category: "tournaments", title: "The Gold Standard", description: "Taking home the prestigious gold trophy." },
+  { id: 14, src: "/22.jpeg", alt: "Trophy", category: "events", title: "Young champions", description: "Celebrating consistent tournament success." },
+  { id: 15, src: "/25.jpeg", alt: "Fide Arbiter", category: "events", title: "Our champions", description: "Winning at all Levels." },
+  { id: 16, src: "/26.jpeg", alt: "Chess Workshop", category: "tournaments", title: "Awarding Champions.", description: "Students Bringing glory." },
+  { id: 17, src: "/30.jpeg", alt: "Award Ceremony", category: "events", title: "International Glory", description: "Awarding the top performers of the season." },
+  { id: 18, src: "/28.jpeg", alt: "Trophy", category: "tournaments", title: "The Silver Standard", description: "Taking home the prestigious Silver trophy." },
+  { id: 19, src: "/29.jpeg", alt: "Trophy", category: "tournaments", title: "Young champions", description: "Celebrating consistent tournament success." },
+  { id: 20, src: "/27.jpeg", alt: "Fide Arbiter", category: "tournaments", title: "Tournament Excellence", description: "Winning at International Levels." },
+  { id: 21, src: "/31.jpeg", alt: "Chess Workshop", category: "events", title: "Chamions Competing.", description: "Students Bringing glory." },
+  { id: 22, src: "/32.jpeg", alt: "Award Ceremony", category: "events", title: "Young Champions Bringing Glory", description: "Top performers of the season." },      
 ];
 
 export default function GallerySection() {
@@ -104,8 +105,8 @@ export default function GallerySection() {
           </div>
         </div>
 
-        {/* --- Bento Grid --- */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 auto-rows-[240px] md:auto-rows-[280px]">
+        {/* --- UNIFORM GRID (No Spans) --- */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-6">
           <AnimatePresence mode="popLayout">
             {filteredImages.map((image) => (
               <motion.div 
@@ -114,7 +115,7 @@ export default function GallerySection() {
                 initial={{ opacity: 0, scale: 0.9 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.9 }}
-                className={`group relative rounded-[1.5rem] md:rounded-[2rem] overflow-hidden cursor-pointer bg-white shadow-xl shadow-slate-200/50 ${selectedCategory === 'all' ? image.span : 'col-span-1 row-span-1'}`}
+                className="group relative rounded-[1.5rem] md:rounded-[2rem] overflow-hidden cursor-pointer bg-white shadow-xl shadow-slate-200/50 aspect-[4/5] sm:aspect-square"
                 onClick={() => setSelectedImage(image)}
               >
                 <img 
@@ -123,17 +124,18 @@ export default function GallerySection() {
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                 />
 
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/20 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-300 flex flex-col justify-end p-6 md:p-8">
+                {/* Hover Overlay */}
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/40 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-300 flex flex-col justify-end p-6">
                    <div className="flex items-center gap-2 mb-2">
                      <span className="bg-[#F59E0B] text-white text-[8px] md:text-[9px] font-black px-2 py-0.5 rounded uppercase tracking-widest">
                         {image.category}
                      </span>
                    </div>
-                   <h3 className="text-white text-lg md:text-xl font-[900] uppercase italic tracking-tighter leading-none">
+                   <h3 className="text-white text-lg font-[900] uppercase italic tracking-tighter leading-tight">
                      {image.title}
                    </h3>
-                   <div className="mt-3 md:mt-4 flex items-center justify-between">
-                      <p className="text-white/70 text-[9px] md:text-[10px] font-bold uppercase tracking-widest">Academy Archives</p>
+                   <div className="mt-2 flex items-center justify-between">
+                      <p className="text-white/70 text-[9px] font-bold uppercase tracking-widest">View Moment</p>
                       <Maximize2 className="w-4 h-4 text-[#F59E0B]" />
                    </div>
                 </div>
@@ -143,7 +145,7 @@ export default function GallerySection() {
         </div>
       </div>
 
-      {/* --- Responsive Lightbox Modal --- */}
+      {/* --- Lightbox Modal Remains the same --- */}
       <AnimatePresence>
         {selectedImage && (
           <motion.div 
@@ -153,7 +155,6 @@ export default function GallerySection() {
             className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/98 backdrop-blur-xl p-4 md:p-6"
             onClick={() => setSelectedImage(null)}
           >
-            {/* Close Button */}
             <button 
               className="absolute top-4 right-4 md:top-8 md:right-8 text-white hover:text-[#F59E0B] transition-colors z-[110]"
               onClick={() => setSelectedImage(null)}
@@ -161,7 +162,6 @@ export default function GallerySection() {
               <X className="w-7 h-7 md:w-8 md:h-8" />
             </button>
 
-            {/* Nav Arrows */}
             <button 
               onClick={(e) => navigateImage('prev', e)} 
               className="hidden sm:flex absolute left-4 md:left-6 top-1/2 -translate-y-1/2 text-white/50 hover:text-white transition-all bg-white/5 p-3 md:p-4 rounded-full border border-white/10"
@@ -175,7 +175,6 @@ export default function GallerySection() {
               <ChevronRight className="w-6 h-6 md:w-8 md:h-8" strokeWidth={3} />
             </button>
 
-            {/* Content Card */}
             <motion.div 
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}

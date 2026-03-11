@@ -2,76 +2,29 @@
 
 import React, { useRef, useEffect, useState } from "react";
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { motion, useAnimationControls } from "framer-motion";
 import { Award, Zap, ChevronLeft, ChevronRight, Quote } from "lucide-react";
 
-
 const coaches = [
-  {
-    id: 1,
-    name: "Anish PV",
-    role: "Founder & CEO",
-    specialty: "Cognitive Chess",
-    isFideRated: true,
-    image: "/anish1.jpeg",
-    accent: "border-[#10B981]",
-    bg: "bg-[#10B981]",
-  },
-  {
-    id: 2,
-    name: "Soumydip Kundu",
-    role: "Trainer",
-    specialty: "Endgame Strategy",
-    isFideRated: true,
-    image: "/soumydip.jpeg",
-    accent: "border-[#2563EB]",
-    bg: "bg-[#2563EB]",
-  },
-  {
-    id: 4,
-    name: "Abhijeet Kumar",
-    role: "Trainer",
-    specialty: "Opening Theory",
-    isFideRated: true,
-    image: "/abhijeet.jpeg",
-    accent: "border-slate-800",
-    bg: "bg-slate-800",
-  },
-  {
-    id: 5,
-    name: "Pratik Vinod Tayde",
-    role: "Beginner Specialist",
-    specialty: "Cognitive Chess",
-    isFideRated: true,
-    image: "/pratik.jpeg",
-    accent: "border-[#10B981]",
-    bg: "bg-[#10B981]",
-  },
-  {
-    id: 3,
-    name: "Shashank Shekhar",
-    role: "Trainer",
-    specialty: "Tactical Patterns",
-    isFideRated: false,
-    image: "/shashank.jpeg",
-    accent: "border-[#F59E0B]",
-    bg: "bg-[#F59E0B]",
-  },
+  { id: 1, name: "Anish PV", role: "Founder & CEO", specialty: "Cognitive Chess", isFideRated: true, image: "/anish1.jpeg", accent: "border-[#10B981]", bg: "bg-[#10B981]" },
+  { id: 2, name: "Soumydip Kundu", role: "Trainer", specialty: "Endgame Strategy", isFideRated: true, image: "/soumydip.jpeg", accent: "border-[#2563EB]", bg: "bg-[#2563EB]" },
+  { id: 4, name: "Abhijeet Kumar", role: "Trainer", specialty: "Opening Theory", isFideRated: true, image: "/abhijeet.jpeg", accent: "border-slate-800", bg: "bg-slate-800" },
+  { id: 5, name: "Pratik Vinod Tayde", role: "Beginner Specialist", specialty: "Cognitive Chess", isFideRated: true, image: "/pratik.jpeg", accent: "border-[#10B981]", bg: "bg-[#10B981]" },
+  { id: 3, name: "Shashank Shekhar", role: "Trainer", specialty: "Tactical Patterns", isFideRated: false, image: "/shashank.jpeg", accent: "border-[#F59E0B]", bg: "bg-[#F59E0B]" },
 ];
 
+// Duplicate the array for seamless infinite scroll
+const duplicatedCoaches = [...coaches, ...coaches];
+
 export default function CoachesSection() {
-  const [width, setWidth] = useState(0);
-  const carousel = useRef<HTMLDivElement>(null);
+  const [mustFinish, setMustFinish] = useState(false);
+  const [rerender, setRerender] = useState(false);
 
-  useEffect(() => {
-    if (carousel.current) {
-      setWidth(carousel.current.scrollWidth - carousel.current.offsetWidth);
-    }
-  }, []);
-
+  // Auto-scroll logic: 
+  // We animate the container from 0 to -50% (since we duplicated the array)
   return (
     <section className="py-20 md:py-12 bg-[#FFFFFF] overflow-hidden font-sans">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-12 max-w-7xl">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-12 max-w-8xl">
         
         {/* --- HEADER --- */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-8">
@@ -85,7 +38,6 @@ export default function CoachesSection() {
               Meet Our <span className="text-[#2563EB]">Masters</span>
             </h2>
 
-            {/* --- YOUR SPECIFIC QUOTE --- */}
             <div className="relative">
               <Quote className="absolute -top-2 -left-6 text-blue-100 w-12 h-12 -z-10" />
               <p className="text-lg md:text-xl text-slate-600 font-bold leading-tight italic">
@@ -100,27 +52,34 @@ export default function CoachesSection() {
           </div>
         </div>
 
-        {/* --- SLIDING CAROUSEL (3 per row) --- */}
-        <motion.div 
-          ref={carousel} 
-          className="cursor-grab active:cursor-grabbing"
-        >
+        {/* --- INFINITE AUTO-SCROLLING CAROUSEL --- */}
+        <div className="relative overflow-hidden group">
           <motion.div 
-            drag="x" 
-            dragConstraints={{ right: 0, left: -width }}
-            className="flex gap-6 md:gap-8"
+            className="flex gap-6 md:gap-8 w-max"
+            animate={{
+              x: [0, "-50%"], // Animates half the width (one full set of coaches)
+            }}
+            transition={{
+              x: {
+                repeat: Infinity,
+                repeatType: "loop",
+                duration: 25, // Adjust speed (higher = slower)
+                ease: "linear",
+              },
+            }}
+            // Pause on hover
+            whileHover={{ animationPlayState: "paused" }}
           >
-            {coaches.map((coach) => (
-              <motion.div
-                key={coach.id}
-                className="min-w-[85%] sm:min-w-[calc(50%-16px)] lg:min-w-[calc(33.333%-22px)] group relative py-4"
+            {duplicatedCoaches.map((coach, index) => (
+              <div
+                key={`${coach.id}-${index}`}
+                className="w-[300px] md:w-[380px] group relative py-4 flex-shrink-0"
               >
                 {/* Main Card */}
                 <div className={`relative bg-white rounded-[2.5rem] p-4 border-2 ${coach.accent} border-b-[10px] transition-all duration-300`}>
                   
                   {/* Image Area */}
                   <div className="relative aspect-[4/5] rounded-[2rem] overflow-hidden bg-slate-100 mb-6">
-                    {/* FIDE BADGE (Conditional) */}
                     {coach.isFideRated && (
                       <div className="absolute top-4 left-4 z-20 flex items-center gap-1.5 bg-white px-3 py-1.5 rounded-xl shadow-xl border-2 border-blue-50">
                         <Award size={14} className="text-[#2563EB]" strokeWidth={3} />
@@ -135,11 +94,9 @@ export default function CoachesSection() {
                         fill 
                         className="object-cover group-hover:scale-105 transition-transform duration-700" 
                        />
-                       {/* Subtle Overlay */}
                        <div className="absolute inset-0 bg-gradient-to-t from-slate-900/40 via-transparent to-transparent opacity-60" />
                     </div>
 
-                    {/* Specialty Overlay */}
                     <div className="absolute bottom-4 left-4 right-4">
                        <div className="bg-white/10 backdrop-blur-md border border-white/20 px-4 py-3 rounded-2xl">
                           <p className="text-white/80 text-[8px] font-black uppercase tracking-widest mb-0.5">Focus</p>
@@ -161,19 +118,18 @@ export default function CoachesSection() {
 
                 {/* 3D Background Shadow */}
                 <div className={`absolute inset-0 translate-x-3 translate-y-6 rounded-[2.5rem] ${coach.bg} opacity-5 -z-10`} />
-              </motion.div>
+              </div>
             ))}
           </motion.div>
-        </motion.div>
+          
+          </div>
 
         {/* --- Navigation Hint --- */}
         <div className="mt-12 flex items-center justify-center gap-4 text-slate-300">
             <ChevronLeft size={20} className="animate-pulse" />
-            <span className="text-[10px] font-black uppercase tracking-[0.4em]">Drag to discover our team</span>
+            <span className="text-[10px] font-black uppercase tracking-[0.4em]">Hover to pause & inspect</span>
             <ChevronRight size={20} className="animate-pulse" />
         </div>
-
-
       </div>
     </section>
   );

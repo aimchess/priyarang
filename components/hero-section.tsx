@@ -10,7 +10,7 @@ export default function HeroSection() {
   const { openDemoModal } = useDemoModal();
 
   return (
-    <section className="relative min-h-screen bg-[#F8FBFF] flex items-center pt-30 md:pt-36 pb-12 md:pb-20 overflow-hidden font-sans">
+    <section className="relative min-h-screen bg-[#F8FBFF] flex items-center pt-35 md:pt-36 pb-12 md:pb-20 overflow-hidden font-sans">
       
       {/* Decorative Background Blobs */}
       <div className="absolute top-[-5%] left-[-10%] w-[70%] md:w-[50%] h-[50%] bg-[#EBF2FF] opacity-60 blur-[80px] md:blur-[120px] rounded-full -z-10" />
