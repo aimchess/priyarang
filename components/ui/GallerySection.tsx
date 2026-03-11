@@ -205,7 +205,7 @@ export default function GallerySection() {
                    </div>
                    <div>
                      <p className="text-[8px] md:text-[10px] font-black uppercase tracking-widest text-slate-400 leading-none mb-1">Established</p>
-                     <p className="text-xs md:text-sm font-bold text-slate-900">Priyarang 2026</p>
+                     <p className="text-xs md:text-sm font-bold text-slate-900">PriyaRang 2026</p>
                    </div>
                 </div>
               </div>

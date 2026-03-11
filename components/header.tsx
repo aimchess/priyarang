@@ -88,7 +88,7 @@ export default function Navbar() {
             </div>
             <div className="flex flex-col">
               <span className={`font-[1000] leading-none uppercase tracking-tighter bg-gradient-to-r from-[#f2a134] to-[#f59e0b] bg-clip-text text-transparent transition-all duration-300 ${isScrolled ? 'text-base' : 'text-lg lg:text-xl'}`}>
-                Priyarang
+                PriyaRang
               </span>
               <span className={`font-black text-[#2563EB] tracking-[0.15em] uppercase mt-0.5 leading-none whitespace-nowrap transition-all duration-300 ${isScrolled ? 'text-[8px]' : 'text-[9px] lg:text-[10px]'}`}>
                 Chess Academy

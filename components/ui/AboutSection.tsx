@@ -93,7 +93,7 @@ const AboutSection: React.FC = () => {
             {/* Description Text */}
             <div className="space-y-4 md:space-y-6 text-[#4A4A4A] font-bold text-base md:text-lg leading-relaxed max-w-xl mx-auto lg:mx-0">
               <p>
-                At <span className="text-[#2563EB]">Priyarang Chess Academy</span>, we transform 64 squares into a launchpad for strategic thinking. Our mission is to build more than just players; we build problem-solvers and visionaries.
+                At <span className="text-[#2563EB]">PriyaRang Chess Academy</span>, we transform 64 squares into a launchpad for strategic thinking. Our mission is to build more than just players; we build problem-solvers and visionaries.
               </p>
               <p className="text-sm md:text-base opacity-80">
                 Led by world-class FIDE rated masters, our curriculum is designed to push boundaries, fostering a community where discipline meets creativity at every skill level.

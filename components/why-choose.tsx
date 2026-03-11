@@ -60,7 +60,7 @@ export default function WhyChooseUsSection() {
               <div className="flex items-center justify-center lg:justify-start gap-3">
                 <div className="h-1 w-8 md:w-12 bg-[#2563EB]"></div>
                 <span className="text-[#2563EB] font-bold text-xs md:text-sm uppercase tracking-widest">
-                  Why Priyarang
+                  Why PriyaRang
                 </span>
               </div>
               <h2 className="text-3xl md:text-5xl lg:text-6xl font-[900] text-[#1A1A1A] leading-[1.1] tracking-tighter">

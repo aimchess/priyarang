@@ -73,7 +73,7 @@ export default function CompactPriyarangCTA() {
                   />
                   
                   <div className="absolute bottom-3 right-3 bg-black/80 backdrop-blur-sm px-2 py-1 rounded text-[7px] font-bold text-white uppercase tracking-tighter border border-white/20">
-                    Priyarang Academy
+                    PriyaRang Academy
                   </div>
                 </motion.div>
 

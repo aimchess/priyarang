@@ -105,7 +105,7 @@ export default function AchieversSection() {
                   <div className="flex items-center gap-1.5 md:gap-2 bg-white text-[#2563EB] px-3 md:px-4 py-2 md:py-2.5 rounded-xl md:rounded-2xl rotate-[-4deg] shadow-lg border-2 border-blue-400/20">
                     <Star className="w-3 h-3 md:w-3.5 md:h-3.5 fill-[#F59E0B] text-[#F59E0B]" />
                     <span className="text-[7px] md:text-[8px] font-black uppercase tracking-wider leading-tight">
-                      Priyarang<br/>Verified
+                      PriyaRang<br/>Verified
                     </span>
                   </div>
                   <div className="w-12 h-8 md:w-16 md:h-10 rounded-lg md:rounded-xl border-[3px] md:border-[4px] border-white overflow-hidden shadow-lg bg-white rotate-6">

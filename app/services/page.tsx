@@ -144,7 +144,7 @@ export default function ServicesPage() {
             <div className="lg:col-span-7 space-y-6 md:space-y-8 text-center lg:text-left">
               <div className="space-y-3 md:space-y-4">
                 <h2 className="text-3xl sm:text-4xl md:text-6xl font-[1000] text-[#1A1A1A] leading-tight md:leading-none uppercase italic tracking-tighter">
-                  The <span className="text-[#2563EB]">Priyarang</span> Advantage
+                  The <span className="text-[#2563EB]">PriyaRang</span> Advantage
                 </h2>
                 <p className="text-base md:text-lg font-bold text-slate-600">Our custom ecosystem is designed by international players to provide the best online chess coaching in India.</p>
               </div>

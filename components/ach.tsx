@@ -104,12 +104,15 @@ export default function AchievementPageContent() {
             className="md:col-span-6 lg:col-span-5 bg-slate-900 rounded-[2rem] md:rounded-[3rem] p-6 md:p-8 border-b-[8px] md:border-b-[12px] border-r-[4px] md:border-r-[6px] border-slate-700 flex flex-col justify-between min-h-[220px] md:min-h-[250px]"
           >
              <div className="flex justify-between items-start">
-               <div className="text-white">
-                 <p className="text-[9px] md:text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] mb-1">Global Impact</p>
-                 <h4 className="text-4xl md:text-5xl font-black">20+</h4>
-               </div>
-               <span className="text-3xl md:text-4xl">🌍</span>
-             </div>
+  <div className="text-white">
+    <p className="text-[9px] md:text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] mb-1">Global Impact</p>
+    <div className="flex items-baseline gap-2">
+      <h4 className="text-4xl md:text-5xl font-black">20+</h4>
+      <span className="text-sm md:text-lg font-black uppercase tracking-tighter text-blue-200">Countries</span>
+    </div>
+  </div>
+  <span className="text-3xl md:text-4xl">🌍</span>
+</div>
              <p className="text-slate-400 font-bold text-xs md:text-sm mt-4">
                From beginners to future masters across 20+ countries learning the royal game.
              </p>

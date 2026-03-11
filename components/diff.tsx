@@ -48,7 +48,7 @@ export default function WhyDifferentCompact() {
             <div className="space-y-3 text-center lg:text-left">
               <div className="inline-flex items-center gap-2 bg-[#EBF2FF] px-3 py-1 rounded-full border border-blue-100">
                 <Target size={14} className="text-[#2563EB]" />
-                <span className="text-[#2563EB] font-black text-[10px] uppercase tracking-widest">Why Priyarang?</span>
+                <span className="text-[#2563EB] font-black text-[10px] uppercase tracking-widest">Why PriyaRang?</span>
               </div>
               <h2 className="text-3xl md:text-5xl font-black text-slate-900 leading-tight">
                 Not Just a Class.<br className="hidden sm:block" /> It's a <span className="text-[#2563EB]">Superpower.</span>
@@ -96,7 +96,7 @@ export default function WhyDifferentCompact() {
             <div className="relative rounded-[2rem] md:rounded-[2.5rem] border-[6px] md:border-[8px] border-white overflow-hidden shadow-2xl lg:rotate-[-1deg] mx-auto max-w-[450px] lg:max-w-none aspect-square lg:aspect-[6/5]">
               <Image 
                 src="/tour.jpg" 
-                alt="Why Priyarang"
+                alt="Why PriyaRang"
                 fill
                 className="object-cover"
               />

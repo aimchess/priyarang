@@ -28,7 +28,7 @@ const ContactSection: React.FC = () => {
 
   const handleWhatsAppSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const message = `*New Enrollment Inquiry - Priyarang Academy*%0A` +
+    const message = `*New Enrollment Inquiry - PriyaRang Academy*%0A` +
       `-------------------------------------------%0A` +
       `*Parent:* ${formData.fatherName} ${formData.lastName}%0A` +
       `*Kid Name:* ${formData.kidName}%0A` +

@@ -36,7 +36,7 @@ const faqData = [
   },
   // Hidden questions (will show in popup)
   {
-    question: "Why Priyarang Chess Academy?",
+    question: "Why PriyaRang Chess Academy?",
     answer: "We don't just teach moves; we follow a world-class curriculum with FIDE-rated masters, weekly internal leagues, and a fun-based approach.",
   },
   {
