@@ -39,12 +39,11 @@ export default function TeamSection() {
           <div className="lg:col-span-5 relative">
             <div className="relative group max-w-[320px] sm:max-w-[420px] mx-auto lg:mx-0">
               {/* Decorative Frame Behind */}
-              <div className="absolute inset-0 border-[3px] border-[#2563EB] rounded-[2.5rem] md:rounded-[3.5rem] rotate-6 group-hover:rotate-3 transition-transform duration-500" />
               
               {/* Main Profile Image */}
               <div className="relative rounded-[2rem] md:rounded-[3rem] border-[6px] md:border-[8px] border-white overflow-hidden shadow-2xl bg-slate-100 aspect-[5/7] z-10">
                 <Image 
-                  src="/anish.png" 
+                  src="/coach.png" 
                   alt="Anish PV" 
                   fill
                   className="object-cover transition-transform duration-700 group-hover:scale-105"

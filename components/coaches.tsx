@@ -10,8 +10,9 @@ const coaches = [
   { id: 2, name: "Soumydip Kundu", role: "Trainer", specialty: "Endgame Strategy", isFideRated: true, image: "/soumydip.jpeg", accent: "border-[#2563EB]", bg: "bg-[#2563EB]" },
   { id: 4, name: "Abhijeet Kumar", role: "Trainer", specialty: "Opening Theory", isFideRated: true, image: "/abhijeet.jpeg", accent: "border-slate-800", bg: "bg-slate-800" },
   { id: 5, name: "Pratik Vinod Tayde", role: "Beginner Specialist", specialty: "Cognitive Chess", isFideRated: true, image: "/pratik.jpeg", accent: "border-[#10B981]", bg: "bg-[#10B981]" },
+  { id: 6, name: "Aanchal Bhandari", role: "Trainer", specialty: "Youth Development", isFideRated: true, image: "/aanchal.jpeg", accent: "border-[#2563EB]", bg: "bg-[#2563EB]" },
   { id: 3, name: "Shashank Shekhar", role: "Trainer", specialty: "Tactical Patterns", isFideRated: false, image: "/shashank.jpeg", accent: "border-[#F59E0B]", bg: "bg-[#F59E0B]" },
-];
+   ];
 
 // Duplicate the array for seamless infinite scroll
 const duplicatedCoaches = [...coaches, ...coaches];
