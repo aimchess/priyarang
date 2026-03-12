@@ -41,7 +41,7 @@ export default function TeamSection() {
               {/* Decorative Frame Behind */}
               
               {/* Main Profile Image */}
-              <div className="relative rounded-[2rem] md:rounded-[3rem] border-[6px] md:border-[8px] border-white overflow-hidden shadow-2xl bg-slate-100 aspect-[5/7] z-10">
+              <div className="relative rounded-[2rem] md:rounded-[3rem] border-[6px] md:border-[8px] border-white overflow-hidden shadow-2xl bg-slate-100 aspect-[4/6] z-10">
                 <Image 
                   src="/coach.png" 
                   alt="Anish PV" 
