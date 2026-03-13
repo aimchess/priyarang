@@ -18,6 +18,7 @@ const achievers = [
   { id: 2, name: "AAMIR YASSAR", age: "Rated", achievement: "Officially Achieved", highlight: "FIDE RATING", description: "Earned official international recognition and a global chess ranking from FIDE.", flag: "https://flagcdn.com/w160/in.png", image: "/ach2.jpeg" },
   { id: 3, name: "AARYASH", age: "Rising Star", achievement: "Podium Finish At", highlight: "SEIGLE CUP 2026", description: "Demonstrated exceptional strategy to be crowned Runner-Up in this prestigious tournament.", flag: "https://flagcdn.com/w160/us.png", image: "/ach3.jpeg" },
   { id: 4, name: "Laasya", age: "Rated", achievement: "Champion", highlight: "USA OPEN CHESS TOURNAMENT", description: "Won first prize in the USA open chess tournament.", flag: "https://flagcdn.com/w160/us.png", image: "/laasya.jpeg" },
+  { id: 5, name: "Prithvi", age: "Rated", achievement: "Champion", highlight: "10th karnataka state school team championship", description: "Prithvi's team won a bronze medal.", flag: "https://flagcdn.com/w160/us.png", image: "/prithvi.jpeg" },
 ];
 
 export default function AchieversSection() {
