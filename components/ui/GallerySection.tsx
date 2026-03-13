@@ -54,7 +54,9 @@ const galleryImages: GalleryImage[] = [
   { id: 19, src: "/29.jpeg", alt: "Trophy", category: "tournaments", title: "Young champions", description: "Celebrating consistent tournament success." },
   { id: 20, src: "/27.jpeg", alt: "Fide Arbiter", category: "tournaments", title: "Tournament Excellence", description: "Winning at International Levels." },
   { id: 21, src: "/31.jpeg", alt: "Chess Workshop", category: "events", title: "Chamions Competing.", description: "Students Bringing glory." },
-  { id: 22, src: "/32.jpeg", alt: "Award Ceremony", category: "events", title: "Young Champions Bringing Glory", description: "Top performers of the season." },      
+  { id: 22, src: "/32.jpeg", alt: "Award Ceremony", category: "events", title: "Young Champions Bringing Glory", description: "Top performers of the season." },  
+  { id: 23, src: "/33.jpeg", alt: "Chess Workshop", category: "tournaments", title: "Tournament Champions.", description: "Champions learning and winning." },
+  { id: 24, src: "/34.jpeg", alt: "Award Ceremony", category: "tournaments", title: "Young Champions winning major tournaments.", description: "Top performances." },      
 ];
 
 export default function GallerySection() {

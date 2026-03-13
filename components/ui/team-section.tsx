@@ -46,7 +46,7 @@ export default function TeamSection() {
                   src="/coach.png" 
                   alt="Anish PV" 
                   fill
-                  className="object-cover transition-transform duration-700 group-hover:scale-105"
+                  className="object-cover transition-transform duration-700"
                   priority
                 />
                 

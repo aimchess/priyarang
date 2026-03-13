@@ -86,10 +86,17 @@ const policies = [
     title: "Tournament Focus",
     desc: "We highly encourage participating in tournaments to gain practical experience and resilience.",
     icon: <Trophy className="w-6 h-6 text-yellow-600" />,
-    color: "border-yellow-200"
+    color: "border-amber-200"
   },
   {
-    id: "10",
+  id: "10",
+  title: "Student Achievements",
+  desc: "Photos of students receiving prizes or participating in academy activities may be published on our website to celebrate their achievements. If any parent or guardian prefers that their child’s photo not be displayed, they may inform the academy and the request will be respected.",
+  icon: <Trophy className="w-6 h-6 text-yellow-600" />,
+  color: "border-yellow-200"
+},
+  {
+    id: "11",
     title: "Policy Updates",
     desc: "PriyaRang Academy reserves the right to modify or update policies when necessary for operational excellence.",
     icon: <RefreshCcw className="w-6 h-6 text-pink-600" />,
