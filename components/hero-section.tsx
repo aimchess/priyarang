@@ -5,6 +5,12 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import { Star, ShieldCheck, Users, Globe, Sparkles, Zap } from "lucide-react";
 import { useDemoModal } from "@/context/DemoContext";
+const students = [
+  "/yassar.png",
+  "/manasa.png",
+  "/nilanjana.png",
+  "/ankita.png",
+];
 
 export default function HeroSection() {
   const { openDemoModal } = useDemoModal();
@@ -68,17 +74,20 @@ export default function HeroSection() {
 
               <div className="flex items-center gap-4">
                 <div className="flex -space-x-3 md:-space-x-4">
-                  {[1, 2, 3, 4].map((i) => (
-                    <div key={i} className="w-10 h-10 md:w-12 md:h-12 rounded-full border-4 border-white bg-slate-200 overflow-hidden shadow-lg relative">
-                      <Image 
-                        src={`https://i.pravatar.cc/150?u=chess${i}`} 
-                        alt="Student" 
-                        fill 
-                        className="object-cover"
-                      />
-                    </div>
-                  ))}
-                </div>
+  {students.map((src, i) => (
+    <div
+      key={i}
+      className="w-10 h-10 md:w-12 md:h-12 rounded-full border-4 border-white overflow-hidden shadow-lg relative"
+    >
+      <Image
+        src={src}
+        alt="Student"
+        fill
+        className="object-cover"
+      />
+    </div>
+  ))}
+</div>
                 <div className="text-left">
                   <div className="flex gap-0.5 text-[#F59E0B]">
                     {[...Array(5)].map((_, i) => <Star key={i} size={14} fill="currentColor" />)}
