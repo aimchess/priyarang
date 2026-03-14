@@ -9,14 +9,14 @@ import JournalBanner from "@/components/ui/blogBanner";
 // --- UPDATED DATA WITH SLUGS ---
 export const BLOG_POSTS = [
   {
-    id: 1,
-    slug: "the-sicilian-defense-modern-masterclass",
-    category: "Strategy",
-    title: "The Sicilian Defense: A Modern Masterclass",
-    desc: "Why the Sicilian remains the most popular response to 1.e4 and how you can master its complexities.",
-    date: "Feb 12, 2024",
-    author: "Anish PV",
-    image: "https://images.unsplash.com/photo-1529699211952-734e80c4d42b?q=80&w=800",
+  id: 1,
+  slug: "chess-and-life-skills",
+  category: "Education",
+  title: "Chess and Life Skills",
+  desc: "How chess helps students develop critical thinking, patience, concentration, and decision-making skills that extend beyond the board.",
+  date: "Mar 14, 2026",
+  author: "Anish PV",
+  image: "https://images.unsplash.com/photo-1529699211952-734e80c4d42b?q=80&w=800",
   },
   {
     id: 2,
@@ -181,7 +181,7 @@ export default function BlogPage() {
             {!submitted ? (
               <>
                 <p className="text-slate-400 font-bold text-xs md:text-lg mb-8 max-w-md">
-                  Get grandmaster tactical puzzles delivered to your inbox weekly.
+                  Enjoy Grandmaster puzzles, chess news, and tips delivered to your inbox.
                 </p>
 
                 {/* REAL HTML FORM targeting the hidden iframe */}

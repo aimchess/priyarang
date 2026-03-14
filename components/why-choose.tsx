@@ -37,7 +37,7 @@ export default function WhyChooseUsSection() {
     },
     {
       title: "Activity & Fun",
-      description: "Interactive games and challenges to keep kids engaged.",
+      description: "Learning chess concepts through fun activities, animated fun videos, and visual diagrams.",
       icon: <Gamepad2 className="text-[#2563EB]" size={24} />,
     },
     {
