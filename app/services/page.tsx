@@ -156,7 +156,7 @@ export default function ServicesPage() {
                   "Detailed Game Analysis & Doubt Clearing",
                   "Proprietary Assignment & Learning System",
                   "Performance Measurement Tools",
-                  "24/7 Access to Structured curriculum powered by SkillMate™"
+                  "Structured curriculum powered by SkillMate™"
                 ].map((item, i) => (
                   <div key={i} className="flex items-start gap-3">
                     <ShieldCheck size={20} className="text-[#F59E0B] shrink-0" />

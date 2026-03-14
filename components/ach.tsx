@@ -6,6 +6,12 @@ import { motion } from "framer-motion";
 import { Trophy, Medal, Star, Rocket, Sparkles, ChevronRight } from "lucide-react";
 import Link from "next/link";
 import { useDemoModal } from "@/context/DemoContext"; 
+const students = [
+  "/yassar.png",
+  "/manasa.png",
+  "/nilanjana.png",
+  "/ankita.png",
+];
 
 
 export default function AchievementPageContent() {
@@ -129,12 +135,21 @@ export default function AchievementPageContent() {
             <div className="space-y-4 text-center sm:text-left">
                <h4 className="text-xl md:text-2xl font-black text-slate-900 leading-none">Student<br/><span className="text-[#2563EB]">Spotlight</span></h4>
                <div className="flex -space-x-3 justify-center sm:justify-start">
-                  {[1,2,3,4,5].map((i) => (
-                    <div key={i} className="w-10 h-10 md:w-12 md:h-12 rounded-full border-4 border-white bg-slate-100 overflow-hidden shadow-md">
-                      <Image src={`https://i.pravatar.cc/100?u=${i+10}`} alt="Student" width={48} height={48} />
-                    </div>
-                  ))}
-               </div>
+  {students.map((src, i) => (
+    <div
+      key={i}
+      className="w-10 h-10 md:w-12 md:h-12 rounded-full border-4 border-white bg-slate-100 overflow-hidden shadow-md"
+    >
+      <Image
+        src={src}
+        alt="Student"
+        width={48}
+        height={48}
+        className="object-cover w-full h-full"
+      />
+    </div>
+  ))}
+</div>
             </div>
             <div className="flex flex-col items-center sm:items-end gap-2 text-center sm:text-right">
                 <div className="bg-[#EBF2FF] text-[#2563EB] px-3 md:px-4 py-2 rounded-lg md:rounded-xl font-black text-[9px] md:text-[10px] uppercase tracking-widest">
