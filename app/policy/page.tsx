@@ -101,6 +101,13 @@ const policies = [
     desc: "PriyaRang Academy reserves the right to modify or update policies when necessary for operational excellence.",
     icon: <RefreshCcw className="w-6 h-6 text-pink-600" />,
     color: "border-pink-200"
+  },
+  {
+    id: "12",
+    title: "Online Fee Policy",
+    desc: "Fees paid through the website are processed via secure payment gateways. Any transaction charges, if applicable, will be borne by the payer. Fees once paid are generally non-refundable. Access to classes will be provided only after successful payment confirmation.",
+    icon: <RefreshCcw className="w-6 h-6 text-pink-600" />,
+    color: "border-pink-200"
   }
 ];
 
