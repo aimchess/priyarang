@@ -69,7 +69,7 @@ const CompactAboutBanner: React.FC = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.2 }}
-            className="text-slate-400 font-black text-[9px] md:text-xs uppercase tracking-[0.2em] md:tracking-[0.4em] pt-1"
+            className="text-slate-900 font-black text-[9px] md:text-xs uppercase tracking-[0.2em] md:tracking-[0.4em] pt-1"
           >
             Empowering Minds Since 2010
           </motion.p>

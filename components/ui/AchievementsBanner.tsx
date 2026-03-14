@@ -77,7 +77,7 @@ const AchievementsBanner: React.FC = () => {
             transition={{ delay: 0.2 }}
             className="flex flex-col items-center space-y-2 pt-1 md:pt-2"
           >
-             <p className="text-slate-400 font-black text-[9px] md:text-xs uppercase tracking-[0.2em] md:tracking-[0.4em]">
+             <p className="text-slate-900 font-black text-[9px] md:text-xs uppercase tracking-[0.2em] md:tracking-[0.4em]">
               Wall of Fame & Global Titles
             </p>
             

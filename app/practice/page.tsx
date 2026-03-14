@@ -131,7 +131,7 @@ export default function PracticePortal() {
             animate={{ opacity: 1, y: 0 }}
             className="w-full max-w-[420px] bg-white rounded-[2.5rem] shadow-[0_20px_50px_rgba(0,0,0,0.1)] border border-white overflow-hidden"
           >
-            <div className="bg-slate-900 pt-10 pb-8 px-8 text-center relative">
+            <div className="bg-slate-900 pt-38 pb-8 px-8 text-center relative">
               <div className="relative inline-flex items-center justify-center w-14 h-14 bg-blue-600 rounded-2xl mb-4 shadow-lg shadow-blue-500/30">
                 <KeyRound size={28} className="text-white" />
               </div>
