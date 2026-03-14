@@ -1,1 +1,1 @@
-# priyarang-chess-acad
+# priyarang-chess-academy
