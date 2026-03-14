@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Check, Trophy, BookOpen, X, Star, Zap } from 'lucide-react';
@@ -175,6 +175,16 @@ export default function CourseSection() {
   const [selectedCourse, setSelectedCourse] = useState<typeof courses[0] | null>(null);
   const [activeMonth, setActiveMonth] = useState(0);
 
+  // 1. Create a reference for the scrollable container
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
+
+  // 2. Reset scroll whenever the month or course changes
+  useEffect(() => {
+    if (scrollContainerRef.current) {
+      scrollContainerRef.current.scrollTop = 0;
+    }
+  }, [activeMonth, selectedCourse]);
+
   useEffect(() => {
     if (selectedCourse) {
       document.body.style.overflow = 'hidden';
@@ -256,143 +266,142 @@ export default function CourseSection() {
         </div>
 
         {/* --- SYLLABUS MODAL --- */}
-        {/* --- SYLLABUS MODAL --- */}
-<AnimatePresence>
-  {selectedCourse && (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center p-0 md:p-6 bg-slate-900/95 backdrop-blur-md overflow-hidden">
-      <motion.div 
-        initial={{ opacity: 0, y: 50 }} 
-        animate={{ opacity: 1, y: 0 }} 
-        exit={{ opacity: 0, y: 50 }}
-        className="bg-white w-full h-full md:h-[85vh] max-w-6xl overflow-hidden flex flex-col md:rounded-[3rem] shadow-2xl relative"
-      >
-        {/* 1. ULTRA-COMPACT HEADER (Reduced to approx 1/5th of height with light gradient) */}
-        <div className="relative h-[110px] md:h-[130px] bg-gradient-to-r from-[#2563EB] to-[#1d4ed8] overflow-hidden shrink-0 flex items-center px-6 md:px-12">
-            
-            {/* Background Image with better positioning */}
-            <div className="absolute top-0 right-80 h-full w-[25%] pointer-events-none hidden md:block">
-                <img 
-                    src="/course.png" 
-                    alt="" 
-                    className="w-full h-full object-cover opacity-100"
-                    style={{ clipPath: 'polygon(15% 0%, 100% 0%, 100% 100%, 0% 100%)' }}
-                />
-            </div>
-
-            <div className="relative z-10 text-white w-full">
-                <div className="flex items-center gap-2 mb-1">
-                    <Trophy size={12} className="text-blue-100 opacity-80" />
-                    <span className="text-[8px] md:text-[9px] font-black uppercase tracking-widest text-blue-100 opacity-80">{selectedCourse.level} Roadmap</span>
-                </div>
-                
-                <div className="flex flex-col md:flex-row md:items-center gap-2 md:gap-6">
-                    <div className="flex-grow">
-                        <h2 className="text-xl md:text-2xl font-black tracking-tight leading-none">{selectedCourse.title} Foundations</h2>
-                        <p className="text-[10px] md:text-sm font-medium text-blue-50 opacity-90 mt-1 max-w-md">{selectedCourse.subtitle}</p>
+        <AnimatePresence>
+          {selectedCourse && (
+            <div className="fixed inset-0 z-[100] flex items-center justify-center p-0 md:p-6 bg-slate-900/95 backdrop-blur-md overflow-hidden">
+              <motion.div 
+                initial={{ opacity: 0, y: 50 }} 
+                animate={{ opacity: 1, y: 0 }} 
+                exit={{ opacity: 0, y: 50 }}
+                className="bg-white w-full h-full md:h-[85vh] max-w-6xl overflow-hidden flex flex-col md:rounded-[3rem] shadow-2xl relative"
+              >
+                {/* 1. HEADER */}
+                <div className="relative h-[110px] md:h-[130px] bg-gradient-to-r from-[#2563EB] to-[#1d4ed8] overflow-hidden shrink-0 flex items-center px-6 md:px-12">
+                    <div className="absolute top-0 right-80 h-full w-[25%] pointer-events-none hidden md:block">
+                        <img 
+                            src="/course.png" 
+                            alt="" 
+                            className="w-full h-full object-cover opacity-100"
+                            style={{ clipPath: 'polygon(15% 0%, 100% 0%, 100% 100%, 0% 100%)' }}
+                        />
                     </div>
 
-                    {/* SkillMate Badge positioned right */}
-                    <div className="md:mr-16 inline-flex items-center gap-2 bg-white/15 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/20 w-fit shrink-0">
-                        <Zap size={12} className="text-blue-200 fill-blue-200" />
-                        <span className="text-[8px] md:text-[9px] font-black uppercase tracking-widest text-white">SkillMate™ Certified</span>
+                    <div className="relative z-10 text-white w-full">
+                        <div className="flex items-center gap-2 mb-1">
+                            <Trophy size={12} className="text-blue-100 opacity-80" />
+                            <span className="text-[8px] md:text-[9px] font-black uppercase tracking-widest text-blue-100 opacity-80">{selectedCourse.level} Roadmap</span>
+                        </div>
+                        
+                        <div className="flex flex-col md:flex-row md:items-center gap-2 md:gap-6">
+                            <div className="flex-grow">
+                                <h2 className="text-xl md:text-2xl font-black tracking-tight leading-none">{selectedCourse.title} Foundations</h2>
+                                <p className="text-[10px] md:text-sm font-medium text-blue-50 opacity-90 mt-1 max-w-md">{selectedCourse.subtitle}</p>
+                            </div>
+
+                            <div className="md:mr-16 inline-flex items-center gap-2 bg-white/15 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/20 w-fit shrink-0">
+                                <Zap size={12} className="text-blue-200 fill-blue-200" />
+                                <span className="text-[8px] md:text-[9px] font-black uppercase tracking-widest text-white">SkillMate™ Certified</span>
+                            </div>
+                        </div>
                     </div>
+
+                    <button 
+                        onClick={() => setSelectedCourse(null)}
+                        className="absolute top-3 right-3 md:top-6 md:right-8 text-white/60 hover:text-white transition-colors z-30 p-1.5 hover:bg-white/10 rounded-full"
+                    >
+                        <X size={22} strokeWidth={3} />
+                    </button>
                 </div>
-            </div>
 
-            <button 
-                onClick={() => setSelectedCourse(null)}
-                className="absolute top-3 right-3 md:top-6 md:right-8 text-white/60 hover:text-white transition-colors z-30 p-1.5 hover:bg-white/10 rounded-full"
-            >
-                <X size={22} strokeWidth={3} />
-            </button>
-        </div>
-
-        {/* 2. BODY SECTION */}
-        <div className="flex flex-col md:flex-row flex-grow overflow-hidden bg-[#FAFBFF]">
-            
-            {/* MOBILE NAVIGATION */}
-            <div className="md:hidden flex overflow-x-auto bg-white border-b border-slate-100 px-4 py-3 gap-2 no-scrollbar shrink-0">
-              {selectedCourse.months.map((month, mIdx) => (
-                <button
-                  key={mIdx}
-                  onClick={() => setActiveMonth(mIdx)}
-                  className={`flex-shrink-0 px-4 py-2 rounded-full text-[9px] font-black uppercase transition-all ${
-                    activeMonth === mIdx 
-                    ? `${selectedCourse.theme.btn} text-white shadow-md` 
-                    : "bg-slate-50 text-slate-400 border border-slate-100"
-                  }`}
-                >
-                  {month.name}
-                </button>
-              ))}
-            </div>
-
-            {/* DESKTOP SIDEBAR */}
-            <div className="w-60 bg-white border-r border-slate-100 p-6 shrink-0 overflow-y-auto hidden md:block">
-                <h4 className="text-[9px] font-black text-slate-400 uppercase tracking-widest mb-6">Course Modules</h4>
-                <div className="relative space-y-6">
-                    <div className="absolute left-[11px] top-2 bottom-6 w-[1px] border-l border-dashed border-slate-200" />
-                    {selectedCourse.months.map((month, mIdx) => (
-                        <button 
-                            key={mIdx}
-                            onClick={() => setActiveMonth(mIdx)}
-                            className="relative flex items-center gap-4 group w-full text-left"
+                {/* 2. BODY SECTION */}
+                <div className="flex flex-col md:flex-row flex-grow overflow-hidden bg-[#FAFBFF]">
+                    
+                    {/* MOBILE NAVIGATION */}
+                    <div className="md:hidden flex overflow-x-auto bg-white border-b border-slate-100 px-4 py-3 gap-2 no-scrollbar shrink-0">
+                      {selectedCourse.months.map((month, mIdx) => (
+                        <button
+                          key={mIdx}
+                          onClick={() => setActiveMonth(mIdx)}
+                          className={`flex-shrink-0 px-4 py-2 rounded-full text-[9px] font-black uppercase transition-all ${
+                            activeMonth === mIdx 
+                            ? `${selectedCourse.theme.btn} text-white shadow-md` 
+                            : "bg-slate-50 text-slate-400 border border-slate-100"
+                          }`}
                         >
-                            <div className={`w-6 h-6 rounded-full border-4 transition-all z-10 ${
-                                activeMonth === mIdx 
-                                ? `bg-white ${selectedCourse.theme.border}` 
-                                : mIdx < activeMonth ? 'bg-green-500 border-green-500' : 'bg-slate-50 border-slate-100'
-                            }`} />
-                            <span className={`text-[13px] font-black transition-colors ${activeMonth === mIdx ? 'text-slate-900' : 'text-slate-400'}`}>
-                                {month.name}
-                            </span>
+                          {month.name}
                         </button>
-                    ))}
+                      ))}
+                    </div>
+
+                    {/* DESKTOP SIDEBAR */}
+                    <div className="w-60 bg-white border-r border-slate-100 p-6 shrink-0 overflow-y-auto hidden md:block">
+                        <h4 className="text-[9px] font-black text-slate-400 uppercase tracking-widest mb-6">Course Modules</h4>
+                        <div className="relative space-y-6">
+                            <div className="absolute left-[11px] top-2 bottom-6 w-[1px] border-l border-dashed border-slate-200" />
+                            {selectedCourse.months.map((month, mIdx) => (
+                                <button 
+                                    key={mIdx}
+                                    onClick={() => setActiveMonth(mIdx)}
+                                    className="relative flex items-center gap-4 group w-full text-left"
+                                >
+                                    <div className={`w-6 h-6 rounded-full border-4 transition-all z-10 ${
+                                        activeMonth === mIdx 
+                                        ? `bg-white ${selectedCourse.theme.border}` 
+                                        : mIdx < activeMonth ? 'bg-green-500 border-green-500' : 'bg-slate-50 border-slate-100'
+                                    }`} />
+                                    <span className={`text-[13px] font-black transition-colors ${activeMonth === mIdx ? 'text-slate-900' : 'text-slate-400'}`}>
+                                        {month.name}
+                                    </span>
+                                </button>
+                            ))}
+                        </div>
+                    </div>
+
+                    {/* TOPICS AREA (SCROLLABLE) */}
+                    <div 
+                      ref={scrollContainerRef}
+                      className="flex-grow overflow-y-auto p-6 md:p-10"
+                    >
+                        <div className="flex items-center gap-3 mb-6">
+                            <div className="w-2 h-2 rounded-full bg-amber-500" />
+                            <h3 className="text-lg md:text-xl font-black text-slate-800 uppercase tracking-tight">
+                                {selectedCourse.months[activeMonth].name} – Topics
+                            </h3>
+                        </div>
+
+                        <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 pb-16">
+                            {selectedCourse.months[activeMonth].topics.map((topic, tIdx) => (
+                                <motion.div 
+                                    key={tIdx}
+                                    initial={{ opacity: 0, x: 10 }}
+                                    animate={{ opacity: 1, x: 0 }}
+                                    transition={{ delay: tIdx * 0.01 }}
+                                    className="bg-white p-4 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition-all group flex items-start gap-4"
+                                >
+                                    <div className="w-10 h-10 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-center p-2 shrink-0">
+                                        <Image src={selectedCourse.image} alt="" width={28} height={28} className="object-contain opacity-30 group-hover:opacity-80 transition-opacity" />
+                                    </div>
+                                    <div className="flex flex-col">
+                                        <h5 className="font-bold text-slate-900 text-sm leading-tight group-hover:text-blue-600 transition-colors">
+                                            {topic}
+                                        </h5>
+                                        <span className="text-[7px] font-black uppercase tracking-widest text-slate-400 mt-1">Mastery Path</span>
+                                    </div>
+                                </motion.div>
+                            ))}
+                        </div>
+                    </div>
                 </div>
+
+                <div className="hidden md:block py-2.5 bg-white border-t border-slate-100 text-center shrink-0">
+                     <p className="text-[8px] font-black text-slate-400 uppercase tracking-[0.3em]">
+                        PriyaRang Academy Curriculum © 2026
+                     </p>
+                </div>
+              </motion.div>
             </div>
-
-            {/* TOPICS AREA */}
-            <div className="flex-grow overflow-y-auto p-6 md:p-10">
-                <div className="flex items-center gap-3 mb-6">
-                    <div className="w-2 h-2 rounded-full bg-amber-500" />
-                    <h3 className="text-lg md:text-xl font-black text-slate-800 uppercase tracking-tight">
-                        {selectedCourse.months[activeMonth].name} – Topics
-                    </h3>
-                </div>
-
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 pb-16">
-                    {selectedCourse.months[activeMonth].topics.map((topic, tIdx) => (
-                        <motion.div 
-                            key={tIdx}
-                            initial={{ opacity: 0, x: 10 }}
-                            animate={{ opacity: 1, x: 0 }}
-                            transition={{ delay: tIdx * 0.01 }}
-                            className="bg-white p-4 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition-all group flex items-start gap-4"
-                        >
-                            <div className="w-10 h-10 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-center p-2 shrink-0">
-                                <Image src={selectedCourse.image} alt="" width={28} height={28} className="object-contain opacity-30 group-hover:opacity-80 transition-opacity" />
-                            </div>
-                            <div className="flex flex-col">
-                                <h5 className="font-bold text-slate-900 text-sm leading-tight group-hover:text-blue-600 transition-colors">
-                                    {topic}
-                                </h5>
-                                <span className="text-[7px] font-black uppercase tracking-widest text-slate-400 mt-1">Mastery Path</span>
-                            </div>
-                        </motion.div>
-                    ))}
-                </div>
-            </div>
-        </div>
-
-        <div className="hidden md:block py-2.5 bg-white border-t border-slate-100 text-center shrink-0">
-             <p className="text-[8px] font-black text-slate-400 uppercase tracking-[0.3em]">
-                PriyaRang Academy Curriculum © 2026
-             </p>
-        </div>
-      </motion.div>
-    </div>
-  )}
-</AnimatePresence>
+          )}
+        </AnimatePresence>
       </div>
     </section>
   );
