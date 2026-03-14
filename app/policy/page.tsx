@@ -47,13 +47,6 @@ const policies = [
     color: "border-purple-200"
   },
   {
-    id: "04",
-    title: "Fee Policy",
-    desc: "Monthly fees must be paid in advance to ensure classes continue without any interruption.",
-    icon: <CreditCard className="w-6 h-6 text-amber-600" />,
-    color: "border-amber-200"
-  },
-  {
     id: "05",
     title: "Trainer Assignment",
     desc: "Classes for the same batch may occasionally be conducted by different trainers from the PriyaRang Academy team.",
@@ -105,10 +98,17 @@ const policies = [
   {
     id: "12",
     title: "Online Fee Policy",
-    desc: "Fees paid through the website are processed via secure payment gateways. Any transaction charges, if applicable, will be borne by the payer. Fees once paid are generally non-refundable. Access to classes will be provided only after successful payment confirmation.",
+    desc: "Fees paid through the website are processed through secure payment gateways. Any applicable transaction charges will be borne by the payer. Fees are generally non-refundable once paid. Access to classes will be provided only after successful payment confirmation. Monthly fees must be paid in advance to ensure classes continue without interruption.",
     icon: <RefreshCcw className="w-6 h-6 text-pink-600" />,
-    color: "border-pink-200"
-  }
+    color: "border-amber-200"
+  },
+  {
+    id: "13",
+    title: "Course Duration",
+    desc: "Course duration may vary depending on the student's age, learning pace, and level of self-practice.",
+    icon: <Clock className="w-6 h-6 text-blue-600" />,
+    color: "border-blue-200"
+  },
 ];
 
 export default function PolicyPage() {

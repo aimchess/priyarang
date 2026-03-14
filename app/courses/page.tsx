@@ -3,6 +3,7 @@ import DemoBookingCTA from "@/components/demo-booking-cta";
 import CoursesSection from "@/components/events-preview";
 import TestimonialsSection from "@/components/testimonials-section";
 import Curriculum from "@/components/ui/CarriclulamBanner";
+import  MasteryPath  from "@/components/ui/mastery";
 import CourseExtras from "@/components/ui/methodo";
 import SkillOutcomesSection from "@/components/ui/skills";
 import TeachingMethodologySection from "@/components/ui/teaching";
@@ -12,6 +13,7 @@ export default function CarriculamPage() {
       <Curriculum />
       <CoursesSection />
       <GrowthPathway/>
+      <MasteryPath/>
       <CourseExtras/>
       <TestimonialsSection />
       <DemoBookingCTA />
