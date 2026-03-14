@@ -12,8 +12,8 @@ const coaches = [
   { id: 5, name: "Pratik Vinod Tayde", role: "Beginner Specialist", specialty: "Cognitive Chess", isFideRated: true, image: "/pratik.jpeg", accent: "border-[#10B981]", bg: "bg-[#10B981]" },
   { id: 6, name: "Aanchal Bhandari", role: "Trainer", specialty: "Youth Development", isFideRated: true, image: "/aanchal.jpeg", accent: "border-[#2563EB]", bg: "bg-[#2563EB]" },
   { id: 3, name: "Shashank Shekhar", role: "Trainer", specialty: "Tactical Patterns", isFideRated: false, image: "/shashank.jpeg", accent: "border-[#F59E0B]", bg: "bg-[#F59E0B]" },
-  { id: 7, name: "Priyamvadha Om", role: "Trainer", specialty: "Basic Level", isFideRated: false, image: "/achal.jpeg", accent: "border-[#10B981]", bg: "bg-[#10B981]" },
-  { id: 8, name: "Thejus Om", role: "Advisor", specialty: "Basic Level", isFideRated: false, image: "/thejus.jpeg", accent: "border-[#2563EB]", bg: "bg-[#2563EB]" },
+  { id: 7, name: "Priyamvadha Om", role: "Advisor", specialty: "Basic Level", isFideRated: false, image: "/achal.jpeg", accent: "border-[#10B981]", bg: "bg-[#10B981]" },
+  { id: 8, name: "Thejus Om", role: "Trainer", specialty: "Basic Level", isFideRated: false, image: "/thejus.jpeg", accent: "border-[#2563EB]", bg: "bg-[#2563EB]" },
    ];
 
 // Duplicate the array for seamless infinite scroll
