@@ -47,67 +47,68 @@ const policies = [
     color: "border-purple-200"
   },
   {
-    id: "05",
+    id: "04",
     title: "Trainer Assignment",
     desc: "Classes for the same batch may occasionally be conducted by different trainers from the PriyaRang Academy team.",
     icon: <UserCheck className="w-6 h-6 text-indigo-600" />,
     color: "border-indigo-200"
   },
   {
-    id: "06",
+    id: "05",
     title: "Class Environment",
     desc: "Students should attend classes in a quiet, dedicated place with minimal distractions for maximum focus.",
     icon: <VolumeX className="w-6 h-6 text-red-600" />,
     color: "border-red-200"
   },
   {
-    id: "07",
+    id: "06",
     title: "Device Readiness",
     desc: "For online classes, ensure a stable internet connection, charged device, and updated apps before the start time.",
     icon: <Laptop className="w-6 h-6 text-cyan-600" />,
     color: "border-cyan-200"
   },
   {
-    id: "08",
+    id: "07",
     title: "Batch Optimization",
     desc: "Ratio is 1:4 for younger children and 1:6 for older students to ensure personalized attention and growth.",
     icon: <Scale className="w-6 h-6 text-teal-600" />,
     color: "border-teal-200"
   },
   {
-    id: "09",
+    id: "08",
     title: "Tournament Focus",
     desc: "We highly encourage participating in tournaments to gain practical experience and resilience.",
     icon: <Trophy className="w-6 h-6 text-yellow-600" />,
     color: "border-amber-200"
   },
   {
-  id: "10",
+  id: "9",
   title: "Student Achievements",
   desc: "Photos of students receiving prizes or participating in academy activities may be published on our website to celebrate their achievements. If any parent or guardian prefers that their child’s photo not be displayed, they may inform the academy and the request will be respected.",
   icon: <Trophy className="w-6 h-6 text-yellow-600" />,
   color: "border-yellow-200"
 },
   {
-    id: "11",
-    title: "Policy Updates",
-    desc: "PriyaRang Academy reserves the right to modify or update policies when necessary for operational excellence.",
-    icon: <RefreshCcw className="w-6 h-6 text-pink-600" />,
-    color: "border-pink-200"
-  },
-  {
-    id: "12",
-    title: "Online Fee Policy",
+    id: "10",
+    title: "Fee Policy",
     desc: "Fees paid through the website are processed through secure payment gateways. Any applicable transaction charges will be borne by the payer. Fees are generally non-refundable once paid. Access to classes will be provided only after successful payment confirmation. Monthly fees must be paid in advance to ensure classes continue without interruption.",
     icon: <RefreshCcw className="w-6 h-6 text-pink-600" />,
     color: "border-amber-200"
   },
   {
-    id: "13",
+    id: "11",
     title: "Course Duration",
     desc: "Course duration may vary depending on the student's age, learning pace, and level of self-practice.",
     icon: <Clock className="w-6 h-6 text-blue-600" />,
     color: "border-blue-200"
+  },
+  
+  {
+    id: "12",
+    title: "Policy Updates",
+    desc: "PriyaRang Academy reserves the right to modify or update policies when necessary for operational excellence.",
+    icon: <RefreshCcw className="w-6 h-6 text-pink-600" />,
+    color: "border-pink-200"
   },
 ];
 
