@@ -34,7 +34,7 @@ const practiceData = [
       icon: <ShieldCheck className="text-amber-500" size={20} />,
       items: [
         { id: "4", title: "Training: Hanging Piece", url: "https://lichess.org/study/Pj6NDNsq" },
-        { id: "5", title: "Training: Escape Dungeon", url: "https://lichess.org/study/Pj6NDNsq" },
+        { id: "5", title: "Training: Escape Dungeon", url: "https://lichess.org/study/H5euoJEC" },
         { id: "6", title: "Training: Right Capture", url: "https://lichess.org/study/nT899GZv" },
         { id: "7", title: "Attack: Unprotected Piece", url: "https://lichess.org/study/zVzuaaRt" },
         { id: "8", title: "Profitable Exchange", url: "https://lichess.org/study/RoVG07og" },

@@ -13,8 +13,9 @@ export default function CarriculamPage() {
       <Curriculum />
       <CoursesSection />
       
-      <MasteryPath/>
+      
       <GrowthPathway/>
+      <MasteryPath/>
       <CourseExtras/>
       <TestimonialsSection />
       <DemoBookingCTA />

@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { FaFacebook, FaInstagram } from "react-icons/fa";
 import { SiGooglemaps } from "react-icons/si";
+import Image from "next/image"
 const links = [
   { name: "Policy", url: "/policy" },
   { name: "Blog", url: "/blog" },
@@ -71,9 +72,17 @@ export function Footer() {
         {/* --- TOP BRANDING & SOCIALS --- */}
         <div className="flex flex-col md:flex-row items-center justify-between text-center md:text-left mb-10 pb-8 border-b border-white/10 gap-6">
           <div className="flex flex-col sm:flex-row items-center gap-4">
-            <div className="w-14 h-14 bg-white rounded-full flex items-center justify-center shadow-lg border-[3px] border-black group hover:rotate-12 transition-transform shrink-0">
-               <Trophy size={28} className="text-[#2563EB]" />
-            </div>
+  
+
+<div className="w-14 h-14 bg-white rounded-full flex items-center justify-center shadow-lg border-[3px] border-black group hover:rotate-12 transition-transform shrink-0 overflow-hidden">
+  <Image
+    src="/logo.jpeg"
+    alt="Logo"
+    width={50}
+    height={50}
+    className="w-full h-full object-contain p-2"
+  />
+</div>
             <div>
               <h3 className="text-xl font-black uppercase tracking-widest leading-none">Priyarang Chess Academy</h3>
               <p className="text-sm font-medium opacity-80 italic mt-1">Nurturing chess champions.</p>

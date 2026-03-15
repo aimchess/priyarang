@@ -13,7 +13,8 @@ import {
   CheckCircle2, 
   X,
   Globe,
-  User
+  User,
+  Info
 } from 'lucide-react';
 
 const PaymentLinksPage: React.FC = () => {
@@ -36,7 +37,7 @@ const PaymentLinksPage: React.FC = () => {
   };
 
   return (
-    <section className="py-38 md:py-42 bg-white relative overflow-hidden font-sans min-h-screen flex items-center">
+    <section className="py-30 md:py-38 bg-white relative overflow-hidden font-sans min-h-screen flex items-center">
       
       {/* Background Accents */}
       <div className="absolute top-0 left-0 w-1/2 h-1/2 bg-[#2563EB]/5 blur-[80px] md:blur-[120px] -z-10" />
@@ -44,6 +45,22 @@ const PaymentLinksPage: React.FC = () => {
 
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl relative z-10">
         
+        {/* --- GST COMPLIANCE BANNER --- */}
+        <motion.div 
+          initial={{ opacity: 0, y: -20 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="flex justify-center mb-12"
+        >
+          <div className="bg-amber-50 border border-amber-200 px-6 py-3 rounded-2xl flex items-center gap-3 shadow-sm">
+            <div className="w-8 h-8 bg-amber-500 rounded-full flex items-center justify-center shrink-0">
+              <Info className="w-5 h-5 text-white" />
+            </div>
+            <p className="text-[11px] md:text-xs font-[1000] text-amber-900 uppercase tracking-widest leading-tight">
+              Domestic Notice: <span className="underline decoration-amber-300 underline-offset-4">18% GST</span> is applicable on all domestic UPI transactions.
+            </p>
+          </div>
+        </motion.div>
+
         {/* HEADER */}
         <div className="text-center space-y-6 mb-16">
           <div className="flex items-center justify-center gap-3">
@@ -73,6 +90,12 @@ const PaymentLinksPage: React.FC = () => {
                   <h3 className="text-2xl font-[1000] text-[#1A1A1A] uppercase italic">UPI Transfer</h3>
                   <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mt-1">India Local Payments</p>
                 </div>
+
+                {/* Specific GST Note inside Card */}
+                <div className="bg-amber-500/10 px-4 py-2 rounded-full border border-amber-500/20">
+                   <span className="text-[9px] font-black text-amber-700 uppercase tracking-tighter">Tax: Standard 18% GST Applied</span>
+                </div>
+
                 <div className="bg-orange-50/50 p-4 rounded-2xl border border-orange-100">
                   <p className="text-[10px] font-black text-[#F59E0B] uppercase mb-2">Pay via UPI ID</p>
                   <div className="flex items-center justify-between bg-white p-3 rounded-lg border border-orange-100">
@@ -103,13 +126,11 @@ const PaymentLinksPage: React.FC = () => {
                 </div>
                 
                 <div className="space-y-2">
-                  {/* Beneficiary Name */}
                   <div className="p-3 bg-slate-50 rounded-xl border border-slate-100">
                     <p className="text-[8px] font-black text-slate-400 uppercase flex items-center gap-1"><User size={10}/> Beneficiary Name</p>
                     <p className="text-[11px] font-bold text-slate-800 tracking-tight">{bankDetails.name}</p>
                   </div>
 
-                  {/* Account Number */}
                   <div className="p-3 bg-slate-50 rounded-xl border border-slate-100 flex justify-between items-center">
                     <div>
                       <p className="text-[8px] font-black text-slate-400 uppercase">Account Number</p>
@@ -120,7 +141,6 @@ const PaymentLinksPage: React.FC = () => {
                     </button>
                   </div>
 
-                  {/* Routing Number */}
                   <div className="p-3 bg-slate-50 rounded-xl border border-slate-100 flex justify-between items-center">
                     <div>
                       <p className="text-[8px] font-black text-slate-400 uppercase">Routing (ACH)</p>
@@ -131,7 +151,6 @@ const PaymentLinksPage: React.FC = () => {
                     </button>
                   </div>
 
-                  {/* Bank Info & Address */}
                   <div className="p-3 bg-slate-50 rounded-xl border border-slate-100">
                     <p className="text-[8px] font-black text-slate-400 uppercase mb-1">Bank: {bankDetails.bank}</p>
                     <p className="text-[9px] font-bold text-slate-500 leading-tight uppercase">{bankDetails.address}</p>
@@ -196,9 +215,13 @@ const PaymentLinksPage: React.FC = () => {
                 <p className="text-[10px] font-black text-[#F59E0B] uppercase tracking-widest mt-2">Priyarang Chess Academy</p>
               </div>
               <div className="bg-white p-4 rounded-3xl border-4 border-slate-50 shadow-inner mb-6">
-                <img src="/upi-qr.jpg" alt="ICICI UPI QR Code" className="w-64 h-64 object-contain rounded-xl" />
+                <img src="/qr.jpeg" alt="ICICI UPI QR Code" className="w-64 h-64 object-contain rounded-xl" />
               </div>
-              <p className="text-[10px] font-bold text-slate-400 uppercase text-center max-w-[200px]">Open GPay, PhonePe, or any UPI app to scan</p>
+              <div className="bg-amber-50 px-4 py-3 rounded-xl border border-amber-200 text-center">
+                <p className="text-[9px] font-black text-amber-800 uppercase leading-relaxed">
+                   Domestic Compliance: <br/> Total amount will include 18% GST
+                </p>
+              </div>
             </motion.div>
           </div>
         )}

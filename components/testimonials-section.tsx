@@ -5,6 +5,7 @@ import {
   ChevronLeft, 
   ChevronRight, 
   Quote,
+  Star // Added Star import
 } from 'lucide-react';
 
 const testimonials = [
@@ -103,13 +104,10 @@ export default function TestimonialSection() {
           {testimonials.map((item) => (
             <div key={item.id} className="snap-start shrink-0 relative mt-16 md:mt-20">
               
-              {/* Overlapping Top Graphics - Scaled for Mobile */}
+              {/* Overlapping Top Graphics */}
               <div className="absolute -top-12 md:-top-16 left-1/2 -translate-x-1/2 z-20 w-32 h-32 md:w-44 md:h-44">
-                 {/* Blue Border Frame */}
                  <div className="absolute inset-0 border-[2px] md:border-[3px] border-[#2563EB] rounded-[2rem] md:rounded-[2.5rem] rotate-[-6deg]" />
-                 {/* Orange Solid Frame */}
                  <div className="absolute inset-0 bg-[#F59E0B] rounded-[2rem] md:rounded-[2.5rem] rotate-[6deg]" />
-                 {/* Actual Image */}
                  <div className="absolute inset-0 rounded-full border-[3px] md:border-4 border-white overflow-hidden z-10 shadow-xl bg-slate-100">
                     <img src={item.image} alt={item.name} className="w-full h-full object-cover" />
                  </div>
@@ -118,7 +116,6 @@ export default function TestimonialSection() {
               {/* Main Testimonial Card */}
               <div className="relative w-[290px] md:w-[480px] min-h-[380px] md:min-h-[400px] bg-white border-[2px] md:border-[3px] border-dashed border-[#F59E0B] rounded-[2.5rem] md:rounded-[3rem] p-6 md:p-10 pt-24 md:pt-32 flex flex-col items-center text-center shadow-2xl shadow-orange-50">
                 
-                {/* Quote Icon */}
                 <Quote className="w-8 h-8 md:w-10 md:h-10 text-[#F59E0B] mb-4 md:mb-6 opacity-20" fill="currentColor" />
 
                 <div className="flex-1">
@@ -127,14 +124,24 @@ export default function TestimonialSection() {
                   </p>
                 </div>
 
+                {/* --- 5 STAR RATING --- */}
+                <div className="flex gap-1 mt-6 mb-2">
+                  {[...Array(5)].map((_, i) => (
+                    <Star 
+                      key={i} 
+                      className="w-4 h-4 md:w-5 md:h-5 text-[#F59E0B] fill-[#F59E0B]" 
+                    />
+                  ))}
+                </div>
+
                 {/* Author Name */}
-                <div className="mt-6 mb-4">
+                <div className="mb-4">
                   <p className="text-[#1A1A1A] font-black text-lg md:text-xl uppercase tracking-tight">
                     — {item.name}
                   </p>
                 </div>
 
-                {/* Flag Pill - Bottom Right */}
+                {/* Flag Pill */}
                 <div className="absolute bottom-4 right-4 md:bottom-6 md:right-6 w-14 h-8 md:w-20 md:h-10 rounded-full border-2 border-[#E5E7EB] overflow-hidden shadow-md">
                    <img src={item.flag} alt="country" className="w-full h-full object-cover" />
                 </div>
