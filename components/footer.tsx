@@ -21,7 +21,8 @@ import { SiGooglemaps } from "react-icons/si";
 const links = [
   { name: "Policy", url: "/policy" },
   { name: "Blog", url: "/blog" },
-  { name: "Contact", url: "/contact" }
+  { name: "Contact", url: "/contact" },
+  { name: "Payment Portal", url: "/payment" }
 ];
 const socials = [
   {

@@ -12,8 +12,9 @@ export default function CarriculamPage() {
     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100 py-14">
       <Curriculum />
       <CoursesSection />
-      <GrowthPathway/>
+      
       <MasteryPath/>
+      <GrowthPathway/>
       <CourseExtras/>
       <TestimonialsSection />
       <DemoBookingCTA />
