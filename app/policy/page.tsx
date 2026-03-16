@@ -105,7 +105,7 @@ const policies = [
   {
     id: "12",
     title: "Class Duration Policy",
-    desc: "The duration for 1:1 and 1:2 classes is usually 40 minutes per session. Group classes are usually conducted for 1 hour per session.",
+    desc: "1:1 and 1:2 classes are usually 40 minutes per session. Group classes run for 1 hour per session, with weekly 2 hours of training (8 sessions per month).",
     icon: <Clock className="w-6 h-6 text-pink-600" />,
     color: "border-pink-200"
   },

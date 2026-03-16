@@ -63,16 +63,22 @@ export default function WhyChooseUsSection() {
     },
   ];
 
+  // --- INTERNAL LIGHT ANIMATION (STAYS WITHIN LETTERS) ---
   const text = "Why PriyaRang";
   const letters = text.split("");
   const containerVariants = { animate: { transition: { staggerChildren: 0.1 } } };
+  
   const letterVariants = {
-    initial: { color: "#1E3A8A", opacity: 0.5 },
+    initial: { color: "#1E3A8A" }, // Muted Base Blue
     animate: {
-      color: ["#1E3A8A", "#2563EB", "#60A5FA", "#2563EB", "#1E3A8A"],
-      opacity: [0.5, 1, 1, 1, 0.5],
-      textShadow: ["0px 0px 0px rgba(37,99,235,0)", "0px 0px 15px rgba(37,99,235,0.8)", "0px 0px 0px rgba(37,99,235,0)"],
-      transition: { duration: 1, repeat: Infinity, repeatDelay: 2, ease: "easeInOut" }
+      // Light moves from Dark -> Medium -> Very Bright (White-ish) -> Medium -> Dark
+      color: ["#1E3A8A", "#2563EB", "#BFDBFE", "#2563EB", "#1E3A8A"], 
+      transition: { 
+        duration: 1.2, 
+        repeat: Infinity, 
+        repeatDelay: 2, 
+        ease: "easeInOut" 
+      }
     }
   };
 
@@ -86,13 +92,16 @@ export default function WhyChooseUsSection() {
             <div className="space-y-4">
               <div className="flex items-center justify-center lg:justify-start gap-3">
                 <div className="h-1 w-8 md:w-12 bg-[#2563EB]"></div>
+                
                 <motion.div variants={containerVariants} initial="initial" animate="animate" className="flex">
                   {letters.map((char, index) => (
                     <motion.span
                       key={index}
                       variants={letterVariants}
                       className="font-black text-sm md:text-base uppercase tracking-widest inline-block"
-                      style={{ marginRight: char === " " ? "0.4rem" : "0.02rem" }}
+                      style={{ 
+                        marginRight: char === " " ? "0.4rem" : "0.02rem"
+                      }}
                     >
                       {char}
                     </motion.span>
@@ -106,6 +115,7 @@ export default function WhyChooseUsSection() {
               </h2>
             </div>
 
+            {/* --- CARDS WITH BORDERS (NO SIZE INCREASE) --- */}
             <div className="grid sm:grid-cols-2 gap-4 md:gap-6">
               {points.map((item, idx) => (
                 <motion.div 
@@ -114,10 +124,6 @@ export default function WhyChooseUsSection() {
                   viewport={{ once: true }}
                   transition={{ delay: idx * 0.1 }}
                   key={idx} 
-                  /* 
-                    FIX: Removed sm:border-0, sm:p-0, sm:rounded-none, sm:shadow-none 
-                    to keep borders and internal spacing identical on desktop and mobile.
-                  */
                   className="flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-4 group border border-slate-100 p-6 rounded-3xl shadow-sm bg-white"
                 >
                   <div className="flex-shrink-0">
@@ -149,7 +155,7 @@ export default function WhyChooseUsSection() {
 
           {/* --- RIGHT COLUMN --- */}
           <div className="lg:col-span-5 relative order-1 lg:order-2 px-4 md:px-0">
-            {/* Tag moved outside the wrapper to prevent cutting */}
+            {/* Tag positioned outside the container to prevent clipping */}
             <div className="absolute top-6 -left-2 md:-left-8 bg-[#2563EB] text-white p-3 md:p-4 rounded-2xl md:rounded-3xl shadow-xl -rotate-6 z-30 border-[3px] border-white">
               <p className="text-xl md:text-2xl font-black leading-none">#1</p>
               <p className="text-[7px] md:text-[9px] font-bold uppercase tracking-wider leading-tight mt-0.5">

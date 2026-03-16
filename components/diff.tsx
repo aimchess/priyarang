@@ -38,7 +38,7 @@ const perks = [
 ];
 
 export default function WhyDifferentCompact() {
-  // --- LIGHT SWEEP SETTINGS ---
+  // --- INTERNAL LIGHT SWEEP (COLOR ONLY, NO GLOW) ---
   const badgeText = "Why PriyaRang?".split("");
 
   const containerVariants = {
@@ -51,17 +51,11 @@ export default function WhyDifferentCompact() {
 
   const letterVariants = {
     initial: { 
-      color: "#1E3A8A", // Deep blue
-      opacity: 0.4 
+      color: "#1E3A8A", // Base Deep Blue
     },
     animate: {
+      // Light moves strictly through color transitions
       color: ["#1E3A8A", "#2563EB", "#93C5FD", "#2563EB", "#1E3A8A"],
-      opacity: [0.4, 1, 1, 1, 0.4],
-      textShadow: [
-        "0px 0px 0px rgba(37, 99, 235, 0)",
-        "0px 0px 8px rgba(37, 99, 235, 0.8)",
-        "0px 0px 0px rgba(37, 99, 235, 0)"
-      ],
       transition: {
         duration: 1.2,
         repeat: Infinity,
@@ -81,7 +75,7 @@ export default function WhyDifferentCompact() {
           <div className="lg:col-span-6 space-y-6 md:space-y-8 order-1 lg:order-2">
             <div className="space-y-3 text-center lg:text-left">
               
-              {/* --- ANIMATED BADGE --- */}
+              {/* --- ANIMATED BADGE (STRICT INTERNAL ANIMATION) --- */}
               <div className="inline-flex items-center gap-2 bg-[#EBF2FF] px-3 py-1 rounded-full border border-blue-100">
                 <Target size={14} className="text-[#2563EB]" />
                 <motion.div 
@@ -95,7 +89,11 @@ export default function WhyDifferentCompact() {
                       key={index}
                       variants={letterVariants}
                       className="font-black text-[10px] uppercase tracking-widest inline-block"
-                      style={{ marginRight: char === " " ? "0.3rem" : "0.01rem" }}
+                      style={{ 
+                        marginRight: char === " " ? "0.3rem" : "0.01rem",
+                        // Explicitly removing any shadow/glow
+                        textShadow: "none" 
+                      }}
                     >
                       {char}
                     </motion.span>
