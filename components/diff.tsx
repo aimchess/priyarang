@@ -5,6 +5,7 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import { Zap, Brain, Trophy, Rocket, Target, Sparkles } from "lucide-react";
 import Link from "next/link";
+
 const perks = [
   {
     icon: <Zap className="w-5 h-5" />,
@@ -30,32 +31,84 @@ const perks = [
   {
     icon: <Sparkles className="w-5 h-5" />,
     title: "Small Batches",
-    desc: "1:4 ratio ensures your child gets the spotlight they deserve.",
+    desc: "We keep our batches small to ensure every student receives personalized attention & guidance.",
     color: "bg-purple-100 text-purple-600",
     border: "border-purple-200"
   }
 ];
 
 export default function WhyDifferentCompact() {
+  // --- LIGHT SWEEP SETTINGS ---
+  const badgeText = "Why PriyaRang?".split("");
+
+  const containerVariants = {
+    animate: {
+      transition: {
+        staggerChildren: 0.1,
+      },
+    },
+  };
+
+  const letterVariants = {
+    initial: { 
+      color: "#1E3A8A", // Deep blue
+      opacity: 0.4 
+    },
+    animate: {
+      color: ["#1E3A8A", "#2563EB", "#93C5FD", "#2563EB", "#1E3A8A"],
+      opacity: [0.4, 1, 1, 1, 0.4],
+      textShadow: [
+        "0px 0px 0px rgba(37, 99, 235, 0)",
+        "0px 0px 8px rgba(37, 99, 235, 0.8)",
+        "0px 0px 0px rgba(37, 99, 235, 0)"
+      ],
+      transition: {
+        duration: 1.2,
+        repeat: Infinity,
+        repeatDelay: 2,
+        ease: "easeInOut",
+      },
+    },
+  };
+
   return (
     <section className="py-12 md:py-16 lg:py-24 bg-[#F8FBFF] font-sans overflow-hidden">
       <div className="container mx-auto px-4 md:px-6 max-w-7xl">
         
         <div className="grid lg:grid-cols-11 gap-10 lg:gap-16 items-center">
           
-          {/* --- CONTENT AREA (RIGHT SIDE moved to top on mobile) --- */}
+          {/* --- CONTENT AREA --- */}
           <div className="lg:col-span-6 space-y-6 md:space-y-8 order-1 lg:order-2">
             <div className="space-y-3 text-center lg:text-left">
+              
+              {/* --- ANIMATED BADGE --- */}
               <div className="inline-flex items-center gap-2 bg-[#EBF2FF] px-3 py-1 rounded-full border border-blue-100">
                 <Target size={14} className="text-[#2563EB]" />
-                <span className="text-[#2563EB] font-black text-[10px] uppercase tracking-widest">Why PriyaRang?</span>
+                <motion.div 
+                  variants={containerVariants}
+                  initial="initial"
+                  animate="animate"
+                  className="flex"
+                >
+                  {badgeText.map((char, index) => (
+                    <motion.span
+                      key={index}
+                      variants={letterVariants}
+                      className="font-black text-[10px] uppercase tracking-widest inline-block"
+                      style={{ marginRight: char === " " ? "0.3rem" : "0.01rem" }}
+                    >
+                      {char}
+                    </motion.span>
+                  ))}
+                </motion.div>
               </div>
+
               <h2 className="text-3xl md:text-5xl font-black text-slate-900 leading-tight">
                 Not Just a Class.<br className="hidden sm:block" /> It's a <span className="text-[#2563EB]">Superpower.</span>
               </h2>
             </div>
 
-            {/* Feature Grid (Compact 2x2) */}
+            {/* Feature Grid */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 md:gap-4">
               {perks.map((perk, i) => (
                 <motion.div 
@@ -77,16 +130,16 @@ export default function WhyDifferentCompact() {
             {/* Quick CTA */}
             <div className="pt-2 flex justify-center lg:justify-start">
               <Link
-  href="/contact"
-  className="w-full sm:w-auto flex items-center justify-center gap-3 bg-[#2563EB] text-white px-8 py-4 rounded-2xl font-black text-xs uppercase tracking-widest shadow-[0_5px_0_#1E40AF] hover:shadow-[0_2px_0_#1E40AF] hover:translate-y-[3px] active:translate-y-[5px] active:shadow-none transition-all"
->
-  Join the Academy
-  <Rocket size={16} />
-</Link>
+                href="/contact"
+                className="w-full sm:w-auto flex items-center justify-center gap-3 bg-[#2563EB] text-white px-8 py-4 rounded-2xl font-black text-xs uppercase tracking-widest shadow-[0_5px_0_#1E40AF] hover:shadow-[0_2px_0_#1E40AF] hover:translate-y-[3px] active:translate-y-[5px] active:shadow-none transition-all"
+              >
+                Join the Academy
+                <Rocket size={16} />
+              </Link>
             </div>
           </div>
 
-          {/* --- IMAGE AREA (LEFT SIDE moved below content on mobile) --- */}
+          {/* --- IMAGE AREA --- */}
           <motion.div 
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -100,13 +153,11 @@ export default function WhyDifferentCompact() {
                 fill
                 className="object-cover"
               />
-              {/* Overlay Tag */}
               <div className="absolute bottom-4 left-4 md:bottom-6 md:left-6 bg-slate-900 text-white px-3 md:px-4 py-2 rounded-xl font-black text-[9px] md:text-[10px] uppercase tracking-widest shadow-xl">
                 The Academy Experience ⚡
               </div>
             </div>
 
-            {/* Achievement Float (Compact) */}
             <motion.div 
               animate={{ y: [0, -10, 0] }}
               transition={{ repeat: Infinity, duration: 3 }}

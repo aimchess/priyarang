@@ -16,7 +16,6 @@ export default function HomePage() {
         <HeroSection />
         <CoursesSection />
         <WhyChooseUsSection/>
-        <VideoSection/>
         <AchievementsSection/>
         <WhyDifferent/>
         <TestimonialsSection />

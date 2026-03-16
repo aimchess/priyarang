@@ -36,7 +36,7 @@ const galleryImages: GalleryImage[] = [
   { id: 1, src: "/12.jpeg", alt: "Chess Tournament 2024", category: "tournaments", title: "Our Champions", description: "Our students winning at every stage." },
   { id: 2, src: "/cert2.jpeg", alt: "Beginner Chess Class", category: "certificate", title: "Completion Certificate", description: "Official certification." },
   { id: 3, src: "/19.jpeg", alt: "Fide Arbiter", category: "tournaments", title: "Young prodigy", description: "Young students winning medals." },
-  { id: 4, src: "/cert3.jpeg", alt: "Chess Workshop", category: "certificate", title: "Completion Certificate", description: "Official certification." },
+  { id: 4, src: "/cert3.jpeg", alt: "Chess Workshop", category: "certificate", title: "Tournament Certificate", description: "Students getting recognized for their achievements." },
   { id: 5, src: "/cert1.jpeg", alt: "Chess Workshop", category: "certificate", title: "Completion Certificate", description: "Official certification." },
   { id: 6, src: "/11.jpeg", alt: "Award Ceremony", category: "tournaments", title: "Award Ceremony", description: "Awarding the top performers of the season." },
   { id: 7, src: "/14.jpeg", alt: "Tournament Hall", category: "tournaments", title: "Intense Battles", description: "The atmosphere of the tournaments." },
@@ -57,7 +57,9 @@ const galleryImages: GalleryImage[] = [
   { id: 22, src: "/31.jpeg", alt: "Chess Workshop", category: "events", title: "Chamions Competing.", description: "Students Bringing glory." },
   { id: 23, src: "/32.jpeg", alt: "Award Ceremony", category: "events", title: "Young Champions Bringing Glory", description: "Top performers of the season." },  
   { id: 24, src: "/33.jpeg", alt: "Chess Workshop", category: "tournaments", title: "Tournament Champions.", description: "Champions learning and winning." },
-  { id: 25, src: "/34.jpeg", alt: "Award Ceremony", category: "tournaments", title: "Young Champions winning major tournaments.", description: "Top performances." },      
+  { id: 25, src: "/34.jpeg", alt: "Award Ceremony", category: "tournaments", title: "Young Champions winning major tournaments.", description: "Top performances." },   
+   { id: 26, src: "/cert5.jpeg", alt: "Chess Workshop", category: "certificate", title: "Tournament Certificate", description: "Students getting recognized for their achievements." },
+    { id: 27, src: "/cert6.jpeg", alt: "Chess Workshop", category: "certificate", title: "Tournament Certificate", description: "Students getting recognized for their achievements." },   
 ];
 
 export default function GallerySection() {

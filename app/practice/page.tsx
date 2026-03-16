@@ -16,6 +16,7 @@ import {
   KeyRound
 } from 'lucide-react';
 import { motion } from 'framer-motion';
+import Image from "next/image";
 
 // ... practiceData remains the same as your source
 const practiceData = [
@@ -175,15 +176,26 @@ export default function PracticePortal() {
       <header className="bg-white border-b sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col md:flex-row justify-between items-center gap-4">
           <div className="flex items-center justify-between w-full md:w-auto">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center text-white shadow-lg">
-                <Trophy size={22} />
-              </div>
-              <div>
-                <h1 className="text-xl font-black text-slate-900 uppercase leading-none">PriyaRang</h1>
-                <p className="text-[10px] font-bold text-green-600 uppercase tracking-widest mt-1">Authorized</p>
-              </div>
-            </div>
+            <div className="flex items-center gap-1">
+  <div className="w-12 h-12 rounded-xl flex items-center justify-center overflow-hidden">
+    <Image
+      src="/logo.png"
+      alt="PriyaRang Logo"
+      width={38}
+      height={38}
+      className="object-contain"
+    />
+  </div>
+
+  <div>
+    <h1 className="text-xl font-black text-slate-900 uppercase leading-none">
+      PriyaRang
+    </h1>
+    <p className="text-[10px] font-bold text-green-600 uppercase tracking-widest mt-1">
+      Authorized
+    </p>
+  </div>
+</div>
             <button onClick={() => { localStorage.removeItem('pr_auth'); window.location.reload(); }} className="md:hidden p-2 text-slate-400"><LogOut size={20} /></button>
           </div>
           

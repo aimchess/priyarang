@@ -102,9 +102,16 @@ const policies = [
     icon: <Clock className="w-6 h-6 text-blue-600" />,
     color: "border-blue-200"
   },
-  
   {
     id: "12",
+    title: "Class Duration Policy",
+    desc: "The duration for 1:1 and 1:2 classes is usually 40 minutes per session. Group classes are usually conducted for 1 hour per session.",
+    icon: <Clock className="w-6 h-6 text-pink-600" />,
+    color: "border-pink-200"
+  },
+  
+  {
+    id: "13",
     title: "Policy Updates",
     desc: "PriyaRang Academy reserves the right to modify or update policies when necessary for operational excellence.",
     icon: <RefreshCcw className="w-6 h-6 text-pink-600" />,
