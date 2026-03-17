@@ -28,7 +28,7 @@ export default function HeroSection() {
   const { openDemoModal } = useDemoModal();
 
   return (
-    <section className="relative min-h-screen bg-[#F8FBFF] flex items-center pt-32 md:pt-40 pb-12 md:pb-20 overflow-hidden font-sans">
+    <section className="relative min-h-screen bg-[#F8FBFF] flex items-center pt-29 md:pt-40 pb-12 md:pb-20 overflow-hidden font-sans">
       
       {/* Animated Background Blobs */}
       <motion.div 
@@ -50,7 +50,7 @@ export default function HeroSection() {
               animate={{ y: [0, -8, 0] }}
               transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
               /* Mobile: w-32 h-32 (Compact) | Desktop: Full square */
-              className="relative z-10 p-1.5 md:p-4 bg-white rounded-[1.2rem] md:rounded-[3rem] border-b-[3px] md:border-b-[12px] border-r-[1.5px] md:border-r-[6px] border-slate-200 w-50 h-50 md:w-full md:h-auto md:aspect-square"
+              className="relative z-10 p-1.5 md:p-4 bg-white rounded-[1.2rem] md:rounded-[3rem] border-b-[3px] md:border-b-[12px] border-r-[1.5px] md:border-r-[6px] border-slate-200 w-65 h-65 md:w-full md:h-auto md:aspect-square"
             >
               <div className="rounded-[1rem] md:rounded-[2.5rem] relative w-full h-full overflow-hidden">
                 <Image 
@@ -76,7 +76,7 @@ export default function HeroSection() {
           </motion.div>
 
           {/* --- TEXT CONTENT --- */}
-          <div className="lg:col-span-7 space-y-3.5 md:space-y-8 text-center lg:text-left order-2 lg:order-1">
+          <div className="lg:col-span-7 space-y-2 md:space-y-8 text-center lg:text-left order-2 lg:order-1">
             
             <motion.div 
               className="inline-flex items-center gap-2 bg-[#EBF2FF] text-[#2563EB] px-3 py-1 rounded-full border-2 border-[#2563EB]/10"
