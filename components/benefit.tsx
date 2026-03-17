@@ -13,8 +13,7 @@ import {
   Crown, 
   Compass,
   CheckCircle2,
-  BookOpen,
-  ArrowUpRight
+  // BookOpen removed as it was only used in the empty section
 } from "lucide-react";
 import Link from "next/link";
 
@@ -156,7 +155,6 @@ export default function GrowthPathway() {
               transition={{ delay: (index % 4) * 0.1 }}
               className="h-full"
             >
-              {/* Card Container - Removed extra padding and stretch */}
               <div className="bg-white rounded-[1.5rem] md:rounded-[2rem] p-5 md:p-6 border-b-[6px] md:border-b-[8px] border-r-[3px] md:border-r-[4px] border-slate-200 transition-all duration-300 hover:translate-y-[-4px] flex flex-col h-fit">
                 
                 {/* Level Badge */}
@@ -174,7 +172,7 @@ export default function GrowthPathway() {
                   {item.title}
                 </h3>
 
-                {/* Skill List - Space optimized */}
+                {/* Skill List */}
                 <div className="space-y-3">
                   {item.skills.map((skill, sIdx) => (
                     <div key={sIdx} className="space-y-0.5">
@@ -190,56 +188,36 @@ export default function GrowthPathway() {
                     </div>
                   ))}
                 </div>
-
-              
               </div>
             </motion.div>
           ))}
         </div>
-        <motion.div
-  initial={{ opacity: 0, y: 20 }}
-  whileInView={{ opacity: 1, y: 0 }}
-  viewport={{ once: true }}
-  className="mt-6 md:mt-8 p-8 md:p-10 bg-white border-2 border-slate-100 rounded-[2.5rem] md:rounded-[3rem] text-center shadow-xl shadow-slate-200/50 flex flex-col md:flex-row items-center justify-between gap-8 relative overflow-hidden"
->
-  {/* Left Section: Text */}
-  
-
-  {/* Subtle Background Pattern */}
-  <div className="absolute -bottom-6 -left-6 opacity-[0.03] pointer-events-none">
-     <BookOpen size={120} strokeWidth={1} />
-  </div>
-</motion.div>
 
         {/* Bottom CTA Section */}
         <motion.div
-  initial={{ opacity: 0, scale: 0.98 }}
-  whileInView={{ opacity: 1, scale: 1 }}
-  viewport={{ once: true }}
-  className="mt-12 md:mt-16 p-8 md:p-12 bg-[#2563EB] rounded-[2.5rem] md:rounded-[3rem] text-center text-white relative overflow-hidden shadow-2xl shadow-blue-200"
->
-  {/* Subtle Background Decoration */}
-  <div className="absolute top-0 right-0 w-32 h-32 bg-white/5 rounded-full -translate-y-1/2 translate-x-1/2 blur-2xl pointer-events-none" />
+          initial={{ opacity: 0, scale: 0.98 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          viewport={{ once: true }}
+          className="mt-12 md:mt-16 p-8 md:p-12 bg-[#2563EB] rounded-[2.5rem] md:rounded-[3rem] text-center text-white relative overflow-hidden shadow-2xl shadow-blue-200"
+        >
+          <p className="text-xl md:text-2xl font-[1000] uppercase tracking-wider mb-2">
+            Ready to start the journey? ♟️
+          </p>
 
-  <p className="text-xl md:text-2xl font-[1000] uppercase tracking-wider mb-2">
-    Ready to start the journey? ♟️
-  </p>
+          <p className="text-blue-100 text-sm md:text-base font-bold opacity-90 px-4 max-w-xl mx-auto">
+            Every Grandmaster started with Level 1: Cognitive Awakening.
+          </p>
 
-  <p className="text-blue-100 text-sm md:text-base font-bold opacity-90 px-4 max-w-xl mx-auto">
-    Every Grandmaster started with Level 1: Cognitive Awakening.
-  </p>
-
-  {/* --- JOIN NOW BUTTON --- */}
-  <div className="mt-8">
-    <Link
-      href="/contact"
-      className="inline-flex items-center gap-3 px-10 py-4 bg-[#f59e0b] text-white font-black text-xs md:text-sm uppercase tracking-[0.2em] rounded-2xl shadow-[0_6px_0_#b45309] hover:shadow-[0_3px_0_#b45309] hover:translate-y-[3px] active:shadow-none transition-all duration-200"
-    >
-      Join Now
-      <ChevronRight size={18} strokeWidth={3} />
-    </Link>
-  </div>
-</motion.div>
+          <div className="mt-8">
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-3 px-10 py-4 bg-[#f59e0b] text-white font-black text-xs md:text-sm uppercase tracking-[0.2em] rounded-2xl shadow-[0_6px_0_#b45309] hover:shadow-[0_3px_0_#b45309] hover:translate-y-[3px] active:shadow-none transition-all duration-200"
+            >
+              Join Now
+              <ChevronRight size={18} strokeWidth={3} />
+            </Link>
+          </div>
+        </motion.div>
       </div>
     </section>
   );

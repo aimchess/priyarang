@@ -19,8 +19,6 @@ export default function AboutPage() {
       <AchievementsSection />
       <TeamSection />
       <CoachesSection/>
-      <FaqSection />
-      <TestimonialsSection />
       <DemoBookingCTA />
     </div>
   );

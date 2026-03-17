@@ -17,7 +17,6 @@ export default function CarriculamPage() {
       <GrowthPathway/>
       <MasteryPath/>
       <CourseExtras/>
-      <TestimonialsSection />
       <DemoBookingCTA />
     </div>
   );
