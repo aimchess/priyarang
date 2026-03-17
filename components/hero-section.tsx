@@ -28,7 +28,7 @@ export default function HeroSection() {
   const { openDemoModal } = useDemoModal();
 
   return (
-    <section className="relative min-h-screen bg-[#F8FBFF] flex items-center pt-32 md:pt-36 pb-12 md:pb-20 overflow-hidden font-sans">
+    <section className="relative min-h-screen bg-[#F8FBFF] flex items-center pt-32 md:pt-40 pb-12 md:pb-20 overflow-hidden font-sans">
       
       {/* Animated Background Blobs */}
       <motion.div 
