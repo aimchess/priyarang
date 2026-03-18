@@ -88,7 +88,7 @@ export default function HeroSection() {
             <motion.h1 
               className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-black text-slate-900 leading-[1.1] md:leading-[0.95] tracking-tight"
             >
-              Master Skills.<br className="hidden md:block" />
+              Master Skills.<br className="hidden md:block" />{" "}
               Make Your <span className="text-[#2563EB]">Move</span>
               <span className="text-[#F59E0B]">!</span>
             </motion.h1>

@@ -15,10 +15,10 @@ export const metadata: Metadata = {
   description: "Nurturing young minds through strategic chess training. Founded by International Rated Coach Anish PV. Expert-led 1:1 and group classes for ages 6-16.",
   keywords: ["Chess Academy Indirapuram", "Online Chess Classes", "Anish PV Chess", "PriyaRang", "FIDE Rated Coaches"],
   openGraph: {
-    title: "PriyaRang Academy",
+    title: "PriyaRang Chess Academy",
     description: "Transform your child into a strategic thinker. Book a free demo class today.",
     url: "https://priyarang.com",
-    siteName: "PriyaRang Academy",
+    siteName: "PriyaRang Chess Academy",
     locale: "en_IN",
     type: "website",
   },
@@ -26,48 +26,55 @@ export const metadata: Metadata = {
 
 export default function RootLayout({
   children,
-}: Readonly<{
+}: {
   children: React.ReactNode
-}>) {
+}) {
   return (
     <html lang="en">
       <head>
+        {/* Favicon */}
         <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
         <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
-        <script type="application/ld+json">
-        {`
-        {
-          "@context": "https://schema.org",
-          "@type": "SportsOrganization",
-          "name": "PriyaRang Academy",
-          "url": "https://priyarang.com",
-          "logo": "https://priyarang.com/logo.png",
-          "founder": {
-            "@type": "Person",
-            "name": "Anish PV"
-          },
-          "address": {
-            "@type": "PostalAddress",
-            "streetAddress": "915A, Niti Khand I, Indirapuram",
-            "addressLocality": "Ghaziabad",
-            "addressRegion": "UP",
-            "postalCode": "201014",
-            "addressCountry": "IN"
-          },
-          "contactPoint": {
-            "@type": "ContactPoint",
-            "telephone": "+91-8130627389",
-            "contactType": "customer service",
-            "email": "contact@priyarang.com"
-          },
-          "sameAs": [
-            "https://www.facebook.com/PriyaRangChessAcademy",
-            "https://www.instagram.com/priyarang"
-          ]
-        }
-        `}
-        </script>
+        <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+        <link rel="manifest" href="/site.webmanifest" />
+
+        {/* Structured Data */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "SportsOrganization",
+              name: "PriyaRang Academy",
+              url: "https://priyarang.com",
+              logo: "https://priyarang.com/logo.png",
+              founder: {
+                "@type": "Person",
+                name: "Anish PV",
+              },
+              address: {
+                "@type": "PostalAddress",
+                streetAddress: "915A, Niti Khand I, Indirapuram",
+                addressLocality: "Ghaziabad",
+                addressRegion: "UP",
+                postalCode: "201014",
+                addressCountry: "IN",
+              },
+              contactPoint: {
+                "@type": "ContactPoint",
+                telephone: "+91-8130627389",
+                contactType: "customer service",
+                email: "contact@priyarang.com",
+              },
+              sameAs: [
+                "https://www.facebook.com/PriyaRangChessAcademy",
+                "https://www.instagram.com/priyarang",
+              ],
+            }),
+          }}
+        />
       </head>
+
       <body className={`font-sans ${GeistSans.variable} ${GeistMono.variable} antialiased`}>
         <DemoProvider>
           <Header />
@@ -76,8 +83,6 @@ export default function RootLayout({
           </Suspense>
           <Footer />
           <Analytics />
-          
-          {/* Global Modal sits here, listening to the provider */}
           <BookDemoModal />
         </DemoProvider>
       </body>
