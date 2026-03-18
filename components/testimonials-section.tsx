@@ -5,7 +5,8 @@ import {
   ChevronLeft, 
   ChevronRight, 
   Quote,
-  Star // Added Star import
+  Star,
+  ExternalLink 
 } from 'lucide-react';
 
 const testimonials = [
@@ -99,7 +100,7 @@ export default function TestimonialSection() {
         {/* --- TESTIMONIALS ROW --- */}
         <div 
           ref={scrollRef}
-          className="flex gap-6 md:gap-12 overflow-x-auto no-scrollbar snap-x snap-mandatory pb-10 px-2 scroll-pl-4 md:scroll-pl-0"
+          className="flex gap-6 md:gap-12 overflow-x-auto no-scrollbar snap-x snap-mandatory pb-16 px-2 scroll-pl-4 md:scroll-pl-0"
         >
           {testimonials.map((item) => (
             <div key={item.id} className="snap-start shrink-0 relative mt-16 md:mt-20">
@@ -113,42 +114,59 @@ export default function TestimonialSection() {
                  </div>
               </div>
 
-              {/* Main Testimonial Card */}
-              <div className="relative w-[290px] md:w-[480px] min-h-[380px] md:min-h-[400px] bg-white border-[2px] md:border-[3px] border-dashed border-[#F59E0B] rounded-[2.5rem] md:rounded-[3rem] p-6 md:p-10 pt-24 md:pt-32 flex flex-col items-center text-center shadow-2xl shadow-orange-50">
+              {/* Main Testimonial Card - FIXED HEIGHT APPLIED HERE */}
+              <div className="relative w-[290px] md:w-[480px] h-[450px] md:h-[520px] bg-white border-[2px] md:border-[3px] border-dashed border-[#F59E0B] rounded-[2.5rem] md:rounded-[3rem] p-6 md:p-10 pt-24 md:pt-32 flex flex-col items-center text-center shadow-2xl shadow-orange-50">
                 
-                <Quote className="w-8 h-8 md:w-10 md:h-10 text-[#F59E0B] mb-4 md:mb-6 opacity-20" fill="currentColor" />
+                <Quote className="w-8 h-8 md:w-10 md:h-10 text-[#F59E0B] mb-4 md:mb-6 opacity-20 shrink-0" fill="currentColor" />
 
-                <div className="flex-1">
+                {/* Text container with overflow management */}
+                <div className="flex-1 overflow-y-auto no-scrollbar mb-4">
                   <p className="text-[#4A4A4A] text-sm md:text-lg font-bold leading-relaxed italic px-2">
                     "{item.text}"
                   </p>
                 </div>
 
-                {/* --- 5 STAR RATING --- */}
-                <div className="flex gap-1 mt-6 mb-2">
-                  {[...Array(5)].map((_, i) => (
-                    <Star 
-                      key={i} 
-                      className="w-4 h-4 md:w-5 md:h-5 text-[#F59E0B] fill-[#F59E0B]" 
-                    />
-                  ))}
-                </div>
+                {/* This section stays at the bottom due to flex-1 above */}
+                <div className="w-full mt-auto">
+                    {/* --- 5 STAR RATING --- */}
+                    <div className="flex justify-center gap-1 mb-2">
+                    {[...Array(5)].map((_, i) => (
+                        <Star 
+                        key={i} 
+                        className="w-4 h-4 md:w-5 md:h-5 text-[#F59E0B] fill-[#F59E0B]" 
+                        />
+                    ))}
+                    </div>
 
-                {/* Author Name */}
-                <div className="mb-4">
-                  <p className="text-[#1A1A1A] font-black text-lg md:text-xl uppercase tracking-tight">
-                    — {item.name}
-                  </p>
+                    {/* Author Name */}
+                    <div className="mb-2">
+                    <p className="text-[#1A1A1A] font-black text-lg md:text-xl uppercase tracking-tight">
+                        — {item.name}
+                    </p>
+                    </div>
                 </div>
 
                 {/* Flag Pill */}
-                <div className="absolute bottom-4 right-4 md:bottom-6 md:right-6 w-14 h-8 md:w-20 md:h-10 rounded-full border-2 border-[#E5E7EB] overflow-hidden shadow-md">
+                <div className="absolute bottom-1 right-1 md:bottom-6 md:right-6 w-14 h-8 md:w-20 md:h-10 rounded-full border-2 border-[#E5E7EB] overflow-hidden shadow-md">
                    <img src={item.flag} alt="country" className="w-full h-full object-cover" />
                 </div>
 
               </div>
             </div>
           ))}
+        </div>
+
+        {/* --- VIEW MORE BUTTON --- */}
+        <div className="flex justify-center mt-2">
+            <a 
+                href="https://share.google/4hrO73AuEb9MertWM" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="group relative inline-flex items-center gap-3 bg-black text-white px-8 py-4 md:px-10 md:py-5 rounded-2xl font-black uppercase tracking-widest text-sm md:text-base transition-all hover:-translate-x-1 hover:-translate-y-1 shadow-[4px_4px_0px_0px_#F59E0B] active:shadow-none active:translate-x-0 active:translate-y-0"
+            >
+                View More Reviews
+                <ExternalLink className="w-5 h-5 group-hover:rotate-12 transition-transform" />
+            </a>
         </div>
       </div>
 
