@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { X, CheckCircle, Loader2, ShieldCheck, ArrowRight } from "lucide-react";
+import { X, CheckCircle, Loader2, ShieldCheck, ArrowRight, AlertCircle } from "lucide-react";
 import { useDemoModal } from "@/context/DemoContext";
 import { motion, AnimatePresence } from "framer-motion";
 
@@ -14,15 +14,25 @@ export default function BookDemoModal() {
     phone: "",
     age: "",
     experience: "beginner",
+    preferredTiming: "", // New field
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitStatus, setSubmitStatus] = useState<"success" | "error" | null>(null);
+  const [submitStatus, setSubmitStatus] = useState<"success" | "error" | "age_error" | null>(null);
 
   if (!isOpen) return null;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    
+    // Age Validation Logic
+    const ageValue = parseInt(formData.age);
+    if (ageValue < 4 || ageValue > 16) {
+      setSubmitStatus("age_error");
+      return;
+    }
+
     setIsSubmitting(true);
+    setSubmitStatus(null);
 
     const whatsappMessage = `*New Demo Booking - Priyarang Chess Academy*%0A` +
       `-------------------------------------------%0A` +
@@ -30,6 +40,7 @@ export default function BookDemoModal() {
       `*Parent Name:* ${formData.parentName}%0A` +
       `*Age:* ${formData.age}%0A` +
       `*Level:* ${formData.experience}%0A` +
+      `*Timing:* ${formData.preferredTiming}%0A` + // Added to WhatsApp
       `*Phone:* ${formData.phone}%0A` +
       `*Email:* ${formData.email}%0A` +
       `-------------------------------------------`;
@@ -50,7 +61,7 @@ export default function BookDemoModal() {
       setTimeout(() => {
         closeDemoModal();
         setSubmitStatus(null);
-        setFormData({ studentName: "", parentName: "", email: "", phone: "", age: "", experience: "beginner" });
+        setFormData({ studentName: "", parentName: "", email: "", phone: "", age: "", experience: "beginner", preferredTiming: "" });
       }, 2000);
     } catch (err) {
       setSubmitStatus("error");
@@ -144,38 +155,51 @@ export default function BookDemoModal() {
               </div>
             </div>
             
-            {/* Age & Selection Row */}
+            {/* Age & Timing Row */}
             <div className="grid grid-cols-2 gap-4 md:gap-5">
               <div className="space-y-1.5">
-                <label className="text-[9px] md:text-[10px] font-black uppercase tracking-widest text-slate-400 pl-1">Child's Age</label>
+                <label className="text-[9px] md:text-[10px] font-black uppercase tracking-widest text-slate-400 pl-1">Child's Age (4-16)</label>
                 <EditorialInput 
                   type="number" 
                   placeholder="e.g. 8" 
+                  min="4"
+                  max="16"
                   required
                   value={formData.age}
                   onChange={(e: any) => setFormData({...formData, age: e.target.value})}
                 />
               </div>
               <div className="space-y-1.5">
-                <label className="text-[9px] md:text-[10px] font-black uppercase tracking-widest text-slate-400 pl-1">Chess Level</label>
-                <div className="relative">
-                  <select 
-                    className="w-full px-4 md:px-6 py-3.5 md:py-4 bg-slate-50 border border-slate-200 rounded-xl md:rounded-2xl font-bold text-xs md:text-sm outline-none focus:ring-2 focus:ring-[#2563EB]/20 focus:bg-white focus:border-[#2563EB] transition-all appearance-none cursor-pointer text-slate-700"
-                    value={formData.experience}
-                    onChange={(e) => setFormData({...formData, experience: e.target.value})}
-                  >
-                   <option value="basic">Basic</option>
-<option value="beginner">Beginner</option>
-<option value="novice">Novice</option>
-<option value="transitional">Transitional</option>
-<option value="intermediate">Intermediate</option>
-<option value="advanced">Advanced</option>
-<option value="expert">Expert</option>
-<option value="master">Master</option>
-                  </select>
-                  <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none opacity-40">
-                    <ArrowRight className="w-4 h-4 rotate-90" />
-                  </div>
+                <label className="text-[9px] md:text-[10px] font-black uppercase tracking-widest text-slate-400 pl-1">Preferred Timing</label>
+                <EditorialInput 
+                  placeholder="e.g. Weekends 5pm" 
+                  required
+                  value={formData.preferredTiming}
+                  onChange={(e: any) => setFormData({...formData, preferredTiming: e.target.value})}
+                />
+              </div>
+            </div>
+
+            {/* Level Selection Row */}
+            <div className="space-y-1.5">
+              <label className="text-[9px] md:text-[10px] font-black uppercase tracking-widest text-slate-400 pl-1">Chess Level & Rating</label>
+              <div className="relative">
+                <select 
+                  className="w-full px-4 md:px-6 py-3.5 md:py-4 bg-slate-50 border border-slate-200 rounded-xl md:rounded-2xl font-bold text-xs md:text-sm outline-none focus:ring-2 focus:ring-[#2563EB]/20 focus:bg-white focus:border-[#2563EB] transition-all appearance-none cursor-pointer text-slate-700"
+                  value={formData.experience}
+                  onChange={(e) => setFormData({...formData, experience: e.target.value})}
+                >
+                  <option value="basic">Basic (0 - 500)</option>
+                  <option value="beginner">Beginner (500 - 700)</option>
+                  <option value="novice">Novice (700 - 1000)</option>
+                  <option value="transitional">Transitional (1000 - 1300)</option>
+                  <option value="intermediate">Intermediate (1300 - 1600)</option>
+                  <option value="advanced">Advanced (1600 - 1900)</option>
+                  <option value="expert">Expert (1900 - 2200)</option>
+                  <option value="master">Master (Above 2200)</option>
+                </select>
+                <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none opacity-40">
+                  <ArrowRight className="w-4 h-4 rotate-90" />
                 </div>
               </div>
             </div>
@@ -183,6 +207,15 @@ export default function BookDemoModal() {
             {/* Submit Section */}
             <div className="pt-2">
               <AnimatePresence>
+                {submitStatus === "age_error" && (
+                  <motion.div 
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    className="mb-4 p-3 md:p-4 bg-red-50 text-red-700 rounded-xl md:rounded-2xl flex items-center gap-3 font-bold text-[11px] md:text-sm border border-red-100"
+                  >
+                    <AlertCircle className="w-5 h-5 shrink-0" /> Age must be between 4 and 16 years.
+                  </motion.div>
+                )}
                 {submitStatus === "success" && (
                   <motion.div 
                     initial={{ opacity: 0, y: 10 }}

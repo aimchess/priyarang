@@ -1,8 +1,8 @@
 import React from "react";
 import Link from "next/link";
-import { ArrowLeft, Calendar, User } from "lucide-react"; // Removed Share2 import here
+import { ArrowLeft, Calendar, User } from "lucide-react";
 import { BLOG_POSTS } from "../blogData"; 
-import ShareButton from "@/components/shareButton"; // 1. Import your new Client Component
+import ShareButton from "@/components/shareButton"; 
 
 export async function generateStaticParams() {
   return BLOG_POSTS.map((post) => ({
@@ -26,7 +26,7 @@ export default async function BlogPostDetail({ params }) {
   }
 
   return (
-    <article className="bg-white min-h-screen pb-20 font-sans">
+    <article className="bg-white min-h-screen pt-20 pb-20 font-sans">
       {/* Header / Hero Section */}
       <div className="relative h-[50vh] md:h-[60vh] w-full overflow-hidden">
         <img 
@@ -77,28 +77,26 @@ export default async function BlogPostDetail({ params }) {
               </div>
             </div>
 
-            {/* 2. Using the Client Component Share Button here */}
             <ShareButton title={post.title} />
-
           </div>
 
           <div className="prose prose-slate max-w-none">
-            <p className="text-xl md:text-2xl font-bold text-slate-900 mb-8 leading-relaxed italic border-l-4 border-blue-600 pl-6">
+            {/* Summary / Description Block */}
+            <p className="text-xl md:text-2xl font-bold text-slate-900 mb-12 leading-relaxed italic border-l-4 border-blue-600 pl-6">
               {post.desc}
             </p>
             
-            <div className="space-y-6 text-slate-600 font-medium leading-loose text-lg">
-               <p>
-                Chess is often called the "Gymnasium of the Mind." In this detailed exploration of 
-                <strong> {post.category}</strong>, we dive deep into the strategic patterns and psychological 
-                fortitude required to master the board.
-               </p>
-               <h2 className="text-2xl font-black text-slate-900 uppercase tracking-tight pt-4">Strategic Overview</h2>
-               <p>
-                Whether you're looking at the geometric precision of the board or handling tournament 
-                nerves, the key is consistency. Modern training methods, as seen in {post.title}, 
-                have revolutionized how we approach the game today.
-               </p>
+            {/* Full Article Content */}
+            <div className="text-slate-700 font-medium leading-loose text-lg whitespace-pre-line space-y-4">
+               {post.content}
+            </div>
+
+            {/* Optional: Closing CTA or Tag */}
+            <div className="mt-16 pt-10 border-t border-slate-100">
+               <div className="flex items-center gap-2 text-[#F59E0B]">
+                  <div className="w-2 h-2 rounded-full bg-[#F59E0B]" />
+                  <span className="text-xs font-black uppercase tracking-widest">End of Article</span>
+               </div>
             </div>
           </div>
         </div>
