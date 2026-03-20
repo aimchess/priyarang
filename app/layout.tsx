@@ -12,7 +12,7 @@ import "./globals.css"
 
 export const metadata: Metadata = {
   title: "PriyaRang Chess Academy | Professional Chess Coaching for Kids",
-  description: "Nurturing young minds through strategic chess training. Founded by International Rated Coach Anish PV. Expert-led 1:1 and group classes for ages 6-16.",
+  description: "Online Chess Coaching for Kids (4–16) by International Rated Coach Anish PV. 1:1 & group classes to improve strategy, concentration, and problem-solving skills.",
   keywords: ["Chess Academy Indirapuram", "Online Chess Classes", "Anish PV Chess", "PriyaRang", "FIDE Rated Coaches"],
   openGraph: {
     title: "PriyaRang Chess Academy",

@@ -16,7 +16,7 @@ import { motion } from 'framer-motion';
 export default function AchievementsSection() {
   const milestones = [
     {
-      year: '2024',
+      year: '2026',
       title: 'Unique Training Methodology',
       description: 'Life skills through chess powered by the 8 level SkillMate™ Curriculum.',
       icon: <Trophy className="w-6 h-6 md:w-7 md:h-7" />,

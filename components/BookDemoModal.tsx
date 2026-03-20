@@ -247,7 +247,7 @@ export default function BookDemoModal() {
             <div className="flex items-center justify-center gap-2 md:gap-3 pt-1">
                 <ShieldCheck className="w-3.5 h-3.5 md:w-4 md:h-4 text-[#F59E0B]" />
                 <p className="text-[8px] md:text-[10px] font-black uppercase text-slate-400 tracking-widest text-center">
-                  Verified FIDE Rated Academy • Est. 2026
+                  Verified FIDE Rated Trainers • Est. 2010
                 </p>
             </div>
           </form>

@@ -161,7 +161,7 @@ export function Footer() {
                  </div>
                  <div>
                     <p className="text-xs font-black uppercase tracking-widest text-[#F59E0B]">Academy Guide</p>
-                    <p className="text-[10px] font-bold opacity-80 mt-0.5">Download our 2024 program details.</p>
+                    <p className="text-[10px] font-bold opacity-80 mt-0.5">Download our program details.</p>
                  </div>
               </div>
               <div className="grid grid-cols-2 gap-2">

@@ -33,7 +33,7 @@ const categories = [
 ];
 
 const galleryImages: GalleryImage[] = [
-  { id: 1, src: "/12.jpeg", alt: "Chess Tournament 2024", category: "tournaments", title: "Our Champions", description: "Our students winning at every stage." },
+  { id: 1, src: "/12.jpeg", alt: "Chess Tournament", category: "tournaments", title: "Our Champions", description: "Our students winning at every stage." },
   { id: 2, src: "/cert2.jpeg", alt: "Beginner Chess Class", category: "certificate", title: "Completion Certificate", description: "Official certification." },
   { id: 3, src: "/19.jpeg", alt: "Fide Arbiter", category: "tournaments", title: "Young prodigy", description: "Young students winning medals." },
   { id: 4, src: "/cert3.jpeg", alt: "Chess Workshop", category: "certificate", title: "Tournament Certificate", description: "Students getting recognized for their achievements." },

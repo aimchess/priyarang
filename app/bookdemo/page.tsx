@@ -43,7 +43,7 @@ export default function BookDemoPage() {
     },
     { 
       name: "Rohan Patel", 
-      achievement: "National Finalist 2024", 
+      achievement: "National Finalist", 
       rating: "Beginner to Champion",
       avatar: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?q=80&w=400"
     },

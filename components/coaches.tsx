@@ -1,8 +1,8 @@
 "use client";
 
-import React, { useRef, useEffect, useState } from "react";
+import React from "react";
 import Image from "next/image";
-import { motion, useAnimationControls } from "framer-motion";
+import { motion } from "framer-motion";
 import { Award, Zap, ChevronLeft, ChevronRight, Quote } from "lucide-react";
 
 const coaches = [
@@ -14,21 +14,30 @@ const coaches = [
   { id: 3, name: "Shashank Shekhar", role: "Trainer", specialty: "Tactical Patterns", isFideRated: false, image: "/shashank.jpeg", accent: "border-[#F59E0B]", bg: "bg-[#F59E0B]" },
   { id: 7, name: "Priyamvadha Om", role: "Advisor", specialty: "Basic Level", isFideRated: false, image: "/achal.jpeg", accent: "border-[#10B981]", bg: "bg-[#10B981]" },
   { id: 8, name: "Thejus Om", role: "Trainer", specialty: "Basic Level", isFideRated: false, image: "/thejus.jpeg", accent: "border-[#2563EB]", bg: "bg-[#2563EB]" },
-   ];
+];
 
-// Duplicate the array for seamless infinite scroll
 const duplicatedCoaches = [...coaches, ...coaches];
 
 export default function CoachesSection() {
-  const [mustFinish, setMustFinish] = useState(false);
-  const [rerender, setRerender] = useState(false);
-
-  // Auto-scroll logic: 
-  // We animate the container from 0 to -50% (since we duplicated the array)
   return (
     <section className="py-20 md:py-12 bg-[#FFFFFF] overflow-hidden font-sans">
+      {/* 1. CSS KEYFRAMES INLINE (The core fix) */}
+      <style jsx>{`
+        @keyframes scroll {
+          from { transform: translateX(0); }
+          to { transform: translateX(-50%); }
+        }
+        .animate-marquee {
+          display: flex;
+          width: max-content;
+          animation: scroll 30s linear infinite;
+        }
+        .pause-on-hover:hover .animate-marquee {
+          animation-play-state: paused;
+        }
+      `}</style>
+
       <div className="container mx-auto px-4 sm:px-6 lg:px-12 max-w-8xl">
-        
         {/* --- HEADER --- */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-8">
           <div className="max-w-2xl">
@@ -56,23 +65,9 @@ export default function CoachesSection() {
         </div>
 
         {/* --- INFINITE AUTO-SCROLLING CAROUSEL --- */}
-        <div className="relative overflow-hidden group">
-          <motion.div 
-            className="flex gap-6 md:gap-8 w-max"
-            animate={{
-              x: [0, "-50%"], // Animates half the width (one full set of coaches)
-            }}
-            transition={{
-              x: {
-                repeat: Infinity,
-                repeatType: "loop",
-                duration: 25, // Adjust speed (higher = slower)
-                ease: "linear",
-              },
-            }}
-            // Pause on hover
-            whileHover={{ animationPlayState: "paused" }}
-          >
+        <div className="relative overflow-hidden group pause-on-hover">
+          {/* Changed motion.div to standard div with custom class */}
+          <div className="animate-marquee flex gap-6 md:gap-8">
             {duplicatedCoaches.map((coach, index) => (
               <div
                 key={`${coach.id}-${index}`}
@@ -95,6 +90,7 @@ export default function CoachesSection() {
                         src={coach.image} 
                         alt={coach.name} 
                         fill 
+                        sizes="380px"
                         className="object-cover group-hover:scale-105 transition-transform duration-700" 
                        />
                        <div className="absolute inset-0 bg-gradient-to-t from-slate-900/40 via-transparent to-transparent opacity-60" />
@@ -123,9 +119,8 @@ export default function CoachesSection() {
                 <div className={`absolute inset-0 translate-x-3 translate-y-6 rounded-[2.5rem] ${coach.bg} opacity-5 -z-10`} />
               </div>
             ))}
-          </motion.div>
-          
           </div>
+        </div>
 
         {/* --- Navigation Hint --- */}
         <div className="mt-12 flex items-center justify-center gap-4 text-slate-300">
