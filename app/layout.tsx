@@ -6,8 +6,15 @@ import { Analytics } from "@vercel/analytics/next"
 import { Suspense } from "react"
 import Header from "@/components/header"
 import { Footer } from "@/components/footer"
+
+// Providers
 import { DemoProvider } from "@/context/DemoContext"
+import { JoinProvider } from "@/src/context/JoinContext" // Added JoinProvider
+
+// Modals
 import BookDemoModal from "@/components/BookDemoModal"
+import JoinNowModal from "@/components/joinnow" // Added JoinNowModal
+
 import "./globals.css"
 
 export const metadata: Metadata = {
@@ -76,15 +83,20 @@ export default function RootLayout({
       </head>
 
       <body className={`font-sans ${GeistSans.variable} ${GeistMono.variable} antialiased`}>
-        <DemoProvider>
-          <Header />
-          <Suspense fallback={null}>
-            <main>{children}</main>
-          </Suspense>
-          <Footer />
-          <Analytics />
-          <BookDemoModal />
-        </DemoProvider>
+        <JoinProvider> {/* Added JoinProvider wrap */}
+          <DemoProvider>
+            <Header />
+            <Suspense fallback={null}>
+              <main>{children}</main>
+            </Suspense>
+            <Footer />
+            <Analytics />
+            
+            {/* Global Modals */}
+            <BookDemoModal />
+            <JoinNowModal /> {/* Added JoinNowModal component */}
+          </DemoProvider>
+        </JoinProvider>
       </body>
     </html>
   )

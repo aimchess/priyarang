@@ -160,7 +160,7 @@ export function Footer() {
                     <FileText size={20} />
                  </div>
                  <div>
-                    <p className="text-xs font-black uppercase tracking-widest text-[#F59E0B]">Academy Guide</p>
+                    <p className="text-xs font-black uppercase tracking-widest text-[#F59E0B]">Academy Brochure</p>
                     <p className="text-[10px] font-bold opacity-80 mt-0.5">Download our program details.</p>
                  </div>
               </div>

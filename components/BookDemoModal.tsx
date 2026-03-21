@@ -14,7 +14,8 @@ export default function BookDemoModal() {
     phone: "",
     age: "",
     experience: "beginner",
-    preferredTiming: "", // New field
+    preferredTiming: "",
+    question: "", // New field
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<"success" | "error" | "age_error" | null>(null);
@@ -24,7 +25,6 @@ export default function BookDemoModal() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     
-    // Age Validation Logic
     const ageValue = parseInt(formData.age);
     if (ageValue < 4 || ageValue > 16) {
       setSubmitStatus("age_error");
@@ -34,15 +34,17 @@ export default function BookDemoModal() {
     setIsSubmitting(true);
     setSubmitStatus(null);
 
+    // Updated WhatsApp message with Question
     const whatsappMessage = `*New Demo Booking - Priyarang Chess Academy*%0A` +
       `-------------------------------------------%0A` +
       `*Student Name:* ${formData.studentName}%0A` +
       `*Parent Name:* ${formData.parentName}%0A` +
       `*Age:* ${formData.age}%0A` +
       `*Level:* ${formData.experience}%0A` +
-      `*Timing:* ${formData.preferredTiming}%0A` + // Added to WhatsApp
+      `*Timing:* ${formData.preferredTiming}%0A` +
       `*Phone:* ${formData.phone}%0A` +
       `*Email:* ${formData.email}%0A` +
+      `*Question/Notes:* ${formData.question || "None"}%0A` + // Added here
       `-------------------------------------------`;
 
     const whatsappUrl = `https://wa.me/+919900514272?text=${whatsappMessage}`;
@@ -61,7 +63,16 @@ export default function BookDemoModal() {
       setTimeout(() => {
         closeDemoModal();
         setSubmitStatus(null);
-        setFormData({ studentName: "", parentName: "", email: "", phone: "", age: "", experience: "beginner", preferredTiming: "" });
+        setFormData({ 
+          studentName: "", 
+          parentName: "", 
+          email: "", 
+          phone: "", 
+          age: "", 
+          experience: "beginner", 
+          preferredTiming: "",
+          question: "" // Reset field
+        });
       }, 2000);
     } catch (err) {
       setSubmitStatus("error");
@@ -95,11 +106,7 @@ export default function BookDemoModal() {
               <p className="text-slate-500 text-xs md:text-sm font-bold">Start your child's Grandmaster journey today.</p>
             </div>
             
-            <button 
-              onClick={closeDemoModal} 
-              className="w-10 h-10 md:w-12 md:h-12 rounded-xl md:rounded-2xl bg-white border border-slate-200 flex items-center justify-center hover:bg-[#F59E0B] hover:text-white hover:border-[#F59E0B] transition-all shadow-sm group shrink-0"
-              aria-label="Close modal"
-            >
+            <button onClick={closeDemoModal} className="w-10 h-10 md:w-12 md:h-12 rounded-xl md:rounded-2xl bg-white border border-slate-200 flex items-center justify-center hover:bg-[#F59E0B] hover:text-white hover:border-[#F59E0B] transition-all shadow-sm group shrink-0">
               <X className="w-5 h-5 md:w-6 md:h-6 group-hover:rotate-90 transition-transform duration-300" />
             </button>
           </div>
@@ -109,7 +116,7 @@ export default function BookDemoModal() {
         <div className="p-6 md:p-10 overflow-y-auto no-scrollbar bg-white">
           <form onSubmit={handleSubmit} className="space-y-5 md:space-y-6">
             
-            {/* Name Row */}
+            {/* Names */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-5">
               <div className="space-y-1.5">
                  <label className="text-[9px] md:text-[10px] font-black uppercase tracking-widest text-slate-400 pl-1">Student Name</label>
@@ -131,7 +138,7 @@ export default function BookDemoModal() {
               </div>
             </div>
 
-            {/* Contact Detail Row */}
+            {/* Contact */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-5">
               <div className="space-y-1.5">
                  <label className="text-[9px] md:text-[10px] font-black uppercase tracking-widest text-slate-400 pl-1">Email Address</label>
@@ -155,7 +162,7 @@ export default function BookDemoModal() {
               </div>
             </div>
             
-            {/* Age & Timing Row */}
+            {/* Age & Timing */}
             <div className="grid grid-cols-2 gap-4 md:gap-5">
               <div className="space-y-1.5">
                 <label className="text-[9px] md:text-[10px] font-black uppercase tracking-widest text-slate-400 pl-1">Child's Age (4-16)</label>
@@ -180,7 +187,7 @@ export default function BookDemoModal() {
               </div>
             </div>
 
-            {/* Level Selection Row */}
+            {/* Level Selection */}
             <div className="space-y-1.5">
               <label className="text-[9px] md:text-[10px] font-black uppercase tracking-widest text-slate-400 pl-1">Chess Level & Rating</label>
               <div className="relative">
@@ -204,24 +211,26 @@ export default function BookDemoModal() {
               </div>
             </div>
 
+            {/* Questions or Notes Field (NEW) */}
+            <div className="space-y-1.5">
+              <label className="text-[9px] md:text-[10px] font-black uppercase tracking-widest text-slate-400 pl-1">Any specific questions or notes?</label>
+              <EditorialTextArea 
+                placeholder="Tell us about your child's chess journey or ask anything..."
+                value={formData.question}
+                onChange={(e: any) => setFormData({...formData, question: e.target.value})}
+              />
+            </div>
+
             {/* Submit Section */}
             <div className="pt-2">
               <AnimatePresence>
                 {submitStatus === "age_error" && (
-                  <motion.div 
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    className="mb-4 p-3 md:p-4 bg-red-50 text-red-700 rounded-xl md:rounded-2xl flex items-center gap-3 font-bold text-[11px] md:text-sm border border-red-100"
-                  >
+                  <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="mb-4 p-3 md:p-4 bg-red-50 text-red-700 rounded-xl md:rounded-2xl flex items-center gap-3 font-bold text-[11px] md:text-sm border border-red-100">
                     <AlertCircle className="w-5 h-5 shrink-0" /> Age must be between 4 and 16 years.
                   </motion.div>
                 )}
                 {submitStatus === "success" && (
-                  <motion.div 
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    className="mb-4 p-3 md:p-4 bg-emerald-50 text-emerald-700 rounded-xl md:rounded-2xl flex items-center gap-3 font-bold text-[11px] md:text-sm border border-emerald-100"
-                  >
+                  <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="mb-4 p-3 md:p-4 bg-emerald-50 text-emerald-700 rounded-xl md:rounded-2xl flex items-center gap-3 font-bold text-[11px] md:text-sm border border-emerald-100">
                     <CheckCircle className="w-5 h-5 shrink-0" /> Booking Success! Opening WhatsApp...
                   </motion.div>
                 )}
@@ -232,9 +241,7 @@ export default function BookDemoModal() {
                 disabled={isSubmitting}
                 className="w-full bg-[#F59E0B] text-white font-[1000] uppercase italic py-4 md:py-6 rounded-xl md:rounded-[2rem] transition-all shadow-xl shadow-orange-900/20 hover:bg-[#2563EB] hover:scale-[1.01] active:scale-95 disabled:opacity-50 flex items-center justify-center gap-3 md:gap-4 text-xs md:text-base"
               >
-                {isSubmitting ? (
-                  <Loader2 className="w-5 h-5 md:w-6 md:h-6 animate-spin" />
-                ) : (
+                {isSubmitting ? <Loader2 className="w-5 h-5 md:w-6 md:h-6 animate-spin" /> : (
                   <>
                     Confirm & Message Academy
                     <ArrowRight className="w-5 h-5 md:w-6 md:h-6" />
@@ -243,7 +250,6 @@ export default function BookDemoModal() {
               </button>
             </div>
             
-            {/* Footer Trust Badge */}
             <div className="flex items-center justify-center gap-2 md:gap-3 pt-1">
                 <ShieldCheck className="w-3.5 h-3.5 md:w-4 md:h-4 text-[#F59E0B]" />
                 <p className="text-[8px] md:text-[10px] font-black uppercase text-slate-400 tracking-widest text-center">
@@ -257,10 +263,19 @@ export default function BookDemoModal() {
   );
 }
 
-// Reusable editorial input style
+// Input Component
 const EditorialInput = (props: React.InputHTMLAttributes<HTMLInputElement>) => (
   <input 
     {...props}
     className="w-full px-4 md:px-6 py-3.5 md:py-4 bg-slate-50 border border-slate-200 rounded-xl md:rounded-2xl font-bold text-xs md:text-sm outline-none focus:ring-2 focus:ring-[#2563EB]/20 focus:bg-white focus:border-[#2563EB] transition-all placeholder:text-slate-300 text-slate-700"
+  />
+);
+
+// New TextArea Component
+const EditorialTextArea = (props: React.TextareaHTMLAttributes<HTMLTextAreaElement>) => (
+  <textarea 
+    {...props}
+    rows={2}
+    className="w-full px-4 md:px-6 py-3.5 md:py-4 bg-slate-50 border border-slate-200 rounded-xl md:rounded-2xl font-bold text-xs md:text-sm outline-none focus:ring-2 focus:ring-[#2563EB]/20 focus:bg-white focus:border-[#2563EB] transition-all placeholder:text-slate-300 text-slate-700 resize-none"
   />
 );

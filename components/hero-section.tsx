@@ -3,17 +3,17 @@
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { Star, ShieldCheck, Users, Globe, Sparkles, Zap } from "lucide-react";
-import { useDemoModal } from "@/context/DemoContext";
+import { Star, ShieldCheck, Users, Globe, Sparkles, Zap, ArrowRight } from "lucide-react";
+import { useJoinModal } from "@/src/context/JoinContext"; // Switched to JoinContext
 
 const students = ["/yassar.png", "/manasa.png", "/nilanjana.png", "/ankita.png"];
 
-const Counter = ({ end, duration = 2 }) => {
+const Counter = ({ end, duration = 2 }: { end: string; duration?: number }) => {
   const [count, setCount] = useState(0);
   useEffect(() => {
-    let startTime = null;
+    let startTime: number | null = null;
     const endValue = parseInt(end);
-    const step = (timestamp) => {
+    const step = (timestamp: number) => {
       if (!startTime) startTime = timestamp;
       const progress = Math.min((timestamp - startTime) / (duration * 1000), 1);
       setCount(Math.floor(progress * endValue));
@@ -25,7 +25,7 @@ const Counter = ({ end, duration = 2 }) => {
 };
 
 export default function HeroSection() {
-  const { openDemoModal } = useDemoModal();
+  const { openJoinModal } = useJoinModal(); // Using Join Modal hook
 
   return (
     <section className="relative min-h-screen bg-[#F8FBFF] flex items-center pt-29 md:pt-40 pb-12 md:pb-20 overflow-hidden font-sans">
@@ -49,7 +49,6 @@ export default function HeroSection() {
             <motion.div 
               animate={{ y: [0, -8, 0] }}
               transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-              /* Mobile: w-32 h-32 (Compact) | Desktop: Full square */
               className="relative z-10 p-1.5 md:p-4 bg-white rounded-[1.2rem] md:rounded-[3rem] border-b-[3px] md:border-b-[12px] border-r-[1.5px] md:border-r-[6px] border-slate-200 w-65 h-65 md:w-full md:h-auto md:aspect-square"
             >
               <div className="rounded-[1rem] md:rounded-[2.5rem] relative w-full h-full overflow-hidden">
@@ -62,7 +61,6 @@ export default function HeroSection() {
                 />
               </div>
               
-              {/* Branding Tag - Very small on mobile */}
               <div className="absolute -top-1.5 -right-7 md:-top-6 md:-right-4 flex flex-col items-end z-20 scale-[0.65] md:scale-100 origin-bottom-right">
                 <div className="bg-white px-3 py-1.5 md:px-5 md:py-3 rounded-xl md:rounded-2xl shadow-xl border-2 border-blue-50">
                   <div className="flex items-center gap-1">
@@ -99,12 +97,11 @@ export default function HeroSection() {
 
             <div className="flex flex-col sm:flex-row gap-4 md:gap-6 items-center lg:items-start">
               <button 
-                onClick={openDemoModal}
-                /* Mobile: Reduced padding and font size */
+                onClick={openJoinModal} // Opens Enrollment Modal
                 className="w-full sm:w-auto flex items-center justify-center gap-2.5 bg-[#2563EB] text-white px-6 py-3.5 md:px-10 md:py-5 rounded-xl md:rounded-2xl font-black text-sm md:text-xl uppercase tracking-wider shadow-[0_5px_0_#1E40AF] md:shadow-[0_8px_0_#1E40AF] active:translate-y-[3px] active:shadow-none transition-all"
               >
-                Book Free Demo
-                <Sparkles size={16} className="md:w-5 md:h-5" />
+                Join Now
+                <ArrowRight size={16} className="md:w-5 md:h-5" />
               </button>
 
               <div className="flex items-center gap-2.5">

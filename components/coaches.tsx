@@ -2,7 +2,6 @@
 
 import React from "react";
 import Image from "next/image";
-import { motion } from "framer-motion";
 import { Award, Zap, ChevronLeft, ChevronRight, Quote } from "lucide-react";
 
 const coaches = [
@@ -16,27 +15,9 @@ const coaches = [
   { id: 8, name: "Thejus Om", role: "Trainer", specialty: "Basic Level", isFideRated: false, image: "/thejus.jpeg", accent: "border-[#2563EB]", bg: "bg-[#2563EB]" },
 ];
 
-const duplicatedCoaches = [...coaches, ...coaches];
-
 export default function CoachesSection() {
   return (
     <section className="py-20 md:py-12 bg-[#FFFFFF] overflow-hidden font-sans">
-      {/* 1. CSS KEYFRAMES INLINE (The core fix) */}
-      <style jsx>{`
-        @keyframes scroll {
-          from { transform: translateX(0); }
-          to { transform: translateX(-50%); }
-        }
-        .animate-marquee {
-          display: flex;
-          width: max-content;
-          animation: scroll 30s linear infinite;
-        }
-        .pause-on-hover:hover .animate-marquee {
-          animation-play-state: paused;
-        }
-      `}</style>
-
       <div className="container mx-auto px-4 sm:px-6 lg:px-12 max-w-8xl">
         {/* --- HEADER --- */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-8">
@@ -64,14 +45,19 @@ export default function CoachesSection() {
           </div>
         </div>
 
-        {/* --- INFINITE AUTO-SCROLLING CAROUSEL --- */}
-        <div className="relative overflow-hidden group pause-on-hover">
-          {/* Changed motion.div to standard div with custom class */}
-          <div className="animate-marquee flex gap-6 md:gap-8">
-            {duplicatedCoaches.map((coach, index) => (
+        {/* --- MANUAL SCROLLING CAROUSEL --- */}
+        <div className="relative">
+          {/* 
+            - overflow-x-auto: Enables scrolling
+            - scrollbar-hide: (Optional) Hides scrollbar (requires tailwind-scrollbar-hide plugin)
+            - snap-x: Enables snapping behavior
+            - flex: Standard layout
+          */}
+          <div className="flex overflow-x-auto gap-6 md:gap-8 pb-10 scroll-smooth snap-x snap-mandatory no-scrollbar">
+            {coaches.map((coach) => (
               <div
-                key={`${coach.id}-${index}`}
-                className="w-[300px] md:w-[380px] group relative py-4 flex-shrink-0"
+                key={coach.id}
+                className="w-[280px] md:w-[380px] flex-shrink-0 snap-center relative py-4"
               >
                 {/* Main Card */}
                 <div className={`relative bg-white rounded-[2.5rem] p-4 border-2 ${coach.accent} border-b-[10px] transition-all duration-300`}>
@@ -90,8 +76,8 @@ export default function CoachesSection() {
                         src={coach.image} 
                         alt={coach.name} 
                         fill 
-                        sizes="380px"
-                        className="object-cover group-hover:scale-105 transition-transform duration-700" 
+                        sizes="(max-width: 768px) 280px, 380px"
+                        className="object-cover hover:scale-105 transition-transform duration-700" 
                        />
                        <div className="absolute inset-0 bg-gradient-to-t from-slate-900/40 via-transparent to-transparent opacity-60" />
                     </div>
@@ -125,7 +111,7 @@ export default function CoachesSection() {
         {/* --- Navigation Hint --- */}
         <div className="mt-12 flex items-center justify-center gap-4 text-slate-300">
             <ChevronLeft size={20} className="animate-pulse" />
-            <span className="text-[10px] font-black uppercase tracking-[0.4em]">Hover to pause & inspect</span>
+            <span className="text-[10px] font-black uppercase tracking-[0.4em]">Scroll to explore more</span>
             <ChevronRight size={20} className="animate-pulse" />
         </div>
       </div>
