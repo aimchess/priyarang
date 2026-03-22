@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { X, CheckCircle, Loader2, ShieldCheck, ArrowRight, AlertCircle } from "lucide-react";
+import { X, CheckCircle, Loader2, ShieldCheck, ArrowRight, AlertCircle, ChevronDown } from "lucide-react";
 import { useDemoModal } from "@/context/DemoContext";
 import { motion, AnimatePresence } from "framer-motion";
 
@@ -15,7 +15,7 @@ export default function BookDemoModal() {
     age: "",
     experience: "beginner",
     preferredTiming: "",
-    question: "", // New field
+    referralSource: "", 
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<"success" | "error" | "age_error" | null>(null);
@@ -34,7 +34,7 @@ export default function BookDemoModal() {
     setIsSubmitting(true);
     setSubmitStatus(null);
 
-    // Updated WhatsApp message with Question
+    // Updated WhatsApp message (removed question field)
     const whatsappMessage = `*New Demo Booking - Priyarang Chess Academy*%0A` +
       `-------------------------------------------%0A` +
       `*Student Name:* ${formData.studentName}%0A` +
@@ -44,7 +44,7 @@ export default function BookDemoModal() {
       `*Timing:* ${formData.preferredTiming}%0A` +
       `*Phone:* ${formData.phone}%0A` +
       `*Email:* ${formData.email}%0A` +
-      `*Question/Notes:* ${formData.question || "None"}%0A` + // Added here
+      `*Heard From:* ${formData.referralSource || "Not Specified"}%0A` +
       `-------------------------------------------`;
 
     const whatsappUrl = `https://wa.me/+919900514272?text=${whatsappMessage}`;
@@ -71,7 +71,7 @@ export default function BookDemoModal() {
           age: "", 
           experience: "beginner", 
           preferredTiming: "",
-          question: "" // Reset field
+          referralSource: "" 
         });
       }, 2000);
     } catch (err) {
@@ -116,7 +116,6 @@ export default function BookDemoModal() {
         <div className="p-6 md:p-10 overflow-y-auto no-scrollbar bg-white">
           <form onSubmit={handleSubmit} className="space-y-5 md:space-y-6">
             
-            {/* Names */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-5">
               <div className="space-y-1.5">
                  <label className="text-[9px] md:text-[10px] font-black uppercase tracking-widest text-slate-400 pl-1">Student Name</label>
@@ -138,7 +137,6 @@ export default function BookDemoModal() {
               </div>
             </div>
 
-            {/* Contact */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-5">
               <div className="space-y-1.5">
                  <label className="text-[9px] md:text-[10px] font-black uppercase tracking-widest text-slate-400 pl-1">Email Address</label>
@@ -162,7 +160,6 @@ export default function BookDemoModal() {
               </div>
             </div>
             
-            {/* Age & Timing */}
             <div className="grid grid-cols-2 gap-4 md:gap-5">
               <div className="space-y-1.5">
                 <label className="text-[9px] md:text-[10px] font-black uppercase tracking-widest text-slate-400 pl-1">Child's Age (4-16)</label>
@@ -187,7 +184,6 @@ export default function BookDemoModal() {
               </div>
             </div>
 
-            {/* Level Selection */}
             <div className="space-y-1.5">
               <label className="text-[9px] md:text-[10px] font-black uppercase tracking-widest text-slate-400 pl-1">Chess Level & Rating</label>
               <div className="relative">
@@ -206,22 +202,34 @@ export default function BookDemoModal() {
                   <option value="master">Master (Above 2200)</option>
                 </select>
                 <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none opacity-40">
-                  <ArrowRight className="w-4 h-4 rotate-90" />
+                  <ChevronDown className="w-4 h-4" />
                 </div>
               </div>
             </div>
 
-            {/* Questions or Notes Field (NEW) */}
             <div className="space-y-1.5">
-              <label className="text-[9px] md:text-[10px] font-black uppercase tracking-widest text-slate-400 pl-1">Any specific questions or notes?</label>
-              <EditorialTextArea 
-                placeholder="Tell us about your child's chess journey or ask anything..."
-                value={formData.question}
-                onChange={(e: any) => setFormData({...formData, question: e.target.value})}
-              />
+              <label className="text-[9px] md:text-[10px] font-black uppercase tracking-widest text-slate-400 pl-1">How did you hear about us?</label>
+              <div className="relative">
+                <select 
+                  required
+                  className="w-full px-4 md:px-6 py-3.5 md:py-4 bg-slate-50 border border-slate-200 rounded-xl md:rounded-2xl font-bold text-xs md:text-sm outline-none focus:ring-2 focus:ring-[#2563EB]/20 focus:bg-white focus:border-[#2563EB] transition-all appearance-none cursor-pointer text-slate-700"
+                  value={formData.referralSource}
+                  onChange={(e) => setFormData({...formData, referralSource: e.target.value})}
+                >
+                  <option value="" disabled>--Select the Field--</option>
+                  <option value="Reference">Reference</option>
+                  <option value="Instagram">Instagram</option>
+                  <option value="Facebook">Facebook</option>
+                  <option value="Google / Website">Google / Website</option>
+                  <option value="Academy Center">Academy Center</option>
+                  <option value="Other">Other</option>
+                </select>
+                <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none opacity-40">
+                  <ChevronDown className="w-4 h-4" />
+                </div>
+              </div>
             </div>
 
-            {/* Submit Section */}
             <div className="pt-2">
               <AnimatePresence>
                 {submitStatus === "age_error" && (
@@ -263,19 +271,9 @@ export default function BookDemoModal() {
   );
 }
 
-// Input Component
 const EditorialInput = (props: React.InputHTMLAttributes<HTMLInputElement>) => (
   <input 
     {...props}
     className="w-full px-4 md:px-6 py-3.5 md:py-4 bg-slate-50 border border-slate-200 rounded-xl md:rounded-2xl font-bold text-xs md:text-sm outline-none focus:ring-2 focus:ring-[#2563EB]/20 focus:bg-white focus:border-[#2563EB] transition-all placeholder:text-slate-300 text-slate-700"
-  />
-);
-
-// New TextArea Component
-const EditorialTextArea = (props: React.TextareaHTMLAttributes<HTMLTextAreaElement>) => (
-  <textarea 
-    {...props}
-    rows={2}
-    className="w-full px-4 md:px-6 py-3.5 md:py-4 bg-slate-50 border border-slate-200 rounded-xl md:rounded-2xl font-bold text-xs md:text-sm outline-none focus:ring-2 focus:ring-[#2563EB]/20 focus:bg-white focus:border-[#2563EB] transition-all placeholder:text-slate-300 text-slate-700 resize-none"
   />
 );

@@ -16,64 +16,52 @@ import { motion, AnimatePresence } from "framer-motion";
 const faqData = [
   {
     question: "Why online chess is better for kids?",
-    answer: "Online chess offers instant game analysis, access to global tournaments from home, and interactive tools like digital puzzle races that keep kids engaged far longer than traditional boards.",
+    answer: "Online chess offers instant game analysis, faster understanding of concepts, access to global tournaments from home, and interactive tools like digital puzzle races that keep kids engaged far longer than traditional boards.",
+  },
+  {
+    question: "Will my child receive special attention in a group class?",
+    answer: "We ensure every child gets a chance to answer questions and solve each puzzle through simultaneous practice activities or personal chat responses.",
+  },
+  {
+    question: "How do you assess my child’s chess level at enrollment?",
+    answer: "We conduct an assessment or demo class for every new student and recommend the most suitable level for your child.",
   },
   {
     question: "What is the right age to start?",
-    answer: "At PriyaRang, we find 5 to 7 years old is the perfect 'golden age'. This is when children develop the cognitive ability to understand patterns while being young enough to build lifelong focus.",
+    answer: "At PriyaRang, we find 5 to 8 is the perfect 'golden age'. At this stage, children develop the cognitive ability to understand patterns while being young enough to build strong, lifelong focus.",
   },
   {
-    question: "My child solves puzzles but doesn't apply them in games?",
-    answer: "Regular daily practice and playing games helps connect puzzles with real game situations. Our sessions focus on bridges between theory and practice.",
-  },
-  {
-    question: "Can students play games under the coach’s guidance?",
-    answer: "Yes. Guided practice games and analysis sessions help students learn how to apply concepts during real games.",
-  },
-  {
-    question: "My child plays too fast (blitzing moves). What should be done?",
-    answer: "We teach the habit of asking two vital questions before every move: 'What is my opponent threatening?' and 'What are my options?'",
+    question: "How can we enroll our child at PriyaRang Chess Academy?",
+    answer: "To enroll your child at PriyaRang Chess Academy, simply get in touch with us. The process is straightforward, and our team will guide you every step of the way.",
   },
   // Hidden questions (will show in popup)
   {
     question: "Why PriyaRang Chess Academy?",
-    answer: "We don't just teach moves; we follow a world-class curriculum with FIDE-rated masters, weekly internal leagues, and a fun-based approach.",
+    answer: "We don’t just teach moves; we follow the world-class SkillMate™ curriculum with FIDE-rated masters, weekly internal leagues, and a fun, activity-based, and skill-development-focused approach.",
   },
   {
-    question: "My child follows a fixed strategy and struggles to adapt. Why?",
-    answer: "Encourage the child to evaluate the position after every move and consider alternative plans, instead of sticking to one idea.",
+    question: "How many sessions does an absolute beginner need to start playing proper chess?",
+    answer: "It typically takes around 24 sessions to gain a strong understanding of basic chess principles and fundamental strategies.",
   },
   {
-    question: "My child does not think about multiple options. What helps?",
-    answer: "Our SkillMate curriculum trains students to identify multiple candidate moves through multiple-option puzzles and guided thinking exercises.",
+    question: "What is the recommended frequency and schedule for chess classes?",
+    answer: "We recommend two sessions per week for optimal learning. Each session lasts 40 minutes for 1:1 classes and 1 hour for group classes with more than two students. For 1:1 classes, timings and schedules are flexible.",
   },
   {
-    question: "My child keeps thinking after solving a puzzle until checkmate. Is that okay?",
-    answer: "A puzzle is solved once the main winning idea is found. They do not need to calculate until checkmate unless the puzzle specifically requires it.",
-  },
-  {
-    question: "My child makes illegal moves in offline tournaments. Help?",
-    answer: "More practice with a physical board and tournament-style games improves board awareness. We recommend 3D board practice at home.",
-  },
-  {
-    question: "My child is losing interest in chess. What should be done?",
-    answer: "Encourage participation in online and offline tournaments to bring motivation and excitement. Competition often reignites the spark.",
-  },
-  {
-    question: "My child's online rating has not improved for a long time.",
-    answer: "Playing offline tournaments and stronger opponents often helps break rating stagnation. Ratings are just numbers; focus on skill growth.",
-  },
-  {
-    question: "My child brings the queen out too early. What should be done?",
-    answer: "Focus on opening principles: develop minor pieces first, control the center, and keep the queen safe until the mid-game.",
+    question: "Will students receive a certificate after completing the course?",
+    answer: "Yes, we provide PriyaRang certified certificates upon course completion.",
   },
   {
     question: "What happens if my child misses a class?",
     answer: "If the absence is informed in advance, a video recording of the class will be shared so the student can catch up easily.",
   },
   {
-    question: "My child forgets concepts. How will it be reinforced?",
-    answer: "Our SkillMate curriculum has built-in revision. Important concepts are revisited in higher levels with more challenging puzzles.",
+    question: "What is the fee structure at PriyaRang Chess Academy?",
+    answer: "The fee varies depending on whether you choose group classes, 1:1 sessions, and the number of sessions you book. Please contact us for detailed information.",
+  },
+  {
+    question: "How can we make the fee payment to PriyaRang Chess Academy?",
+    answer: "You can make the payment through our website's payment portal, or simply contact us for assistance.",
   },
   {
     question: "Are training materials provided?",

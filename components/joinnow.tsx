@@ -1,8 +1,8 @@
 "use client";
 
 import React, { useState } from "react";
-import { X, CheckCircle, Loader2, ShieldCheck, ArrowRight, AlertCircle, Calendar } from "lucide-react";
-import { useJoinModal } from "@/src/context/JoinContext";// Assuming you create a similar context
+import { X, CheckCircle, Loader2, ShieldCheck, ArrowRight, AlertCircle, Calendar, ChevronDown } from "lucide-react";
+import { useJoinModal } from "@/src/context/JoinContext";
 import { motion, AnimatePresence } from "framer-motion";
 
 export default function JoinNowModal() {
@@ -14,8 +14,8 @@ export default function JoinNowModal() {
     phone: "",
     age: "",
     experience: "beginner",
-    preferredTiming: "", // Highlighting this field
-    questions: "",
+    preferredTiming: "",
+    referralSource: "", // Replaced questions with referralSource
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<"success" | "error" | "age_error" | null>(null);
@@ -42,13 +42,12 @@ export default function JoinNowModal() {
       `*Current Level:* ${formData.experience}%0A` +
       `*CLASS TIMING:* ${formData.preferredTiming}%0A` + 
       `*Contact:* ${formData.phone}%0A` +
-      `*Questions:* ${formData.questions || "None"}%0A` +
+      `*Heard From:* ${formData.referralSource || "Not Specified"}%0A` +
       `-------------------------------------------`;
 
     const whatsappUrl = `https://wa.me/+919900514272?text=${whatsappMessage}`;
 
     try {
-      // Replace with your Join-specific logic or the same sheet
       await fetch("YOUR_GOOGLE_SCRIPT_URL", {
         method: "POST",
         mode: "no-cors",
@@ -62,7 +61,16 @@ export default function JoinNowModal() {
       setTimeout(() => {
         closeJoinModal();
         setSubmitStatus(null);
-        setFormData({ studentName: "", parentName: "", email: "", phone: "", age: "", experience: "beginner", preferredTiming: "", questions: "" });
+        setFormData({ 
+            studentName: "", 
+            parentName: "", 
+            email: "", 
+            phone: "", 
+            age: "", 
+            experience: "beginner", 
+            preferredTiming: "", 
+            referralSource: "" 
+        });
       }, 2000);
     } catch (err) {
       setSubmitStatus("error");
@@ -125,7 +133,7 @@ export default function JoinNowModal() {
               </div>
             </div>
 
-            {/* PREFERRED TIMING - Made more prominent */}
+            {/* PREFERRED TIMING */}
             <div className="space-y-1.5 p-4 bg-blue-50 rounded-2xl border border-blue-100">
               <label className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-blue-600">
                 <Calendar size={12} /> Preferred Class Timing
@@ -140,33 +148,50 @@ export default function JoinNowModal() {
               <p className="text-[9px] text-blue-400 font-bold italic">*We will try to match your preference based on slot availability.</p>
             </div>
 
-            <div className="space-y-1.5">
-              <label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Current Chess Level</label>
-              <select 
-                className="w-full px-5 py-4 bg-slate-50 border border-slate-200 rounded-2xl font-bold text-sm outline-none focus:ring-2 focus:ring-blue-500/20 focus:bg-white focus:border-blue-500 transition-all text-slate-700 appearance-none cursor-pointer"
-                value={formData.experience}
-                onChange={(e) => setFormData({...formData, experience: e.target.value})}
-              >
-                <option value="basic">Basic (0 - 500)</option>
-                  <option value="beginner">Beginner (500 - 700)</option>
-                  <option value="novice">Novice (700 - 1000)</option>
-                  <option value="transitional">Transitional (1000 - 1300)</option>
-                  <option value="intermediate">Intermediate (1300 - 1600)</option>
-                  <option value="advanced">Advanced (1600 - 1900)</option>
-                  <option value="expert">Expert (1900 - 2200)</option>
-                  <option value="master">Master (Above 2200)</option>
-              </select>
-            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+               {/* Current Level */}
+              <div className="space-y-1.5">
+                <label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Current Chess Level</label>
+                <div className="relative">
+                  <select 
+                    className="w-full px-5 py-4 bg-slate-50 border border-slate-200 rounded-2xl font-bold text-sm outline-none focus:ring-2 focus:ring-blue-500/20 focus:bg-white focus:border-blue-500 transition-all text-slate-700 appearance-none cursor-pointer"
+                    value={formData.experience}
+                    onChange={(e) => setFormData({...formData, experience: e.target.value})}
+                  >
+                    <option value="basic">Basic (0 - 500)</option>
+                    <option value="beginner">Beginner (500 - 700)</option>
+                    <option value="novice">Novice (700 - 1000)</option>
+                    <option value="transitional">Transitional (1000 - 1300)</option>
+                    <option value="intermediate">Intermediate (1300 - 1600)</option>
+                    <option value="advanced">Advanced (1600 - 1900)</option>
+                    <option value="expert">Expert (1900 - 2200)</option>
+                    <option value="master">Master (Above 2200)</option>
+                  </select>
+                  <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none" />
+                </div>
+              </div>
 
-            <div className="space-y-1.5">
-              <label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Specific Questions?</label>
-              <textarea 
-                className="w-full px-5 py-4 bg-slate-50 border border-slate-200 rounded-2xl font-bold text-sm outline-none focus:ring-2 focus:ring-blue-500/20 focus:bg-white focus:border-blue-500 transition-all resize-none"
-                rows={2}
-                placeholder="Any specific goals or questions..."
-                value={formData.questions}
-                onChange={(e) => setFormData({...formData, questions: e.target.value})}
-              />
+              {/* Referral Source Dropdown (NEW) */}
+              <div className="space-y-1.5">
+                <label className="text-[10px] font-black uppercase tracking-widest text-slate-400">How did you hear about us?</label>
+                <div className="relative">
+                  <select 
+                    required
+                    className="w-full px-5 py-4 bg-slate-50 border border-slate-200 rounded-2xl font-bold text-sm outline-none focus:ring-2 focus:ring-blue-500/20 focus:bg-white focus:border-blue-500 transition-all text-slate-700 appearance-none cursor-pointer"
+                    value={formData.referralSource}
+                    onChange={(e) => setFormData({...formData, referralSource: e.target.value})}
+                  >
+                    <option value="" disabled>--Select--</option>
+                    <option value="Reference">Reference</option>
+                    <option value="Instagram">Instagram</option>
+                    <option value="Facebook">Facebook</option>
+                    <option value="Google / Website">Google / Website</option>
+                    <option value="Academy Center">Academy Center</option>
+                    <option value="Other">Other</option>
+                  </select>
+                  <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none" />
+                </div>
+              </div>
             </div>
 
             <div className="pt-2">

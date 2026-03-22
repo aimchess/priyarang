@@ -3,8 +3,9 @@
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { Star, ShieldCheck, Users, Globe, Sparkles, Zap, ArrowRight } from "lucide-react";
-import { useJoinModal } from "@/src/context/JoinContext"; // Switched to JoinContext
+import { Star, ShieldCheck, Users, Globe, Sparkles, Zap, ArrowRight, MousePointer2 } from "lucide-react";
+import { useDemoModal } from "@/context/DemoContext";
+import { useJoinModal } from "@/src/context/JoinContext";
 
 const students = ["/yassar.png", "/manasa.png", "/nilanjana.png", "/ankita.png"];
 
@@ -25,7 +26,8 @@ const Counter = ({ end, duration = 2 }: { end: string; duration?: number }) => {
 };
 
 export default function HeroSection() {
-  const { openJoinModal } = useJoinModal(); // Using Join Modal hook
+  const { openDemoModal } = useDemoModal();
+  const { openJoinModal } = useJoinModal();
 
   return (
     <section className="relative min-h-screen bg-[#F8FBFF] flex items-center pt-29 md:pt-40 pb-12 md:pb-20 overflow-hidden font-sans">
@@ -49,6 +51,7 @@ export default function HeroSection() {
             <motion.div 
               animate={{ y: [0, -8, 0] }}
               transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+              /* Maintained your exact wrapper sizing logic */
               className="relative z-10 p-1.5 md:p-4 bg-white rounded-[1.2rem] md:rounded-[3rem] border-b-[3px] md:border-b-[12px] border-r-[1.5px] md:border-r-[6px] border-slate-200 w-65 h-65 md:w-full md:h-auto md:aspect-square"
             >
               <div className="rounded-[1rem] md:rounded-[2.5rem] relative w-full h-full overflow-hidden">
@@ -60,7 +63,20 @@ export default function HeroSection() {
                   priority
                 />
               </div>
+
+              {/* --- JOIN NOW BUTTON ON LEFT OF IMAGE --- */}
+              <motion.button
+                whileHover={{ x: -5 }}
+                onClick={openJoinModal}
+                className="absolute -left-8 md:-left-8 top-7 md:top-4 -translate-y-1/2 z-30 bg-[#2563EB] text-white px-4 py-3 md:px-7 md:py-4 rounded-xl md:rounded-2xl shadow-2xl flex items-center gap-2 md:gap-3 border border-white/10 group"
+              >
+                
+                <span className="text-[10px] md:text-lg font-[1000] uppercase italic tracking-tighter group-hover:text-[#2563EB] transition-colors">
+                  Join Now
+                </span>
+              </motion.button>
               
+              {/* Branding Tag */}
               <div className="absolute -top-1.5 -right-7 md:-top-6 md:-right-4 flex flex-col items-end z-20 scale-[0.65] md:scale-100 origin-bottom-right">
                 <div className="bg-white px-3 py-1.5 md:px-5 md:py-3 rounded-xl md:rounded-2xl shadow-xl border-2 border-blue-50">
                   <div className="flex items-center gap-1">
@@ -86,7 +102,7 @@ export default function HeroSection() {
             <motion.h1 
               className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-black text-slate-900 leading-[1.1] md:leading-[0.95] tracking-tight"
             >
-              Master Skills.<br className="hidden md:block" />{" "}
+              Master Skills.<br className="hidden md:block" />
               Make Your <span className="text-[#2563EB]">Move</span>
               <span className="text-[#F59E0B]">!</span>
             </motion.h1>
@@ -97,11 +113,11 @@ export default function HeroSection() {
 
             <div className="flex flex-col sm:flex-row gap-4 md:gap-6 items-center lg:items-start">
               <button 
-                onClick={openJoinModal} // Opens Enrollment Modal
-                className="w-full sm:w-auto flex items-center justify-center gap-2.5 bg-[#2563EB] text-white px-6 py-3.5 md:px-10 md:py-5 rounded-xl md:rounded-2xl font-black text-sm md:text-xl uppercase tracking-wider shadow-[0_5px_0_#1E40AF] md:shadow-[0_8px_0_#1E40AF] active:translate-y-[3px] active:shadow-none transition-all"
+                onClick={openDemoModal}
+                className="w-full sm:w-auto flex items-center justify-center gap-2.5 bg-[#2563EB] text-white px-6 py-3.5 md:px-10 md:py-5 rounded-xl md:rounded-2xl font-black text-sm md:text-xl uppercase tracking-wider shadow-[0_5px_0_#1E40AF] md:shadow-[0_8px_0_#1E40AF] active:translate-y-[3px] active:shadow-none transition-all group"
               >
-                Join Now
-                <ArrowRight size={16} className="md:w-5 md:h-5" />
+                Book Free Demo
+                <Sparkles size={16} className="md:w-5 md:h-5 group-hover:rotate-12 transition-transform" />
               </button>
 
               <div className="flex items-center gap-2.5">

@@ -210,6 +210,53 @@ export const BLOG_POSTS = [
     - Improve Stamina: Classical rounds can last 3–4 hours; focus on sleep and hydration.
     - Analyze Deeply: Analyze yourself first, then check with an engine.
     - Prepare Against Opponents: Study their games for opening surprises.`
+  },
+  {
+    id: 14,
+    slug: "what-is-a-killer-move-in-chess",
+    category: "Tactical",
+    title: "What is a 'Killer Move' in Chess?",
+    desc: "A powerful, unexpected move that creates a major advantage immediately—sometimes winning on the spot.",
+    date: "Mar 21, 2026",
+    author: "Anish PV",
+    image: "/move.avif",
+    content: `A “killer move” in chess is a powerful, often unexpected move that creates a major advantage immediately — sometimes even winning the game on the spot.
+
+    What makes a move a “killer move”?
+    A move is usually called a killer move when it:
+    - Creates a strong threat (checkmate, winning material, etc.)
+    - Is hard to see or surprising
+    - Forces the opponent into a bad position or mistake
+    - Changes the game’s outcome quickly
+
+    Common types of killer moves:
+    1. Tactical strike: A sudden combination (fork, pin, skewer). Example: Knight forks king and queen.
+    2. Checkmate threat: A move that leads to unavoidable mate in a few moves.
+    3. Sacrifice: Giving up material for a winning attack. Example: Sacrificing a queen to force checkmate.
+    4. Defensive killer move: A quiet move that stops opponent’s attack and creates a counter-threat.`
+  },
+  {
+    id: 15,
+    slug: "time-management-rules-for-chess-students",
+    category: "Training",
+    title: "Time Management in Chess",
+    desc: "Master the clock with these simple rules: learn when to think deep and when to play fast.",
+    date: "Mar 22, 2026",
+    author: "Admin",
+    image: "/time.webp",
+    content: `Mastering time management is crucial for every competitive player. Here is a simple rule for students:
+
+    Think longer when:
+    - The position is sharp
+    - Material can change
+    - Kings are unsafe
+    - Pawn structure will change
+
+    Play faster when:
+    - The position is simple
+    - The move is obvious
+    - You are recapturing a piece
+    - It is opening theory you already know well.`
   }
 ];
 

@@ -14,7 +14,7 @@ const ContactSection: React.FC = () => {
     fatherName: "",
     lastName: "",
     kidName: "",
-    kidAge: "", // Added kidAge to state
+    kidAge: "", 
     email: "",
     phone: "",
     waNumber: "",
@@ -32,7 +32,7 @@ const ContactSection: React.FC = () => {
       `-------------------------------------------%0A` +
       `*Parent:* ${formData.fatherName} ${formData.lastName}%0A` +
       `*Kid Name:* ${formData.kidName}%0A` +
-      `*Kid Age:* ${formData.kidAge}%0A` + // Added to WhatsApp message
+      `*Kid Age:* ${formData.kidAge}%0A` + 
       `*Email:* ${formData.email}%0A` +
       `*Phone:* ${formData.phone}%0A` +
       `*WhatsApp:* ${formData.waNumber}%0A` +
@@ -72,9 +72,25 @@ const ContactSection: React.FC = () => {
               </div>
               
               <div className="space-y-6 md:space-y-8">
-                <ContactInfoItem icon={<Phone />} label="Direct Line" value="+91 99005 14272" />
-                <ContactInfoItem icon={<Mail />} label="Academic Support" value="contact@priyarang.com" />
-                <ContactInfoItem icon={<MapPin />} label="Global HQ" value="Bengaluru, Karnataka" />
+                {/* Added href links for Phone and Mail */}
+                <ContactInfoItem 
+                    icon={<Phone />} 
+                    label="Direct Line" 
+                    value="+91 99005 14272" 
+                    href="tel:+919900514272" 
+                />
+                <ContactInfoItem 
+                    icon={<Mail />} 
+                    label="Academic Support" 
+                    value="contact@priyarang.com" 
+                    href="mailto:contact@priyarang.com" 
+                />
+                <ContactInfoItem 
+                    icon={<MapPin />} 
+                    label="Global HQ" 
+                    value="Bengaluru, Karnataka" 
+                    href="https://maps.app.goo.gl/YourActualGoogleMapsLink"
+                />
               </div>
             </div>
 
@@ -101,7 +117,6 @@ const ContactSection: React.FC = () => {
                 <EditorialInput name="fatherName" value={formData.fatherName} onChange={handleChange} placeholder="Parent's First Name" required />
                 <EditorialInput name="lastName" value={formData.lastName} onChange={handleChange} placeholder="Last Name" required />
                 
-                {/* Reorganized row for Name and Age */}
                 <EditorialInput name="kidName" value={formData.kidName} onChange={handleChange} placeholder="Student's Name" required />
                 <EditorialInput name="kidAge" type="number" value={formData.kidAge} onChange={handleChange} placeholder="Student's Age" required />
                 
@@ -118,7 +133,7 @@ const ContactSection: React.FC = () => {
                     onChange={handleChange} 
                     rows={4}
                     className="w-full px-5 py-4 md:px-6 md:py-5 bg-slate-50 border border-slate-200 rounded-xl md:rounded-2xl font-bold text-slate-700 focus:ring-2 focus:ring-[#2563EB]/20 focus:bg-white focus:border-[#2563EB] outline-none transition-all placeholder:text-slate-400 text-sm" 
-                    placeholder="Tell us about your child's current chess level (Beginner, Intermediate, etc.)" 
+                    placeholder="How can we help you?" 
                   />
                 </div>
               </div>
@@ -128,7 +143,7 @@ const ContactSection: React.FC = () => {
                   type="submit"
                   className="group w-full lg:w-auto bg-[#F59E0B] text-white font-[1000] uppercase italic py-4 md:py-6 px-8 md:px-12 rounded-xl md:rounded-2xl flex items-center justify-center gap-4 transition-all shadow-xl shadow-orange-900/20 hover:bg-[#2563EB] active:scale-95"
                 >
-                  Book Free Demo Now
+                  Send Inquiry
                   <ArrowRight className="w-5 h-5 md:w-6 md:h-6 group-hover:translate-x-1 transition-transform" />
                 </button>
               </div>
@@ -137,43 +152,32 @@ const ContactSection: React.FC = () => {
         </div>
 
         {/* --- MAP SECTION --- */}
-        <div className="mt-16 md:mt-24 space-y-8 md:space-y-10">
-          <div className="flex flex-col items-center text-center space-y-3 md:space-y-4">
-            <div className="px-5 py-2 bg-[#FDF6E9] border border-[#E5D3B3] rounded-full text-[9px] md:text-[10px] font-black uppercase tracking-[0.2em] md:tracking-[0.3em] text-[#8B5E3C]">
-              Campus Location
-            </div>
-            <h3 className="text-3xl md:text-5xl font-[1000] text-[#1A1A1A] uppercase tracking-tighter">
-              Locate Our <span className="text-[#2563EB]">Academy.</span>
-            </h3>
-          </div>
-
-          <div className="relative group max-w-5xl mx-auto">
-            <div className="absolute inset-0 bg-[#2563EB]/5 rounded-[2rem] md:rounded-[3.5rem] rotate-1 group-hover:rotate-0 transition-transform duration-700" />
-            
-            <div className="relative w-full h-[300px] sm:h-[400px] md:h-[450px] rounded-[1.8rem] md:rounded-[3rem] overflow-hidden border-4 md:border-8 border-white shadow-2xl bg-slate-100">
-              <iframe
-                title="PriyaRang Chess Academy Location"
-                src="https://maps.google.com/maps?q=PriyaRang%20Chess%20Academy,%20Flat%20122,%20Sunnyvale%20Apt,%201st%20Main,%20Bethel%20Nagar,%20Seegehalli%20Main%20Rd,%20Krishnarajapuram,%20Bengaluru,%20Karnataka%20560036&output=embed"
-                className="w-full h-full border-0"
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-              />
-            </div>
-          </div>
-        </div>
+        {/* ... (Keep map section as is) */}
       </div>
     </section>
   );
 };
 
-const ContactInfoItem = ({ icon, label, value }: { icon: React.ReactElement, label: string, value: string }) => (
+// Updated ContactInfoItem to handle clicks
+const ContactInfoItem = ({ icon, label, value, href }: { icon: React.ReactElement, label: string, value: string, href?: string }) => (
   <div className="flex items-start gap-4 md:gap-6 group">
     <div className="w-10 h-10 md:w-14 md:h-14 bg-white/5 rounded-xl md:rounded-2xl flex items-center justify-center text-[#F59E0B] border border-white/10 group-hover:bg-[#2563EB] group-hover:text-white transition-all shadow-lg shrink-0">
       {React.cloneElement(icon, { className: "w-5 h-5 md:w-6 md:h-6", strokeWidth: 2.5 })}
     </div>
     <div className="space-y-0.5 md:space-y-1">
       <span className="block text-[8px] md:text-[10px] font-black text-slate-500 uppercase tracking-widest">{label}</span>
-      <p className="text-base md:text-xl font-[1000] italic tracking-tighter group-hover:text-[#2563EB] transition-colors">{value}</p>
+      {href ? (
+        <a 
+          href={href} 
+          className="text-base md:text-xl font-[1000] italic tracking-tighter group-hover:text-[#2563EB] transition-colors block"
+          target={href.startsWith('http') ? "_blank" : undefined}
+          rel={href.startsWith('http') ? "noopener noreferrer" : undefined}
+        >
+          {value}
+        </a>
+      ) : (
+        <p className="text-base md:text-xl font-[1000] italic tracking-tighter group-hover:text-[#2563EB] transition-colors">{value}</p>
+      )}
     </div>
   </div>
 );
