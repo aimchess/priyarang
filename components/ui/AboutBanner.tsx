@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ChevronRight, Home, Star } from 'lucide-react';
+import { ChevronRight, Home, Sparkles, Star, Target, TrendingUp, Zap } from 'lucide-react';
 
 const CompactAboutBanner: React.FC = () => {
   // Placeholder images for the chess grid
@@ -73,6 +73,11 @@ const CompactAboutBanner: React.FC = () => {
           >
             Empowering Minds Since 2010
           </motion.p>
+          <div className="flex items-center gap-3 md:gap-4 text-[#F59E0B] opacity-40">
+  <TrendingUp className="w-3 h-3 md:w-3.5 md:h-3.5" />
+  <Target className="w-3 h-3 md:w-3.5 md:h-3.5" />
+  <TrendingUp className="w-3 h-3 md:w-3.5 md:h-3.5" />
+</div>
 
         </div>
       </div>

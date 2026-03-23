@@ -35,7 +35,7 @@ export default function BookDemoModal() {
     setSubmitStatus(null);
 
     // Updated WhatsApp message (removed question field)
-    const whatsappMessage = `*New Demo Booking - Priyarang Chess Academy*%0A` +
+    const whatsappMessage = `*Demo- PriyaRang Chess Academy*%0A` +
       `-------------------------------------------%0A` +
       `*Student Name:* ${formData.studentName}%0A` +
       `*Parent Name:* ${formData.parentName}%0A` +

@@ -13,9 +13,9 @@ import {
   Crown, 
   Compass,
   CheckCircle2,
-  // BookOpen removed as it was only used in the empty section
 } from "lucide-react";
-import Link from "next/link";
+// 1. Import the Join Modal hook
+import { useJoinModal } from "@/src/context/JoinContext";
 
 const pathwayData = [
   {
@@ -109,6 +109,9 @@ const pathwayData = [
 ];
 
 export default function GrowthPathway() {
+  // 2. Initialize the modal trigger
+  const { openJoinModal } = useJoinModal();
+
   return (
     <section className="py-12 md:py-20 bg-[#F8FBFF] overflow-hidden font-sans">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-[1400px]">
@@ -209,13 +212,14 @@ export default function GrowthPathway() {
           </p>
 
           <div className="mt-8">
-            <Link
-              href="/contact"
+            {/* 3. Replaced Link with Button and added onClick */}
+            <button
+              onClick={openJoinModal}
               className="inline-flex items-center gap-3 px-10 py-4 bg-[#f59e0b] text-white font-black text-xs md:text-sm uppercase tracking-[0.2em] rounded-2xl shadow-[0_6px_0_#b45309] hover:shadow-[0_3px_0_#b45309] hover:translate-y-[3px] active:shadow-none transition-all duration-200"
             >
               Join Now
               <ChevronRight size={18} strokeWidth={3} />
-            </Link>
+            </button>
           </div>
         </motion.div>
       </div>

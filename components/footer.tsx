@@ -31,7 +31,7 @@ const socials = [
   },
   {
     icon: FaInstagram,
-    link: "https://www.instagram.com/anishpv02?igsh=MW9tOWZvZ2xucm94cg==",
+    link: "https://www.instagram.com/priyarangchessacademy?igsh=MW9tOWZvZ2xucm94cg%3D%3D%22",
     color: "text-[#E4405F] hover:bg-[#E4405F]"
   },
   {

@@ -34,13 +34,13 @@ export default function JoinNowModal() {
     setIsSubmitting(true);
     setSubmitStatus(null);
 
-    const whatsappMessage = `*New Enrollment Application - Priyarang Chess Academy*%0A` +
+    const whatsappMessage = `*Enrollment - PriyaRang Chess Academy*%0A` +
       `-------------------------------------------%0A` +
       `*Student Name:* ${formData.studentName}%0A` +
       `*Parent Name:* ${formData.parentName}%0A` +
       `*Age:* ${formData.age}%0A` +
       `*Current Level:* ${formData.experience}%0A` +
-      `*CLASS TIMING:* ${formData.preferredTiming}%0A` + 
+      `*Class Timing:* ${formData.preferredTiming}%0A` + 
       `*Contact:* ${formData.phone}%0A` +
       `*Heard From:* ${formData.referralSource || "Not Specified"}%0A` +
       `-------------------------------------------`;

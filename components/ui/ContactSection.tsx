@@ -7,35 +7,35 @@ import {
   MapPin, 
   ArrowRight,
   ShieldCheck,
+  ChevronDown // Added for the dropdown arrow
 } from 'lucide-react';
 
 const ContactSection: React.FC = () => {
   const [formData, setFormData] = useState({
-    fatherName: "",
-    lastName: "",
+    parentName: "",
     kidName: "",
     kidAge: "", 
     email: "",
-    phone: "",
     waNumber: "",
+    referralSource: "", // New field
     comment: "",
   });
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
   const handleWhatsAppSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const message = `*New Enrollment Inquiry - PriyaRang Academy*%0A` +
+    const message = `*Enrollment - PriyaRang Chess Academy*%0A` +
       `-------------------------------------------%0A` +
-      `*Parent:* ${formData.fatherName} ${formData.lastName}%0A` +
-      `*Kid Name:* ${formData.kidName}%0A` +
-      `*Kid Age:* ${formData.kidAge}%0A` + 
+      `*Parent Name:* ${formData.parentName}%0A` +
+      `*Student Name:* ${formData.kidName}%0A` +
+      `*Student Age:* ${formData.kidAge}%0A` + 
       `*Email:* ${formData.email}%0A` +
-      `*Phone:* ${formData.phone}%0A` +
       `*WhatsApp:* ${formData.waNumber}%0A` +
+      `*Heard From:* ${formData.referralSource || "Not Specified"}%0A` + // Added here
       `*Comment:* ${formData.comment}%0A` +
       `-------------------------------------------`;
 
@@ -72,25 +72,9 @@ const ContactSection: React.FC = () => {
               </div>
               
               <div className="space-y-6 md:space-y-8">
-                {/* Added href links for Phone and Mail */}
-                <ContactInfoItem 
-                    icon={<Phone />} 
-                    label="Direct Line" 
-                    value="+91 99005 14272" 
-                    href="tel:+919900514272" 
-                />
-                <ContactInfoItem 
-                    icon={<Mail />} 
-                    label="Academic Support" 
-                    value="contact@priyarang.com" 
-                    href="mailto:contact@priyarang.com" 
-                />
-                <ContactInfoItem 
-                    icon={<MapPin />} 
-                    label="Global HQ" 
-                    value="Bengaluru, Karnataka" 
-                    href="https://maps.app.goo.gl/YourActualGoogleMapsLink"
-                />
+                <ContactInfoItem icon={<Phone />} label="Direct Line" value="+91 99005 14272" href="tel:+919900514272" />
+                <ContactInfoItem icon={<Mail />} label="Academic Support" value="contact@priyarang.com" href="mailto:contact@priyarang.com" />
+                <ContactInfoItem icon={<MapPin />} label="Global HQ" value="Bengaluru, Karnataka" href="https://maps.app.goo.gl/YourActualGoogleMapsLink" />
               </div>
             </div>
 
@@ -114,18 +98,36 @@ const ContactSection: React.FC = () => {
 
             <form onSubmit={handleWhatsAppSubmit} className="space-y-5 md:space-y-6">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6">
-                <EditorialInput name="fatherName" value={formData.fatherName} onChange={handleChange} placeholder="Parent's First Name" required />
-                <EditorialInput name="lastName" value={formData.lastName} onChange={handleChange} placeholder="Last Name" required />
+                <div className="sm:col-span-2">
+                  <EditorialInput name="parentName" value={formData.parentName} onChange={handleChange} placeholder="Parent Name" required />
+                </div>
                 
-                <EditorialInput name="kidName" value={formData.kidName} onChange={handleChange} placeholder="Student's Name" required />
-                <EditorialInput name="kidAge" type="number" value={formData.kidAge} onChange={handleChange} placeholder="Student's Age" required />
+                <EditorialInput name="kidName" value={formData.kidName} onChange={handleChange} placeholder="Student Name" required />
+                <EditorialInput name="kidAge" type="number" value={formData.kidAge} onChange={handleChange} placeholder="Student Age" required />
                 
                 <EditorialInput name="email" type="email" value={formData.email} onChange={handleChange} placeholder="Email Address" required />
-                <EditorialInput name="phone" type="tel" value={formData.phone} onChange={handleChange} placeholder="Contact Number" required />
+                <EditorialInput name="waNumber" type="tel" value={formData.waNumber} onChange={handleChange} placeholder="WhatsApp Number" required />
                 
-                <div className="sm:col-span-2">
-                  <EditorialInput name="waNumber" type="tel" value={formData.waNumber} onChange={handleChange} placeholder="WhatsApp Number (With Country Code)" required />
+                {/* NEW FIELD: How did you hear about us */}
+                <div className="sm:col-span-2 relative">
+                  <select 
+                    name="referralSource"
+                    required
+                    value={formData.referralSource}
+                    onChange={handleChange}
+                    className="w-full px-5 py-4 md:px-6 md:py-5 bg-slate-50 border border-slate-200 rounded-xl md:rounded-2xl font-bold text-slate-700 focus:ring-2 focus:ring-[#2563EB]/20 focus:bg-white focus:border-[#2563EB] outline-none transition-all appearance-none cursor-pointer text-sm"
+                  >
+                    <option value="" disabled>How did you hear about us?</option>
+                    <option value="Reference">Reference</option>
+                    <option value="Instagram">Instagram</option>
+                    <option value="Facebook">Facebook</option>
+                    <option value="Google / Website">Google / Website</option>
+                    <option value="Academy Center">Academy Center</option>
+                    <option value="Other">Other</option>
+                  </select>
+                  <ChevronDown className="absolute right-5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none" />
                 </div>
+
                 <div className="sm:col-span-2">
                   <textarea 
                     name="comment" 
@@ -150,15 +152,11 @@ const ContactSection: React.FC = () => {
             </form>
           </div>
         </div>
-
-        {/* --- MAP SECTION --- */}
-        {/* ... (Keep map section as is) */}
       </div>
     </section>
   );
 };
 
-// Updated ContactInfoItem to handle clicks
 const ContactInfoItem = ({ icon, label, value, href }: { icon: React.ReactElement, label: string, value: string, href?: string }) => (
   <div className="flex items-start gap-4 md:gap-6 group">
     <div className="w-10 h-10 md:w-14 md:h-14 bg-white/5 rounded-xl md:rounded-2xl flex items-center justify-center text-[#F59E0B] border border-white/10 group-hover:bg-[#2563EB] group-hover:text-white transition-all shadow-lg shrink-0">

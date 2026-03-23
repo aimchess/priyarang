@@ -75,7 +75,7 @@ export default function RootLayout({
               },
               sameAs: [
                 "https://www.facebook.com/PriyaRangChessAcademy",
-                "https://www.instagram.com/priyarang",
+                "https://www.instagram.com/priyarangchessacademy?igsh=MW9tOWZvZ2xucm94cg%3D%3D%22",
               ],
             }),
           }}

@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { Star, ShieldCheck, Users, Globe, Sparkles, Zap, ArrowRight, MousePointer2 } from "lucide-react";
+import { Star, ShieldCheck, Users, Globe, Sparkles, Zap, ArrowRight, MousePointer2, ArrowUpRight } from "lucide-react";
 import { useDemoModal } from "@/context/DemoContext";
 import { useJoinModal } from "@/src/context/JoinContext";
 
@@ -66,15 +66,17 @@ export default function HeroSection() {
 
               {/* --- JOIN NOW BUTTON ON LEFT OF IMAGE --- */}
               <motion.button
-                whileHover={{ x: -5 }}
-                onClick={openJoinModal}
-                className="absolute -left-8 md:-left-8 top-7 md:top-4 -translate-y-1/2 z-30 bg-[#2563EB] text-white px-4 py-3 md:px-7 md:py-4 rounded-xl md:rounded-2xl shadow-2xl flex items-center gap-2 md:gap-3 border border-white/10 group"
-              >
-                
-                <span className="text-[10px] md:text-lg font-[1000] uppercase italic tracking-tighter group-hover:text-[#2563EB] transition-colors">
-                  Join Now
-                </span>
-              </motion.button>
+  whileHover={{ x: -5 }}
+  onClick={openJoinModal}
+  className="absolute -left-8 md:-left-8 top-7 md:top-4 -translate-y-1/2 z-30 bg-[#2563EB] text-white px-4 py-3 md:px-7 md:py-4 rounded-xl md:rounded-2xl shadow-2xl flex items-center gap-3 border border-white/10 group"
+>
+  
+
+  <span className="text-[10px] md:text-lg font-[1000] uppercase italic tracking-tighter">
+    Join Now
+  </span>
+  <Sparkles size={16} className="md:w-5 md:h-5 group-hover:rotate-12 transition-transform" />
+</motion.button>
               
               {/* Branding Tag */}
               <div className="absolute -top-1.5 -right-7 md:-top-6 md:-right-4 flex flex-col items-end z-20 scale-[0.65] md:scale-100 origin-bottom-right">
@@ -102,7 +104,7 @@ export default function HeroSection() {
             <motion.h1 
               className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-black text-slate-900 leading-[1.1] md:leading-[0.95] tracking-tight"
             >
-              Master Skills.<br className="hidden md:block" />
+              Master Skills.<br className="hidden md:block" />{" "}
               Make Your <span className="text-[#2563EB]">Move</span>
               <span className="text-[#F59E0B]">!</span>
             </motion.h1>

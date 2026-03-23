@@ -4,7 +4,8 @@ import React from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { Zap, Brain, Trophy, Rocket, Target, Sparkles } from "lucide-react";
-import Link from "next/link";
+// 1. Import the hook
+import { useJoinModal } from "@/src/context/JoinContext";
 
 const perks = [
   {
@@ -38,7 +39,9 @@ const perks = [
 ];
 
 export default function WhyDifferentCompact() {
-  // --- INTERNAL LIGHT SWEEP (COLOR ONLY, NO GLOW) ---
+  // 2. Initialize the modal hook
+  const { openJoinModal } = useJoinModal();
+
   const badgeText = "Why PriyaRang?".split("");
 
   const containerVariants = {
@@ -51,10 +54,9 @@ export default function WhyDifferentCompact() {
 
   const letterVariants = {
     initial: { 
-      color: "#1E3A8A", // Base Deep Blue
+      color: "#1E3A8A",
     },
     animate: {
-      // Light moves strictly through color transitions
       color: ["#1E3A8A", "#2563EB", "#93C5FD", "#2563EB", "#1E3A8A"],
       transition: {
         duration: 1.2,
@@ -75,7 +77,6 @@ export default function WhyDifferentCompact() {
           <div className="lg:col-span-6 space-y-6 md:space-y-8 order-1 lg:order-2">
             <div className="space-y-3 text-center lg:text-left">
               
-              {/* --- ANIMATED BADGE (STRICT INTERNAL ANIMATION) --- */}
               <div className="inline-flex items-center gap-2 bg-[#EBF2FF] px-3 py-1 rounded-full border border-blue-100">
                 <Target size={14} className="text-[#2563EB]" />
                 <motion.div 
@@ -91,7 +92,6 @@ export default function WhyDifferentCompact() {
                       className="font-black text-[10px] uppercase tracking-widest inline-block"
                       style={{ 
                         marginRight: char === " " ? "0.3rem" : "0.01rem",
-                        // Explicitly removing any shadow/glow
                         textShadow: "none" 
                       }}
                     >
@@ -127,13 +127,14 @@ export default function WhyDifferentCompact() {
 
             {/* Quick CTA */}
             <div className="pt-2 flex justify-center lg:justify-start">
-              <Link
-                href="/contact"
+              {/* 3. Changed from Link to Button and added onClick */}
+              <button
+                onClick={openJoinModal}
                 className="w-full sm:w-auto flex items-center justify-center gap-3 bg-[#2563EB] text-white px-8 py-4 rounded-2xl font-black text-xs uppercase tracking-widest shadow-[0_5px_0_#1E40AF] hover:shadow-[0_2px_0_#1E40AF] hover:translate-y-[3px] active:translate-y-[5px] active:shadow-none transition-all"
               >
                 Join the Academy
                 <Rocket size={16} />
-              </Link>
+              </button>
             </div>
           </div>
 

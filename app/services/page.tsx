@@ -18,9 +18,16 @@ import {
 } from 'lucide-react';
 import CompactPriyarangCTA from '@/components/demo-booking-cta';
 import ServicesBanner from '@/components/ui/serviceBanner';
-import Link from 'next/link';
+
+// 1. Import the modal hooks
+import { useDemoModal } from "@/context/DemoContext";
+import { useJoinModal } from "@/src/context/JoinContext";
 
 export default function ServicesPage() {
+  // 2. Initialize the modal triggers
+  const { openDemoModal } = useDemoModal();
+  const { openJoinModal } = useJoinModal();
+
   return (
     <div className="bg-white font-sans selection:bg-[#F59E0B] selection:text-white overflow-hidden py-14">
       
@@ -59,12 +66,13 @@ export default function ServicesPage() {
                     </li>
                   ))}
                 </ul>
-                <Link
-  href="/contact"
-  className="w-full py-4 bg-[#1A1A1A] text-white rounded-2xl font-black uppercase tracking-widest hover:bg-[#2563EB] active:scale-95 transition-all text-xs flex items-center justify-center"
->
-  Book Private Session
-</Link>
+                {/* 3. Changed Link to button with openDemoModal */}
+                <button
+                  onClick={openDemoModal}
+                  className="w-full py-4 bg-[#1A1A1A] text-white rounded-2xl font-black uppercase tracking-widest hover:bg-[#2563EB] active:scale-95 transition-all text-xs flex items-center justify-center"
+                >
+                  Book Private Session
+                </button>
               </div>
             </motion.div>
 
@@ -98,12 +106,13 @@ export default function ServicesPage() {
                     </li>
                   ))}
                 </ul>
-                <Link
-  href="/contact"
-  className="w-full py-4 bg-[#F59E0B] text-white rounded-2xl font-black uppercase tracking-widest hover:bg-orange-700 active:scale-95 transition-all text-xs flex items-center justify-center"
->
-  Join A Batch
-</Link>
+                {/* 4. Changed Link to button with openJoinModal */}
+                <button
+                  onClick={openJoinModal}
+                  className="w-full py-4 bg-[#F59E0B] text-white rounded-2xl font-black uppercase tracking-widest hover:bg-orange-700 active:scale-95 transition-all text-xs flex items-center justify-center"
+                >
+                  Join A Batch
+                </button>
               </div>
             </motion.div>
           </div>
