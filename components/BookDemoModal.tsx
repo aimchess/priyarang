@@ -1,7 +1,17 @@
 "use client";
 
 import React, { useState } from "react";
-import { X, CheckCircle, Loader2, ShieldCheck, ArrowRight, AlertCircle, ChevronDown, Mail } from "lucide-react";
+import { 
+  X, 
+  CheckCircle, 
+  Loader2, 
+  ShieldCheck, 
+  ArrowRight, 
+  AlertCircle, 
+  ChevronDown, 
+  Mail, 
+  MessageCircle 
+} from "lucide-react";
 import { useDemoModal } from "@/context/DemoContext";
 import { motion, AnimatePresence } from "framer-motion";
 
@@ -17,23 +27,35 @@ export default function BookDemoModal() {
     preferredTiming: "",
     referralSource: "", 
   });
+  
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitStatus, setSubmitStatus] = useState<"success" | "error" | "age_error" | null>(null);
+  const [submitStatus, setSubmitStatus] = useState<"success" | "error" | "age_error" | "validation_error" | null>(null);
   const [isEmailSent, setIsEmailSent] = useState(false);
 
   if (!isOpen) return null;
 
-  const validateAge = () => {
-    const ageValue = parseInt(formData.age);
+  // Validation function to ensure ALL fields are filled and age is correct
+  const validateForm = () => {
+    const { studentName, parentName, email, phone, age, preferredTiming, referralSource } = formData;
+    
+    // Check if any field is empty
+    if (!studentName || !parentName || !email || !phone || !age || !preferredTiming || !referralSource) {
+      alert("Please fill in all mandatory fields before submitting.");
+      return false;
+    }
+
+    // Check Age specifically
+    const ageValue = parseInt(age);
     if (ageValue < 4 || ageValue > 16 || isNaN(ageValue)) {
       setSubmitStatus("age_error");
       return false;
     }
+    
     return true;
   };
 
   const handleWhatsApp = () => {
-    if (!validateAge()) return;
+    if (!validateForm()) return;
 
     const whatsappMessage = `*Demo- PriyaRang Chess Academy*%0A` +
       `-------------------------------------------%0A` +
@@ -44,7 +66,7 @@ export default function BookDemoModal() {
       `*Timing:* ${formData.preferredTiming}%0A` +
       `*Phone:* ${formData.phone}%0A` +
       `*Email:* ${formData.email}%0A` +
-      `*Heard From:* ${formData.referralSource || "Not Specified"}%0A` +
+      `*Heard From:* ${formData.referralSource}%0A` +
       `-------------------------------------------`;
 
     const whatsappUrl = `https://wa.me/+919900514272?text=${whatsappMessage}`;
@@ -52,19 +74,19 @@ export default function BookDemoModal() {
     closeDemoModal();
   };
 
- const handleEmailSubmit = async (e: React.FormEvent) => {
+  const handleEmailSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!validateAge()) return;
+    if (!validateForm()) return;
 
     setIsSubmitting(true);
     setSubmitStatus(null);
 
     try {
-      const response = await fetch("/api/send", { // Changed from /api/demo to /api/send
+      const response = await fetch("/api/send", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          formType: "Demo Booking", // Added this so the email knows which form it is
+          formType: "Demo Booking",
           ...formData
         }),
       });
@@ -135,7 +157,7 @@ export default function BookDemoModal() {
                   onClick={closeDemoModal}
                   className="mt-6 px-8 py-3 bg-[#1A1A1A] text-white rounded-xl font-bold uppercase italic hover:bg-slate-800 transition-colors"
                 >
-                  Close
+                  Close Window
                 </button>
               </motion.div>
             ) : (
@@ -143,7 +165,7 @@ export default function BookDemoModal() {
                 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-5">
                   <div className="space-y-1.5">
-                     <label className="text-[9px] md:text-[10px] font-black uppercase tracking-widest text-slate-400 pl-1">Student Name</label>
+                     <label className="text-[9px] md:text-[10px] font-black uppercase tracking-widest text-slate-400 pl-1">Student Name *</label>
                      <EditorialInput 
                         placeholder="Enter full name" 
                         required 
@@ -152,7 +174,7 @@ export default function BookDemoModal() {
                       />
                   </div>
                   <div className="space-y-1.5">
-                     <label className="text-[9px] md:text-[10px] font-black uppercase tracking-widest text-slate-400 pl-1">Parent Name</label>
+                     <label className="text-[9px] md:text-[10px] font-black uppercase tracking-widest text-slate-400 pl-1">Parent Name *</label>
                      <EditorialInput 
                         placeholder="Enter guardian name" 
                         required 
@@ -164,7 +186,7 @@ export default function BookDemoModal() {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-5">
                   <div className="space-y-1.5">
-                     <label className="text-[9px] md:text-[10px] font-black uppercase tracking-widest text-slate-400 pl-1">Email Address</label>
+                     <label className="text-[9px] md:text-[10px] font-black uppercase tracking-widest text-slate-400 pl-1">Email Address *</label>
                      <EditorialInput 
                         type="email"
                         placeholder="name@email.com" 
@@ -174,7 +196,7 @@ export default function BookDemoModal() {
                       />
                   </div>
                   <div className="space-y-1.5">
-                     <label className="text-[9px] md:text-[10px] font-black uppercase tracking-widest text-slate-400 pl-1">Phone Number</label>
+                     <label className="text-[9px] md:text-[10px] font-black uppercase tracking-widest text-slate-400 pl-1">Phone Number *</label>
                      <EditorialInput 
                         type="tel"
                         placeholder="+91 00000 00000" 
@@ -187,7 +209,7 @@ export default function BookDemoModal() {
                 
                 <div className="grid grid-cols-2 gap-4 md:gap-5">
                   <div className="space-y-1.5">
-                    <label className="text-[9px] md:text-[10px] font-black uppercase tracking-widest text-slate-400 pl-1">Child's Age (4-16)</label>
+                    <label className="text-[9px] md:text-[10px] font-black uppercase tracking-widest text-slate-400 pl-1">Child's Age (4-16) *</label>
                     <EditorialInput 
                       type="number" 
                       placeholder="e.g. 8" 
@@ -197,7 +219,7 @@ export default function BookDemoModal() {
                     />
                   </div>
                   <div className="space-y-1.5">
-                    <label className="text-[9px] md:text-[10px] font-black uppercase tracking-widest text-slate-400 pl-1">Preferred Timing</label>
+                    <label className="text-[9px] md:text-[10px] font-black uppercase tracking-widest text-slate-400 pl-1">Preferred Timing *</label>
                     <EditorialInput 
                       placeholder="e.g. Weekends 5pm" 
                       required
@@ -208,7 +230,7 @@ export default function BookDemoModal() {
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="text-[9px] md:text-[10px] font-black uppercase tracking-widest text-slate-400 pl-1">Chess Level</label>
+                  <label className="text-[9px] md:text-[10px] font-black uppercase tracking-widest text-slate-400 pl-1">Chess Level *</label>
                   <div className="relative">
                     <select 
                       className="w-full px-4 md:px-6 py-3.5 md:py-4 bg-slate-50 border border-slate-200 rounded-xl md:rounded-2xl font-bold text-xs md:text-sm outline-none appearance-none cursor-pointer text-slate-700"
@@ -226,7 +248,7 @@ export default function BookDemoModal() {
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="text-[9px] md:text-[10px] font-black uppercase tracking-widest text-slate-400 pl-1">How did you hear about us?</label>
+                  <label className="text-[9px] md:text-[10px] font-black uppercase tracking-widest text-slate-400 pl-1">How did you hear about us? *</label>
                   <div className="relative">
                     <select 
                       required
@@ -234,12 +256,13 @@ export default function BookDemoModal() {
                       value={formData.referralSource}
                       onChange={(e) => setFormData({...formData, referralSource: e.target.value})}
                     >
+                      <option value="" disabled>--Select--</option>
                       <option value="Reference">Reference</option>
-                        <option value="Instagram">Instagram</option>
-                        <option value="Facebook">Facebook</option>
-                        <option value="Google / Website">Google / Website</option>
-                        <option value="Academy Center">Academy Center</option>
-                        <option value="Other">Other</option>
+                      <option value="Instagram">Instagram</option>
+                      <option value="Facebook">Facebook</option>
+                      <option value="Google / Website">Google / Website</option>
+                      <option value="Academy Center">Academy Center</option>
+                      <option value="Other">Other</option>
                     </select>
                     <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none opacity-40">
                       <ChevronDown className="w-4 h-4" />
@@ -263,6 +286,7 @@ export default function BookDemoModal() {
                       onClick={handleWhatsApp}
                       className="flex-1 bg-[#25D366] text-white font-[1000] uppercase italic py-4 rounded-xl md:rounded-2xl transition-all shadow-xl shadow-green-900/10 hover:opacity-90 active:scale-95 flex items-center justify-center gap-3 text-xs md:text-sm"
                     >
+                      <MessageCircle className="w-5 h-5" />
                       Book via Whatsapp
                     </button>
 
@@ -274,8 +298,9 @@ export default function BookDemoModal() {
                     >
                       {isSubmitting ? <Loader2 className="w-5 h-5 animate-spin" /> : (
                         <>
-                          Book via Email
                           <Mail className="w-4 h-4 md:w-5 md:h-5" />
+                          Book via Email
+                          <ArrowRight className="w-4 h-4 ml-1" />
                         </>
                       )}
                     </button>
@@ -300,6 +325,7 @@ export default function BookDemoModal() {
 const EditorialInput = (props: React.InputHTMLAttributes<HTMLInputElement>) => (
   <input 
     {...props}
+    required
     className="w-full px-4 md:px-6 py-3.5 md:py-4 bg-slate-50 border border-slate-200 rounded-xl md:rounded-2xl font-bold text-xs md:text-sm outline-none focus:ring-2 focus:ring-[#2563EB]/20 focus:bg-white focus:border-[#2563EB] transition-all placeholder:text-slate-300 text-slate-700"
   />
 );

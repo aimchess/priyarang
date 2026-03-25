@@ -9,7 +9,8 @@ import {
   ShieldCheck,
   ChevronDown,
   CheckCircle,
-  Loader2
+  Loader2,
+  MessageCircle // WhatsApp Icon
 } from 'lucide-react';
 
 const ContactSection: React.FC = () => {
@@ -31,9 +32,21 @@ const ContactSection: React.FC = () => {
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
+  // Validation Logic: Checks if any required field is empty
+  const validateForm = () => {
+    const { parentName, kidName, kidAge, email, waNumber, referralSource, comment } = formData;
+    if (!parentName || !kidName || !kidAge || !email || !waNumber || !referralSource || !comment) {
+      alert("Please fill in all fields before submitting.");
+      return false;
+    }
+    return true;
+  };
+
   // HANDLER: WhatsApp Submission
   const handleWhatsAppSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (!validateForm()) return;
+
     const message = `*Enquiry - PriyaRang Chess Academy*%0A` +
       `-------------------------------------------%0A` +
       `*Parent Name:* ${formData.parentName}%0A` +
@@ -41,7 +54,7 @@ const ContactSection: React.FC = () => {
       `*Student Age:* ${formData.kidAge}%0A` + 
       `*Email:* ${formData.email}%0A` +
       `*WhatsApp:* ${formData.waNumber}%0A` +
-      `*Heard From:* ${formData.referralSource || "Not Specified"}%0A` + 
+      `*Heard From:* ${formData.referralSource}%0A` + 
       `*Comment:* ${formData.comment}%0A` +
       `-------------------------------------------`;
 
@@ -52,10 +65,11 @@ const ContactSection: React.FC = () => {
   // HANDLER: Email Submission (Resend API)
   const handleEmailSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!validateForm()) return;
+
     setIsSubmitting(true);
 
     try {
-      // Replace '/api/send' with your actual Resend API route path
       const response = await fetch('/api/send', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -88,7 +102,6 @@ const ContactSection: React.FC = () => {
 
       <div className="container mx-auto px-4 sm:px-6 lg:px-12 max-w-7xl relative z-10">
         
-        {/* --- MAIN CONTACT BOX --- */}
         <div className="flex flex-col lg:flex-row rounded-[2rem] md:rounded-[3.5rem] overflow-hidden shadow-2xl shadow-blue-900/10 border border-slate-100 bg-white min-h-[700px]">
           
           {/* LEFT COLUMN: BRANDED INFO */}
@@ -127,7 +140,6 @@ const ContactSection: React.FC = () => {
           {/* RIGHT COLUMN: FORM / CONFIRMATION */}
           <div className="w-full lg:w-[60%] p-6 sm:p-10 md:p-16 bg-white flex flex-col justify-center">
             {isSubmitted ? (
-              /* --- CONFIRMATION PAGE --- */
               <div className="flex flex-col items-center text-center space-y-6 animate-in fade-in zoom-in duration-500">
                 <div className="w-20 h-20 md:w-24 md:h-24 bg-emerald-50 rounded-full flex items-center justify-center border border-emerald-100 shadow-xl shadow-emerald-500/10">
                   <CheckCircle className="w-10 h-10 md:w-12 md:h-12 text-emerald-500" />
@@ -148,24 +160,23 @@ const ContactSection: React.FC = () => {
                 </button>
               </div>
             ) : (
-              /* --- INQUIRY FORM --- */
               <>
                 <div className="mb-8 md:mb-12 space-y-2 text-center lg:text-left">
                    <h3 className="text-3xl md:text-4xl font-[1000] text-[#1A1A1A] uppercase italic tracking-tighter">Inquiry Form</h3>
-                   <p className="text-xs md:text-sm font-bold text-slate-400 uppercase tracking-widest">Start your child's grandmaster journey today</p>
+                   <p className="text-xs md:text-sm font-bold text-slate-400 uppercase tracking-widest">Let's Start a Conversation.</p>
                 </div>
 
                 <form className="space-y-5 md:space-y-6">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6">
                     <div className="sm:col-span-2">
-                      <EditorialInput name="parentName" value={formData.parentName} onChange={handleChange} placeholder="Parent Name" required />
+                      <EditorialInput name="parentName" value={formData.parentName} onChange={handleChange} placeholder="Parent Name *" required />
                     </div>
                     
-                    <EditorialInput name="kidName" value={formData.kidName} onChange={handleChange} placeholder="Student Name" required />
-                    <EditorialInput name="kidAge" type="number" value={formData.kidAge} onChange={handleChange} placeholder="Student Age" required />
+                    <EditorialInput name="kidName" value={formData.kidName} onChange={handleChange} placeholder="Student Name *" required />
+                    <EditorialInput name="kidAge" type="number" value={formData.kidAge} onChange={handleChange} placeholder="Student Age *" required />
                     
-                    <EditorialInput name="email" type="email" value={formData.email} onChange={handleChange} placeholder="Email Address" required />
-                    <EditorialInput name="waNumber" type="tel" value={formData.waNumber} onChange={handleChange} placeholder="WhatsApp Number" required />
+                    <EditorialInput name="email" type="email" value={formData.email} onChange={handleChange} placeholder="Email Address *" required />
+                    <EditorialInput name="waNumber" type="tel" value={formData.waNumber} onChange={handleChange} placeholder="WhatsApp Number *" required />
                     
                     <div className="sm:col-span-2 relative">
                       <select 
@@ -175,12 +186,11 @@ const ContactSection: React.FC = () => {
                         onChange={handleChange}
                         className="w-full px-5 py-4 md:px-6 md:py-5 bg-slate-50 border border-slate-200 rounded-xl md:rounded-2xl font-bold text-slate-700 focus:ring-2 focus:ring-[#2563EB]/20 focus:bg-white focus:border-[#2563EB] outline-none transition-all appearance-none cursor-pointer text-sm"
                       >
-                        <option value="" disabled>How did you hear about us?</option>
+                        <option value="" disabled>How did you hear about us? *</option>
                         <option value="Reference">Reference</option>
                         <option value="Instagram">Instagram</option>
                         <option value="Facebook">Facebook</option>
                         <option value="Google / Website">Google / Website</option>
-                        <option value="Academy Center">Academy Center</option>
                         <option value="Other">Other</option>
                       </select>
                       <ChevronDown className="absolute right-5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none" />
@@ -189,11 +199,12 @@ const ContactSection: React.FC = () => {
                     <div className="sm:col-span-2">
                       <textarea 
                         name="comment" 
+                        required
                         value={formData.comment} 
                         onChange={handleChange} 
                         rows={3}
                         className="w-full px-5 py-4 md:px-6 md:py-5 bg-slate-50 border border-slate-200 rounded-xl md:rounded-2xl font-bold text-slate-700 focus:ring-2 focus:ring-[#2563EB]/20 focus:bg-white focus:border-[#2563EB] outline-none transition-all placeholder:text-slate-400 text-sm" 
-                        placeholder="How can we help you?" 
+                        placeholder="How can we help you? *" 
                       />
                     </div>
                   </div>
@@ -206,6 +217,7 @@ const ContactSection: React.FC = () => {
                       onClick={handleWhatsAppSubmit}
                       className="group bg-[#25D366] text-white font-[1000] uppercase italic py-4 md:py-5 rounded-xl md:rounded-2xl flex items-center justify-center gap-3 transition-all shadow-xl shadow-green-900/20 hover:scale-[1.02] active:scale-95"
                     >
+                      <MessageCircle className="w-5 h-5" />
                       Inquire via Whatsapp
                     </button>
 
@@ -220,8 +232,9 @@ const ContactSection: React.FC = () => {
                         <Loader2 className="w-5 h-5 animate-spin" />
                       ) : (
                         <>
+                          <Mail className="w-5 h-5" />
                           Inquire via Email
-                          <ArrowRight className="w-4 h-4 md:w-5 md:h-5 group-hover:translate-x-1 transition-transform" />
+                          <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                         </>
                       )}
                     </button>

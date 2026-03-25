@@ -11,9 +11,9 @@ export async function POST(req: Request) {
     const data = await resend.emails.send({
       from: 'PriyaRang Academy <onboarding@resend.dev>', // Update to your domain in production
       to: ['anishpv02@gmail.com'],
-      subject: `New ${formType} Submission: ${formData.parentName || formData.studentName}`,
+      subject: `New ${formType}: ${formData.parentName || formData.studentName}`,
       html: `
-        <h2>New ${formType} Submission</h2>
+        <h2>New ${formType}</h2>
         <pre>${JSON.stringify(formData, null, 2)}</pre>
       `,
     });

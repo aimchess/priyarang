@@ -9,7 +9,9 @@ import {
   ArrowRight, 
   AlertCircle, 
   Calendar, 
-  ChevronDown 
+  ChevronDown,
+  MessageCircle,
+  Mail 
 } from "lucide-react";
 import { useJoinModal } from "@/src/context/JoinContext";
 import { motion, AnimatePresence } from "framer-motion";
@@ -29,19 +31,31 @@ export default function JoinNowModal() {
   });
 
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitStatus, setSubmitStatus] = useState<"success" | "error" | "age_error" | null>(null);
+  const [submitStatus, setSubmitStatus] = useState<"success" | "error" | "age_error" | "validation_error" | null>(null);
 
   if (!isJoinOpen) return null;
+
+  // STRICT VALIDATION: Check if all fields are filled
+  const validateForm = () => {
+    const { studentName, parentName, email, phone, age, preferredTiming, referralSource } = formData;
+    if (!studentName || !parentName || !email || !phone || !age || !preferredTiming || !referralSource) {
+      alert("Please fill in all fields before submitting.");
+      return false;
+    }
+
+    const ageValue = parseInt(age);
+    if (ageValue < 4 || ageValue > 16 || isNaN(ageValue)) {
+      setSubmitStatus("age_error");
+      return false;
+    }
+    
+    return true;
+  };
 
   // Logic for WhatsApp Button
   const handleWhatsAppSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    
-    const ageValue = parseInt(formData.age);
-    if (ageValue < 4 || ageValue > 16) {
-      setSubmitStatus("age_error");
-      return;
-    }
+    if (!validateForm()) return;
 
     const whatsappMessage = `*Enrollment - PriyaRang Chess Academy*%0A` +
       `-------------------------------------------%0A` +
@@ -51,7 +65,7 @@ export default function JoinNowModal() {
       `*Current Level:* ${formData.experience}%0A` +
       `*Class Timing:* ${formData.preferredTiming}%0A` + 
       `*Contact:* ${formData.phone}%0A` +
-      `*Heard From:* ${formData.referralSource || "Not Specified"}%0A` +
+      `*Heard From:* ${formData.referralSource}%0A` +
       `-------------------------------------------`;
 
     const whatsappUrl = `https://wa.me/+919900514272?text=${whatsappMessage}`;
@@ -61,18 +75,12 @@ export default function JoinNowModal() {
   // Logic for Email Button (via Resend API)
   const handleEmailSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    
-    const ageValue = parseInt(formData.age);
-    if (ageValue < 4 || ageValue > 16) {
-      setSubmitStatus("age_error");
-      return;
-    }
+    if (!validateForm()) return;
 
     setIsSubmitting(true);
     setSubmitStatus(null);
 
     try {
-      // Assuming your Resend API route is at /api/send
       const response = await fetch("/api/send", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -150,46 +158,46 @@ export default function JoinNowModal() {
             <form className="space-y-5">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
-                   <label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Student Name</label>
+                   <label className="text-[10px] font-black uppercase tracking-widest text-slate-400 pl-1">Student Name *</label>
                    <JoinInput placeholder="Student Name" value={formData.studentName} onChange={(e: any) => setFormData({...formData, studentName: e.target.value})} />
                 </div>
                 <div className="space-y-1.5">
-                   <label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Parent Name</label>
+                   <label className="text-[10px] font-black uppercase tracking-widest text-slate-400 pl-1">Parent Name *</label>
                    <JoinInput placeholder="Parent Name" value={formData.parentName} onChange={(e: any) => setFormData({...formData, parentName: e.target.value})} />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
-                   <label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Email Address</label>
+                   <label className="text-[10px] font-black uppercase tracking-widest text-slate-400 pl-1">Email Address *</label>
                    <JoinInput type="email" placeholder="Email Address" value={formData.email} onChange={(e: any) => setFormData({...formData, email: e.target.value})} />
                 </div>
                 <div className="space-y-1.5">
-                   <label className="text-[10px] font-black uppercase tracking-widest text-slate-400">WhatsApp Number</label>
+                   <label className="text-[10px] font-black uppercase tracking-widest text-slate-400 pl-1">WhatsApp Number *</label>
                    <JoinInput type="tel" placeholder="WhatsApp Number" value={formData.phone} onChange={(e: any) => setFormData({...formData, phone: e.target.value})} />
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-1.5">
-                   <label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Child's Age</label>
+                   <label className="text-[10px] font-black uppercase tracking-widest text-slate-400 pl-1">Child's Age *</label>
                    <JoinInput type="number" placeholder="Age (4-16)" value={formData.age} onChange={(e: any) => setFormData({...formData, age: e.target.value})} />
                 </div>
                 <div className="space-y-1.5">
-                   <label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Heard from?</label>
+                   <label className="text-[10px] font-black uppercase tracking-widest text-slate-400 pl-1">Heard from? *</label>
                    <div className="relative">
                     <select 
                       className="w-full px-5 py-4 bg-slate-50 border border-slate-200 rounded-2xl font-bold text-sm outline-none focus:ring-2 focus:ring-blue-500/20 focus:bg-white focus:border-blue-500 transition-all text-slate-700 appearance-none cursor-pointer"
                       value={formData.referralSource}
                       onChange={(e) => setFormData({...formData, referralSource: e.target.value})}
                     >
-                      <option value="" disabled>Select</option>
+                      <option value="" disabled>Select Source</option>
                       <option value="Reference">Reference</option>
-                        <option value="Instagram">Instagram</option>
-                        <option value="Facebook">Facebook</option>
-                        <option value="Google / Website">Google / Website</option>
-                        <option value="Academy Center">Academy Center</option>
-                        <option value="Other">Other</option>
+                      <option value="Instagram">Instagram</option>
+                      <option value="Facebook">Facebook</option>
+                      <option value="Google / Website">Google / Website</option>
+                      <option value="Academy Center">Academy Center</option>
+                      <option value="Other">Other</option>
                     </select>
                     <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none" />
                   </div>
@@ -198,7 +206,7 @@ export default function JoinNowModal() {
 
               <div className="space-y-1.5 p-4 bg-blue-50 rounded-2xl border border-blue-100">
                 <label className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-blue-600">
-                  <Calendar size={12} /> Preferred Class Timing
+                  <Calendar size={12} /> Preferred Class Timing *
                 </label>
                 <JoinInput 
                   placeholder="e.g. Tue/Thu 6:00 PM or Weekends" 
@@ -217,29 +225,36 @@ export default function JoinNowModal() {
                   )}
                   {submitStatus === "error" && (
                     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mb-4 p-4 bg-red-50 text-red-700 rounded-2xl text-xs font-bold border border-red-100 flex items-center gap-2">
-                      <AlertCircle size={16} /> Error sending email. Please use WhatsApp.
+                      <AlertCircle size={16} /> Error sending email. Please try WhatsApp.
                     </motion.div>
                   )}
                 </AnimatePresence>
 
                 {/* TWO BUTTON LAYOUT */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  {/* WHATSAPP BUTTON */}
                   <button
                     type="button"
                     onClick={handleWhatsAppSubmit}
-                    className="w-full bg-[#25D366] text-white font-[1000] uppercase italic py-5 rounded-[2rem] transition-all shadow-xl shadow-emerald-500/20 hover:scale-[1.02] active:scale-95 flex items-center justify-center gap-4 text-sm"
+                    className="w-full bg-[#25D366] text-white font-[1000] uppercase italic py-5 rounded-[2rem] transition-all shadow-xl shadow-emerald-500/20 hover:scale-[1.02] active:scale-95 flex items-center justify-center gap-3 text-sm"
                   >
+                    <MessageCircle className="w-5 h-5" />
                     Join via Whatsapp
                   </button>
                   
+                  {/* EMAIL BUTTON */}
                   <button
                     type="button"
                     disabled={isSubmitting}
                     onClick={handleEmailSubmit}
-                    className="w-full bg-blue-600 text-white font-[1000] uppercase italic py-5 rounded-[2rem] transition-all shadow-xl shadow-blue-500/20 hover:bg-slate-900 active:scale-95 disabled:opacity-50 flex items-center justify-center gap-4 text-sm"
+                    className="w-full bg-blue-600 text-white font-[1000] uppercase italic py-5 rounded-[2rem] transition-all shadow-xl shadow-blue-500/20 hover:bg-slate-900 active:scale-95 disabled:opacity-50 flex items-center justify-center gap-3 text-sm"
                   >
-                    {isSubmitting ? <Loader2 className="w-6 h-6 animate-spin" /> : (
-                      <>Join via Email <ArrowRight className="w-5 h-5" /></>
+                    {isSubmitting ? <Loader2 className="w-5 h-5 animate-spin" /> : (
+                      <>
+                        <Mail className="w-5 h-5" />
+                        Join via Email 
+                        <ArrowRight className="w-4 h-4 ml-1" />
+                      </>
                     )}
                   </button>
                 </div>
@@ -262,7 +277,6 @@ export default function JoinNowModal() {
 const JoinInput = ({ className, ...props }: any) => (
   <input 
     {...props}
-    required
     className={`w-full px-5 py-4 bg-slate-50 border border-slate-200 rounded-2xl font-bold text-sm outline-none focus:ring-2 focus:ring-blue-500/20 focus:bg-white focus:border-blue-500 transition-all placeholder:text-slate-300 text-slate-700 ${className}`}
   />
 );
