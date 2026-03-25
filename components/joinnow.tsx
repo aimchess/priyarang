@@ -185,10 +185,11 @@ export default function JoinNowModal() {
                     >
                       <option value="" disabled>Select</option>
                       <option value="Reference">Reference</option>
-                      <option value="Instagram">Instagram</option>
-                      <option value="Facebook">Facebook</option>
-                      <option value="Google">Google</option>
-                      <option value="Other">Other</option>
+                        <option value="Instagram">Instagram</option>
+                        <option value="Facebook">Facebook</option>
+                        <option value="Google / Website">Google / Website</option>
+                        <option value="Academy Center">Academy Center</option>
+                        <option value="Other">Other</option>
                     </select>
                     <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none" />
                   </div>

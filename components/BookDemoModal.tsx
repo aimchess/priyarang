@@ -234,11 +234,12 @@ export default function BookDemoModal() {
                       value={formData.referralSource}
                       onChange={(e) => setFormData({...formData, referralSource: e.target.value})}
                     >
-                      <option value="" disabled>--Select--</option>
                       <option value="Reference">Reference</option>
-                      <option value="Instagram">Instagram</option>
-                      <option value="Facebook">Facebook</option>
-                      <option value="Google">Google / Website</option>
+                        <option value="Instagram">Instagram</option>
+                        <option value="Facebook">Facebook</option>
+                        <option value="Google / Website">Google / Website</option>
+                        <option value="Academy Center">Academy Center</option>
+                        <option value="Other">Other</option>
                     </select>
                     <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none opacity-40">
                       <ChevronDown className="w-4 h-4" />
