@@ -7,7 +7,9 @@ import {
   MapPin, 
   ArrowRight,
   ShieldCheck,
-  ChevronDown // Added for the dropdown arrow
+  ChevronDown,
+  CheckCircle,
+  Loader2
 } from 'lucide-react';
 
 const ContactSection: React.FC = () => {
@@ -17,30 +19,63 @@ const ContactSection: React.FC = () => {
     kidAge: "", 
     email: "",
     waNumber: "",
-    referralSource: "", // New field
+    referralSource: "",
     comment: "",
   });
+
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isSubmitted, setIsSubmitted] = useState(false);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
+  // HANDLER: WhatsApp Submission
   const handleWhatsAppSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const message = `*Enrollment - PriyaRang Chess Academy*%0A` +
+    const message = `*Enquiry - PriyaRang Chess Academy*%0A` +
       `-------------------------------------------%0A` +
       `*Parent Name:* ${formData.parentName}%0A` +
       `*Student Name:* ${formData.kidName}%0A` +
       `*Student Age:* ${formData.kidAge}%0A` + 
       `*Email:* ${formData.email}%0A` +
       `*WhatsApp:* ${formData.waNumber}%0A` +
-      `*Heard From:* ${formData.referralSource || "Not Specified"}%0A` + // Added here
+      `*Heard From:* ${formData.referralSource || "Not Specified"}%0A` + 
       `*Comment:* ${formData.comment}%0A` +
       `-------------------------------------------`;
 
     const whatsappUrl = `https://wa.me/+919900514272?text=${message}`;
     window.open(whatsappUrl, "_blank");
+  };
+
+  // HANDLER: Email Submission (Resend API)
+  const handleEmailSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+
+    try {
+      // Replace '/api/send' with your actual Resend API route path
+      const response = await fetch('/api/send', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          formType: "Inquiry Form",
+          ...formData
+        }),
+      });
+
+      if (response.ok) {
+        setIsSubmitted(true);
+      } else {
+        alert("Failed to send email. Please try WhatsApp.");
+      }
+    } catch (error) {
+      console.error("Error sending email:", error);
+      alert("An error occurred. Please try again or use WhatsApp.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -54,10 +89,10 @@ const ContactSection: React.FC = () => {
       <div className="container mx-auto px-4 sm:px-6 lg:px-12 max-w-7xl relative z-10">
         
         {/* --- MAIN CONTACT BOX --- */}
-        <div className="flex flex-col lg:flex-row rounded-[2rem] md:rounded-[3.5rem] overflow-hidden shadow-2xl shadow-blue-900/10 border border-slate-100 bg-white">
+        <div className="flex flex-col lg:flex-row rounded-[2rem] md:rounded-[3.5rem] overflow-hidden shadow-2xl shadow-blue-900/10 border border-slate-100 bg-white min-h-[700px]">
           
           {/* LEFT COLUMN: BRANDED INFO */}
-          <div className="w-full lg:w-[40%] bg-[#1A1A1A] p-8 sm:p-10 md:p-16 text-white flex flex-col justify-between relative overflow-hidden">
+          <div className="w-full lg:w-[40%] bg-[#1A1A1A] p-8 sm:p-10 md:p-16 text-white flex flex-col justify-between relative overflow-hidden shrink-0">
             <div className="absolute top-0 right-0 w-48 h-48 md:w-64 md:h-64 bg-[#2563EB]/20 rounded-full blur-[60px] md:blur-[80px] -z-0" />
             
             <div className="relative z-10 space-y-10 md:space-y-12">
@@ -89,67 +124,111 @@ const ContactSection: React.FC = () => {
             </div>
           </div>
 
-          {/* RIGHT COLUMN: PREMIUM FORM */}
-          <div className="w-full lg:w-[60%] p-6 sm:p-10 md:p-16 bg-white">
-            <div className="mb-8 md:mb-12 space-y-2 text-center lg:text-left">
-               <h3 className="text-3xl md:text-4xl font-[1000] text-[#1A1A1A] uppercase italic tracking-tighter">Inquiry Form</h3>
-               <p className="text-xs md:text-sm font-bold text-slate-400 uppercase tracking-widest">Start your child's grandmaster journey today</p>
-            </div>
-
-            <form onSubmit={handleWhatsAppSubmit} className="space-y-5 md:space-y-6">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6">
-                <div className="sm:col-span-2">
-                  <EditorialInput name="parentName" value={formData.parentName} onChange={handleChange} placeholder="Parent Name" required />
+          {/* RIGHT COLUMN: FORM / CONFIRMATION */}
+          <div className="w-full lg:w-[60%] p-6 sm:p-10 md:p-16 bg-white flex flex-col justify-center">
+            {isSubmitted ? (
+              /* --- CONFIRMATION PAGE --- */
+              <div className="flex flex-col items-center text-center space-y-6 animate-in fade-in zoom-in duration-500">
+                <div className="w-20 h-20 md:w-24 md:h-24 bg-emerald-50 rounded-full flex items-center justify-center border border-emerald-100 shadow-xl shadow-emerald-500/10">
+                  <CheckCircle className="w-10 h-10 md:w-12 md:h-12 text-emerald-500" />
                 </div>
-                
-                <EditorialInput name="kidName" value={formData.kidName} onChange={handleChange} placeholder="Student Name" required />
-                <EditorialInput name="kidAge" type="number" value={formData.kidAge} onChange={handleChange} placeholder="Student Age" required />
-                
-                <EditorialInput name="email" type="email" value={formData.email} onChange={handleChange} placeholder="Email Address" required />
-                <EditorialInput name="waNumber" type="tel" value={formData.waNumber} onChange={handleChange} placeholder="WhatsApp Number" required />
-                
-                {/* NEW FIELD: How did you hear about us */}
-                <div className="sm:col-span-2 relative">
-                  <select 
-                    name="referralSource"
-                    required
-                    value={formData.referralSource}
-                    onChange={handleChange}
-                    className="w-full px-5 py-4 md:px-6 md:py-5 bg-slate-50 border border-slate-200 rounded-xl md:rounded-2xl font-bold text-slate-700 focus:ring-2 focus:ring-[#2563EB]/20 focus:bg-white focus:border-[#2563EB] outline-none transition-all appearance-none cursor-pointer text-sm"
-                  >
-                    <option value="" disabled>How did you hear about us?</option>
-                    <option value="Reference">Reference</option>
-                    <option value="Instagram">Instagram</option>
-                    <option value="Facebook">Facebook</option>
-                    <option value="Google / Website">Google / Website</option>
-                    <option value="Academy Center">Academy Center</option>
-                    <option value="Other">Other</option>
-                  </select>
-                  <ChevronDown className="absolute right-5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none" />
+                <div className="space-y-2">
+                  <h3 className="text-3xl md:text-4xl font-[1000] text-[#1A1A1A] uppercase italic tracking-tighter">
+                    Message sent successfully.
+                  </h3>
+                  <p className="text-xs md:text-sm font-bold text-slate-400 uppercase tracking-[0.2em]">
+                    We’ll get back to you soon.
+                  </p>
                 </div>
-
-                <div className="sm:col-span-2">
-                  <textarea 
-                    name="comment" 
-                    value={formData.comment} 
-                    onChange={handleChange} 
-                    rows={4}
-                    className="w-full px-5 py-4 md:px-6 md:py-5 bg-slate-50 border border-slate-200 rounded-xl md:rounded-2xl font-bold text-slate-700 focus:ring-2 focus:ring-[#2563EB]/20 focus:bg-white focus:border-[#2563EB] outline-none transition-all placeholder:text-slate-400 text-sm" 
-                    placeholder="How can we help you?" 
-                  />
-                </div>
-              </div>
-
-              <div className="pt-2">
-                <button
-                  type="submit"
-                  className="group w-full lg:w-auto bg-[#F59E0B] text-white font-[1000] uppercase italic py-4 md:py-6 px-8 md:px-12 rounded-xl md:rounded-2xl flex items-center justify-center gap-4 transition-all shadow-xl shadow-orange-900/20 hover:bg-[#2563EB] active:scale-95"
+                <button 
+                  onClick={() => setIsSubmitted(false)}
+                  className="text-[#2563EB] font-black text-[10px] uppercase tracking-widest border-b-2 border-[#2563EB] pb-1 hover:text-[#1A1A1A] hover:border-[#1A1A1A] transition-all"
                 >
-                  Send Inquiry
-                  <ArrowRight className="w-5 h-5 md:w-6 md:h-6 group-hover:translate-x-1 transition-transform" />
+                  Send another inquiry
                 </button>
               </div>
-            </form>
+            ) : (
+              /* --- INQUIRY FORM --- */
+              <>
+                <div className="mb-8 md:mb-12 space-y-2 text-center lg:text-left">
+                   <h3 className="text-3xl md:text-4xl font-[1000] text-[#1A1A1A] uppercase italic tracking-tighter">Inquiry Form</h3>
+                   <p className="text-xs md:text-sm font-bold text-slate-400 uppercase tracking-widest">Start your child's grandmaster journey today</p>
+                </div>
+
+                <form className="space-y-5 md:space-y-6">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6">
+                    <div className="sm:col-span-2">
+                      <EditorialInput name="parentName" value={formData.parentName} onChange={handleChange} placeholder="Parent Name" required />
+                    </div>
+                    
+                    <EditorialInput name="kidName" value={formData.kidName} onChange={handleChange} placeholder="Student Name" required />
+                    <EditorialInput name="kidAge" type="number" value={formData.kidAge} onChange={handleChange} placeholder="Student Age" required />
+                    
+                    <EditorialInput name="email" type="email" value={formData.email} onChange={handleChange} placeholder="Email Address" required />
+                    <EditorialInput name="waNumber" type="tel" value={formData.waNumber} onChange={handleChange} placeholder="WhatsApp Number" required />
+                    
+                    <div className="sm:col-span-2 relative">
+                      <select 
+                        name="referralSource"
+                        required
+                        value={formData.referralSource}
+                        onChange={handleChange}
+                        className="w-full px-5 py-4 md:px-6 md:py-5 bg-slate-50 border border-slate-200 rounded-xl md:rounded-2xl font-bold text-slate-700 focus:ring-2 focus:ring-[#2563EB]/20 focus:bg-white focus:border-[#2563EB] outline-none transition-all appearance-none cursor-pointer text-sm"
+                      >
+                        <option value="" disabled>How did you hear about us?</option>
+                        <option value="Reference">Reference</option>
+                        <option value="Instagram">Instagram</option>
+                        <option value="Facebook">Facebook</option>
+                        <option value="Google / Website">Google / Website</option>
+                        <option value="Academy Center">Academy Center</option>
+                        <option value="Other">Other</option>
+                      </select>
+                      <ChevronDown className="absolute right-5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none" />
+                    </div>
+
+                    <div className="sm:col-span-2">
+                      <textarea 
+                        name="comment" 
+                        value={formData.comment} 
+                        onChange={handleChange} 
+                        rows={3}
+                        className="w-full px-5 py-4 md:px-6 md:py-5 bg-slate-50 border border-slate-200 rounded-xl md:rounded-2xl font-bold text-slate-700 focus:ring-2 focus:ring-[#2563EB]/20 focus:bg-white focus:border-[#2563EB] outline-none transition-all placeholder:text-slate-400 text-sm" 
+                        placeholder="How can we help you?" 
+                      />
+                    </div>
+                  </div>
+
+                  {/* BUTTONS CONTAINER */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                    {/* WHATSAPP BUTTON */}
+                    <button
+                      type="button"
+                      onClick={handleWhatsAppSubmit}
+                      className="group bg-[#25D366] text-white font-[1000] uppercase italic py-4 md:py-5 rounded-xl md:rounded-2xl flex items-center justify-center gap-3 transition-all shadow-xl shadow-green-900/20 hover:scale-[1.02] active:scale-95"
+                    >
+                      Inquire via Whatsapp
+                    </button>
+
+                    {/* EMAIL BUTTON */}
+                    <button
+                      type="button"
+                      disabled={isSubmitting}
+                      onClick={handleEmailSubmit}
+                      className="group bg-[#1A1A1A] text-white font-[1000] uppercase italic py-4 md:py-5 rounded-xl md:rounded-2xl flex items-center justify-center gap-3 transition-all shadow-xl shadow-slate-900/20 hover:bg-[#2563EB] active:scale-95 disabled:opacity-50"
+                    >
+                      {isSubmitting ? (
+                        <Loader2 className="w-5 h-5 animate-spin" />
+                      ) : (
+                        <>
+                          Inquire via Email
+                          <ArrowRight className="w-4 h-4 md:w-5 md:h-5 group-hover:translate-x-1 transition-transform" />
+                        </>
+                      )}
+                    </button>
+                  </div>
+                </form>
+              </>
+            )}
           </div>
         </div>
       </div>

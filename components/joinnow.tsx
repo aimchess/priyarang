@@ -1,12 +1,22 @@
 "use client";
 
 import React, { useState } from "react";
-import { X, CheckCircle, Loader2, ShieldCheck, ArrowRight, AlertCircle, Calendar, ChevronDown } from "lucide-react";
+import { 
+  X, 
+  CheckCircle, 
+  Loader2, 
+  ShieldCheck, 
+  ArrowRight, 
+  AlertCircle, 
+  Calendar, 
+  ChevronDown 
+} from "lucide-react";
 import { useJoinModal } from "@/src/context/JoinContext";
 import { motion, AnimatePresence } from "framer-motion";
 
 export default function JoinNowModal() {
   const { isJoinOpen, closeJoinModal } = useJoinModal();
+  
   const [formData, setFormData] = useState({
     studentName: "",
     parentName: "",
@@ -15,14 +25,16 @@ export default function JoinNowModal() {
     age: "",
     experience: "beginner",
     preferredTiming: "",
-    referralSource: "", // Replaced questions with referralSource
+    referralSource: "",
   });
+
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<"success" | "error" | "age_error" | null>(null);
 
   if (!isJoinOpen) return null;
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  // Logic for WhatsApp Button
+  const handleWhatsAppSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     
     const ageValue = parseInt(formData.age);
@@ -30,9 +42,6 @@ export default function JoinNowModal() {
       setSubmitStatus("age_error");
       return;
     }
-
-    setIsSubmitting(true);
-    setSubmitStatus(null);
 
     const whatsappMessage = `*Enrollment - PriyaRang Chess Academy*%0A` +
       `-------------------------------------------%0A` +
@@ -46,32 +55,38 @@ export default function JoinNowModal() {
       `-------------------------------------------`;
 
     const whatsappUrl = `https://wa.me/+919900514272?text=${whatsappMessage}`;
+    window.open(whatsappUrl, "_blank");
+  };
+
+  // Logic for Email Button (via Resend API)
+  const handleEmailSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    
+    const ageValue = parseInt(formData.age);
+    if (ageValue < 4 || ageValue > 16) {
+      setSubmitStatus("age_error");
+      return;
+    }
+
+    setIsSubmitting(true);
+    setSubmitStatus(null);
 
     try {
-      await fetch("YOUR_GOOGLE_SCRIPT_URL", {
+      // Assuming your Resend API route is at /api/send
+      const response = await fetch("/api/send", {
         method: "POST",
-        mode: "no-cors",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...formData, type: "Enrollment", timestamp: new Date().toISOString() }),
+        body: JSON.stringify({ 
+          ...formData, 
+          formType: "Join Form Submission" 
+        }),
       });
 
-      setSubmitStatus("success");
-      window.open(whatsappUrl, "_blank");
-
-      setTimeout(() => {
-        closeJoinModal();
-        setSubmitStatus(null);
-        setFormData({ 
-            studentName: "", 
-            parentName: "", 
-            email: "", 
-            phone: "", 
-            age: "", 
-            experience: "beginner", 
-            preferredTiming: "", 
-            referralSource: "" 
-        });
-      }, 2000);
+      if (response.ok) {
+        setSubmitStatus("success");
+      } else {
+        setSubmitStatus("error");
+      }
     } catch (err) {
       setSubmitStatus("error");
     } finally {
@@ -107,120 +122,136 @@ export default function JoinNowModal() {
           </div>
         </div>
 
-        {/* Form */}
-        <div className="p-6 md:p-10 overflow-y-auto no-scrollbar">
-          <form onSubmit={handleSubmit} className="space-y-5">
-            
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="space-y-1.5">
-                 <label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Student Name</label>
-                 <JoinInput placeholder="Student Name" required value={formData.studentName} onChange={(e: any) => setFormData({...formData, studentName: e.target.value})} />
+        {/* Form Body */}
+        <div className="p-6 md:p-10 overflow-y-auto no-scrollbar bg-white flex-1">
+          {submitStatus === "success" ? (
+            <motion.div 
+              initial={{ opacity: 0, y: 20 }} 
+              animate={{ opacity: 1, y: 0 }}
+              className="flex flex-col items-center justify-center py-12 text-center"
+            >
+              <div className="w-20 h-20 bg-emerald-100 rounded-full flex items-center justify-center mb-6">
+                <CheckCircle className="w-10 h-10 text-emerald-600" />
               </div>
-              <div className="space-y-1.5">
-                 <label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Parent Name</label>
-                 <JoinInput placeholder="Parent Name" required value={formData.parentName} onChange={(e: any) => setFormData({...formData, parentName: e.target.value})} />
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="space-y-1.5">
-                 <label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Contact Number</label>
-                 <JoinInput type="tel" placeholder="WhatsApp Number" required value={formData.phone} onChange={(e: any) => setFormData({...formData, phone: e.target.value})} />
-              </div>
-              <div className="space-y-1.5">
-                 <label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Child's Age</label>
-                 <JoinInput type="number" placeholder="Age (4-16)" required value={formData.age} onChange={(e: any) => setFormData({...formData, age: e.target.value})} />
-              </div>
-            </div>
-
-            {/* PREFERRED TIMING */}
-            <div className="space-y-1.5 p-4 bg-blue-50 rounded-2xl border border-blue-100">
-              <label className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-blue-600">
-                <Calendar size={12} /> Preferred Class Timing
-              </label>
-              <JoinInput 
-                placeholder="e.g. Tue/Thu 6:00 PM or Weekends" 
-                required 
-                className="bg-white border-blue-200 focus:ring-blue-500"
-                value={formData.preferredTiming} 
-                onChange={(e: any) => setFormData({...formData, preferredTiming: e.target.value})} 
-              />
-              <p className="text-[9px] text-blue-400 font-bold italic">*We will try to match your preference based on slot availability.</p>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-               {/* Current Level */}
-              <div className="space-y-1.5">
-                <label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Current Chess Level</label>
-                <div className="relative">
-                  <select 
-                    className="w-full px-5 py-4 bg-slate-50 border border-slate-200 rounded-2xl font-bold text-sm outline-none focus:ring-2 focus:ring-blue-500/20 focus:bg-white focus:border-blue-500 transition-all text-slate-700 appearance-none cursor-pointer"
-                    value={formData.experience}
-                    onChange={(e) => setFormData({...formData, experience: e.target.value})}
-                  >
-                    <option value="basic">Basic (0 - 500)</option>
-                    <option value="beginner">Beginner (500 - 700)</option>
-                    <option value="novice">Novice (700 - 1000)</option>
-                    <option value="transitional">Transitional (1000 - 1300)</option>
-                    <option value="intermediate">Intermediate (1300 - 1600)</option>
-                    <option value="advanced">Advanced (1600 - 1900)</option>
-                    <option value="expert">Expert (1900 - 2200)</option>
-                    <option value="master">Master (Above 2200)</option>
-                  </select>
-                  <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none" />
-                </div>
-              </div>
-
-              {/* Referral Source Dropdown (NEW) */}
-              <div className="space-y-1.5">
-                <label className="text-[10px] font-black uppercase tracking-widest text-slate-400">How did you hear about us?</label>
-                <div className="relative">
-                  <select 
-                    required
-                    className="w-full px-5 py-4 bg-slate-50 border border-slate-200 rounded-2xl font-bold text-sm outline-none focus:ring-2 focus:ring-blue-500/20 focus:bg-white focus:border-blue-500 transition-all text-slate-700 appearance-none cursor-pointer"
-                    value={formData.referralSource}
-                    onChange={(e) => setFormData({...formData, referralSource: e.target.value})}
-                  >
-                    <option value="" disabled>--Select--</option>
-                    <option value="Reference">Reference</option>
-                    <option value="Instagram">Instagram</option>
-                    <option value="Facebook">Facebook</option>
-                    <option value="Google / Website">Google / Website</option>
-                    <option value="Academy Center">Academy Center</option>
-                    <option value="Other">Other</option>
-                  </select>
-                  <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none" />
-                </div>
-              </div>
-            </div>
-
-            <div className="pt-2">
-              <AnimatePresence>
-                {submitStatus === "age_error" && (
-                  <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mb-4 p-4 bg-red-50 text-red-700 rounded-2xl text-xs font-bold border border-red-100 flex items-center gap-2">
-                    <AlertCircle size={16} /> Age must be between 4 and 16 years.
-                  </motion.div>
-                )}
-              </AnimatePresence>
-
-              <button
-                type="submit"
-                disabled={isSubmitting}
-                className="w-full bg-blue-600 text-white font-[1000] uppercase italic py-5 rounded-[2rem] transition-all shadow-xl hover:bg-slate-900 flex items-center justify-center gap-4 text-sm"
+              <h3 className="text-2xl font-[1000] text-slate-900 uppercase italic tracking-tighter mb-2">
+                Message sent successfully.
+              </h3>
+              <p className="text-slate-500 font-bold uppercase text-xs tracking-widest">
+                We’ll get back to you soon.
+              </p>
+              <button 
+                onClick={closeJoinModal}
+                className="mt-8 bg-slate-900 text-white px-8 py-4 rounded-2xl font-[1000] uppercase italic text-sm transition-all active:scale-95"
               >
-                {isSubmitting ? <Loader2 className="w-6 h-6 animate-spin" /> : (
-                  <>Complete Registration <ArrowRight className="w-5 h-5" /></>
-                )}
+                Close Window
               </button>
-            </div>
-            
-            <div className="flex items-center justify-center gap-3">
-                <ShieldCheck className="w-4 h-4 text-blue-600" />
-                <p className="text-[9px] font-black uppercase text-slate-400 tracking-widest">
-                  Secure Enrollment • Instant Confirmation
-                </p>
-            </div>
-          </form>
+            </motion.div>
+          ) : (
+            <form className="space-y-5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="space-y-1.5">
+                   <label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Student Name</label>
+                   <JoinInput placeholder="Student Name" value={formData.studentName} onChange={(e: any) => setFormData({...formData, studentName: e.target.value})} />
+                </div>
+                <div className="space-y-1.5">
+                   <label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Parent Name</label>
+                   <JoinInput placeholder="Parent Name" value={formData.parentName} onChange={(e: any) => setFormData({...formData, parentName: e.target.value})} />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="space-y-1.5">
+                   <label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Email Address</label>
+                   <JoinInput type="email" placeholder="Email Address" value={formData.email} onChange={(e: any) => setFormData({...formData, email: e.target.value})} />
+                </div>
+                <div className="space-y-1.5">
+                   <label className="text-[10px] font-black uppercase tracking-widest text-slate-400">WhatsApp Number</label>
+                   <JoinInput type="tel" placeholder="WhatsApp Number" value={formData.phone} onChange={(e: any) => setFormData({...formData, phone: e.target.value})} />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 gap-4">
+                <div className="space-y-1.5">
+                   <label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Child's Age</label>
+                   <JoinInput type="number" placeholder="Age (4-16)" value={formData.age} onChange={(e: any) => setFormData({...formData, age: e.target.value})} />
+                </div>
+                <div className="space-y-1.5">
+                   <label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Heard from?</label>
+                   <div className="relative">
+                    <select 
+                      className="w-full px-5 py-4 bg-slate-50 border border-slate-200 rounded-2xl font-bold text-sm outline-none focus:ring-2 focus:ring-blue-500/20 focus:bg-white focus:border-blue-500 transition-all text-slate-700 appearance-none cursor-pointer"
+                      value={formData.referralSource}
+                      onChange={(e) => setFormData({...formData, referralSource: e.target.value})}
+                    >
+                      <option value="" disabled>Select</option>
+                      <option value="Reference">Reference</option>
+                      <option value="Instagram">Instagram</option>
+                      <option value="Facebook">Facebook</option>
+                      <option value="Google">Google</option>
+                      <option value="Other">Other</option>
+                    </select>
+                    <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none" />
+                  </div>
+                </div>
+              </div>
+
+              <div className="space-y-1.5 p-4 bg-blue-50 rounded-2xl border border-blue-100">
+                <label className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-blue-600">
+                  <Calendar size={12} /> Preferred Class Timing
+                </label>
+                <JoinInput 
+                  placeholder="e.g. Tue/Thu 6:00 PM or Weekends" 
+                  className="bg-white border-blue-200 focus:ring-blue-500"
+                  value={formData.preferredTiming} 
+                  onChange={(e: any) => setFormData({...formData, preferredTiming: e.target.value})} 
+                />
+              </div>
+
+              <div className="pt-2">
+                <AnimatePresence>
+                  {submitStatus === "age_error" && (
+                    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mb-4 p-4 bg-red-50 text-red-700 rounded-2xl text-xs font-bold border border-red-100 flex items-center gap-2">
+                      <AlertCircle size={16} /> Age must be between 4 and 16 years.
+                    </motion.div>
+                  )}
+                  {submitStatus === "error" && (
+                    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mb-4 p-4 bg-red-50 text-red-700 rounded-2xl text-xs font-bold border border-red-100 flex items-center gap-2">
+                      <AlertCircle size={16} /> Error sending email. Please use WhatsApp.
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+
+                {/* TWO BUTTON LAYOUT */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <button
+                    type="button"
+                    onClick={handleWhatsAppSubmit}
+                    className="w-full bg-[#25D366] text-white font-[1000] uppercase italic py-5 rounded-[2rem] transition-all shadow-xl shadow-emerald-500/20 hover:scale-[1.02] active:scale-95 flex items-center justify-center gap-4 text-sm"
+                  >
+                    Join via Whatsapp
+                  </button>
+                  
+                  <button
+                    type="button"
+                    disabled={isSubmitting}
+                    onClick={handleEmailSubmit}
+                    className="w-full bg-blue-600 text-white font-[1000] uppercase italic py-5 rounded-[2rem] transition-all shadow-xl shadow-blue-500/20 hover:bg-slate-900 active:scale-95 disabled:opacity-50 flex items-center justify-center gap-4 text-sm"
+                  >
+                    {isSubmitting ? <Loader2 className="w-6 h-6 animate-spin" /> : (
+                      <>Join via Email <ArrowRight className="w-5 h-5" /></>
+                    )}
+                  </button>
+                </div>
+              </div>
+              
+              <div className="flex items-center justify-center gap-3">
+                  <ShieldCheck className="w-4 h-4 text-blue-600" />
+                  <p className="text-[9px] font-black uppercase text-slate-400 tracking-widest">
+                    Secure Enrollment • Academy Official
+                  </p>
+              </div>
+            </form>
+          )}
         </div>
       </motion.div>
     </div>
@@ -230,6 +261,7 @@ export default function JoinNowModal() {
 const JoinInput = ({ className, ...props }: any) => (
   <input 
     {...props}
+    required
     className={`w-full px-5 py-4 bg-slate-50 border border-slate-200 rounded-2xl font-bold text-sm outline-none focus:ring-2 focus:ring-blue-500/20 focus:bg-white focus:border-blue-500 transition-all placeholder:text-slate-300 text-slate-700 ${className}`}
   />
 );
