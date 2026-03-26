@@ -68,10 +68,10 @@ export default function ServicesPage() {
                 </ul>
                 {/* 3. Changed Link to button with openDemoModal */}
                 <button
-                  onClick={openDemoModal}
+                  onClick={openJoinModal}
                   className="w-full py-4 bg-[#1A1A1A] text-white rounded-2xl font-black uppercase tracking-widest hover:bg-[#2563EB] active:scale-95 transition-all text-xs flex items-center justify-center"
                 >
-                  Book Private Session
+                  Enroll Private Session
                 </button>
               </div>
             </motion.div>

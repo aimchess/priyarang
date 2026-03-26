@@ -48,6 +48,10 @@ const faqData = [
     answer: "We recommend two sessions per week for optimal learning. Each session lasts 40 minutes for 1:1 classes and 1 hour for group classes with more than two students. For 1:1 classes, timings and schedules are flexible.",
   },
   {
+    question: "Can my kid play offline tournaments after learning only online?",
+    answer: "Yes. Practicing on a physical chessboard for some time will easily solve the board vision issue and help your child adjust smoothly to offline tournaments.",
+  },
+  {
     question: "Will students receive a certificate after completing the course?",
     answer: "Yes, we provide PriyaRang certified certificates upon course completion.",
   },

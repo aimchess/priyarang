@@ -257,7 +257,7 @@ export const BLOG_POSTS = [
   desc: "A smart way to turn screen time into productive learning while building critical thinking, focus, and confidence.",
   date: "Mar 26, 2026",
   author: "Anish PV",
-  image: "/online-chess.jpg",
+  image: "/online.png",
   content: `Online chess coaching for kids worldwide is a powerful way to turn screen time into meaningful learning. Chess helps children develop critical thinking, concentration, problem-solving skills, and confidence — all while having fun.
 
 With online classes, kids can learn from expert coaches from anywhere in the world. Structured lessons cover openings, tactics, checkmates, and endgames, ensuring steady improvement at every level.

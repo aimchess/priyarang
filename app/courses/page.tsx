@@ -1,6 +1,7 @@
 import GrowthPathway from "@/components/benefit";
 import DemoBookingCTA from "@/components/demo-booking-cta";
 import CoursesSection from "@/components/events-preview";
+import CurriculumSection from "@/components/stat-co";
 import TestimonialsSection from "@/components/testimonials-section";
 import Curriculum from "@/components/ui/CarriclulamBanner";
 import  MasteryPath  from "@/components/ui/mastery";
@@ -11,6 +12,7 @@ export default function CarriculamPage() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100 py-14">
       <Curriculum />
+      <CurriculumSection/>
       <CoursesSection />
       
       

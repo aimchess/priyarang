@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { Star, ShieldCheck, Users, Globe, Sparkles, Zap, ArrowRight, MousePointer2, ArrowUpRight } from "lucide-react";
+import { Star, ShieldCheck, Users, Globe, Sparkles, Zap } from "lucide-react";
 import { useDemoModal } from "@/context/DemoContext";
 import { useJoinModal } from "@/src/context/JoinContext";
 
@@ -29,6 +29,27 @@ export default function HeroSection() {
   const { openDemoModal } = useDemoModal();
   const { openJoinModal } = useJoinModal();
 
+  // --- BRAIN POWER ANIMATION SETTINGS ---
+  const bpText = "brain power";
+  const bpLetters = bpText.split("");
+
+  const containerVariants = {
+    animate: { transition: { staggerChildren: 0.1 } },
+  };
+
+  const letterVariants = {
+    initial: { color: "#0F172A" }, // Slate-900 base
+    animate: {
+      color: ["#0F172A", "#2563EB", "#60A5FA", "#2563EB", "#0F172A"],
+      transition: {
+        duration: 1.2,
+        repeat: Infinity,
+        repeatDelay: 2,
+        ease: "easeInOut",
+      },
+    },
+  };
+
   return (
     <section className="relative min-h-screen bg-[#F8FBFF] flex items-center pt-29 md:pt-40 pb-12 md:pb-20 overflow-hidden font-sans">
       
@@ -51,7 +72,6 @@ export default function HeroSection() {
             <motion.div 
               animate={{ y: [0, -8, 0] }}
               transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-              /* Maintained your exact wrapper sizing logic */
               className="relative z-10 p-1.5 md:p-4 bg-white rounded-[1.2rem] md:rounded-[3rem] border-b-[3px] md:border-b-[12px] border-r-[1.5px] md:border-r-[6px] border-slate-200 w-65 h-65 md:w-full md:h-auto md:aspect-square"
             >
               <div className="rounded-[1rem] md:rounded-[2.5rem] relative w-full h-full overflow-hidden">
@@ -64,19 +84,17 @@ export default function HeroSection() {
                 />
               </div>
 
-              {/* --- JOIN NOW BUTTON ON LEFT OF IMAGE --- */}
+              {/* JOIN NOW BUTTON */}
               <motion.button
-  whileHover={{ x: -5 }}
-  onClick={openJoinModal}
-  className="absolute -left-8 md:-left-8 top-7 md:top-4 -translate-y-1/2 z-30 bg-[#2563EB] text-white px-4 py-3 md:px-7 md:py-4 rounded-xl md:rounded-2xl shadow-2xl flex items-center gap-3 border border-white/10 group"
->
-  
-
-  <span className="text-[10px] md:text-lg font-[1000] uppercase italic tracking-tighter">
-    Join Now
-  </span>
-  <Sparkles size={16} className="md:w-5 md:h-5 group-hover:rotate-12 transition-transform" />
-</motion.button>
+                whileHover={{ x: -5 }}
+                onClick={openJoinModal}
+                className="absolute -left-8 md:-left-8 top-7 md:top-4 -translate-y-1/2 z-30 bg-[#2563EB] text-white px-4 py-3 md:px-7 md:py-4 rounded-xl md:rounded-2xl shadow-2xl flex items-center gap-3 border border-white/10 group"
+              >
+                <span className="text-[10px] md:text-lg font-[1000] uppercase italic tracking-tighter">
+                  Join Now
+                </span>
+                <Sparkles size={16} className="md:w-5 md:h-5 group-hover:rotate-12 transition-transform" />
+              </motion.button>
               
               {/* Branding Tag */}
               <div className="absolute -top-1.5 -right-7 md:-top-6 md:-right-4 flex flex-col items-end z-20 scale-[0.65] md:scale-100 origin-bottom-right">
@@ -109,9 +127,26 @@ export default function HeroSection() {
               <span className="text-[#F59E0B]">!</span>
             </motion.h1>
 
-            <p className="text-sm md:text-xl text-slate-600 max-w-xl font-bold mx-auto lg:mx-0 leading-snug md:leading-relaxed">
-              We turn screen time into <span className="text-slate-900 underline decoration-[#F59E0B] decoration-4 underline-offset-4">brain power</span>. Join 2,000+ kids learning strategy through play.
-            </p>
+            <div className="text-sm md:text-xl text-slate-600 max-w-xl font-bold mx-auto lg:mx-0 leading-snug md:leading-relaxed">
+              We turn screen time into{" "}
+              <motion.span 
+                variants={containerVariants} 
+                initial="initial" 
+                animate="animate"
+                className="inline-flex"
+              >
+                {bpLetters.map((char, index) => (
+                  <motion.span
+                    key={index}
+                    variants={letterVariants}
+                    style={{ marginRight: char === " " ? "0.3em" : "0" }}
+                  >
+                    {char}
+                  </motion.span>
+                ))}
+              </motion.span>
+              . Join 2,000+ kids learning strategy through play.
+            </div>
 
             <div className="flex flex-col sm:flex-row gap-4 md:gap-6 items-center lg:items-start">
               <button 

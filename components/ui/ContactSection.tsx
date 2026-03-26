@@ -10,7 +10,10 @@ import {
   ChevronDown,
   CheckCircle,
   Loader2,
-  MessageCircle 
+  MessageCircle,
+  Trophy,
+  Users,
+  Target
 } from 'lucide-react';
 
 const ContactSection: React.FC = () => {
@@ -19,7 +22,9 @@ const ContactSection: React.FC = () => {
     kidName: "",
     kidAge: "", 
     email: "",
-    phone: "", // Changed from waNumber to phone
+    phone: "",
+    chessLevel: "", // Added Level mapping to your image
+    classType: "Group Batch", // Default selection
     referralSource: "",
     comment: "",
   });
@@ -32,35 +37,23 @@ const ContactSection: React.FC = () => {
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  // Comprehensive Validation
   const validateForm = () => {
-    const { parentName, kidName, kidAge, email, phone, referralSource, comment } = formData;
+    const { parentName, kidName, kidAge, email, phone, chessLevel, classType, referralSource, comment } = formData;
     
-    // 1. Check for empty fields
-    if (!parentName || !kidName || !kidAge || !email || !phone || !referralSource || !comment) {
-      alert("Please fill in all fields before submitting.");
+    if (!parentName || !kidName || !kidAge || !email || !phone || !chessLevel || !classType || !referralSource || !comment) {
+      alert("Please fill in all fields (including Level and Class Type) before submitting.");
       return false;
     }
 
-    // 2. Email Validation
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(email)) {
       alert("Please enter a valid email address.");
       return false;
     }
 
-    // 3. Phone Validation (10-14 digits)
-    const phoneCleaned = phone.replace(/\s/g, "");
     const phoneRegex = /^\+?[0-9]{10,14}$/;
-    if (!phoneRegex.test(phoneCleaned)) {
+    if (!phoneRegex.test(phone.replace(/\s/g, ""))) {
       alert("Please enter a valid phone number (at least 10 digits).");
-      return false;
-    }
-
-    // 4. Age Validation (4-16)
-    const ageValue = parseInt(kidAge);
-    if (ageValue < 4 || ageValue > 16 || isNaN(ageValue)) {
-      alert("Student Age must be between 4 and 16 years.");
       return false;
     }
 
@@ -76,6 +69,8 @@ const ContactSection: React.FC = () => {
       `*Parent Name:* ${formData.parentName}%0A` +
       `*Student Name:* ${formData.kidName}%0A` +
       `*Student Age:* ${formData.kidAge}%0A` + 
+      `*Chess Level:* ${formData.chessLevel}%0A` + 
+      `*Class Type:* ${formData.classType}%0A` + 
       `*Email:* ${formData.email}%0A` +
       `*Phone:* ${formData.phone}%0A` +
       `*Heard From:* ${formData.referralSource}%0A` + 
@@ -117,6 +112,7 @@ const ContactSection: React.FC = () => {
   return (
     <section className="py-12 md:py-24 bg-white relative overflow-hidden font-sans">
       
+      {/* Background Decor */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-[8rem] sm:text-[15rem] md:text-[25rem] font-[1000] text-slate-50 leading-none select-none -z-0 tracking-tighter uppercase italic pointer-events-none opacity-40 sm:opacity-100 whitespace-nowrap">
         ENROLL
       </div>
@@ -182,19 +178,55 @@ const ContactSection: React.FC = () => {
               </div>
             ) : (
               <>
-                <div className="mb-8 md:mb-12 space-y-2 text-center lg:text-left">
+                <div className="mb-8 md:mb-10 space-y-2 text-center lg:text-left">
                    <h3 className="text-3xl md:text-4xl font-[1000] text-[#1A1A1A] uppercase italic tracking-tighter">Inquiry Form</h3>
-                   <p className="text-xs md:text-sm font-bold text-slate-400 uppercase tracking-widest">Let's Start a Conversation.</p>
+                   <p className="text-xs md:text-sm font-bold text-slate-400 uppercase tracking-widest">Let's map out your chess journey.</p>
                 </div>
 
-                <form className="space-y-5 md:space-y-6">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6">
+                <form className="space-y-4 md:space-y-5">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-5">
+                    
                     <div className="sm:col-span-2">
                       <EditorialInput name="parentName" value={formData.parentName} onChange={handleChange} placeholder="Parent Name *" />
                     </div>
                     
                     <EditorialInput name="kidName" value={formData.kidName} onChange={handleChange} placeholder="Student Name *" />
                     <EditorialInput name="kidAge" type="number" value={formData.kidAge} onChange={handleChange} placeholder="Student Age *" />
+
+                    {/* Chess Level Dropdown */}
+                    <div className="relative">
+                      <select 
+                        name="chessLevel"
+                        value={formData.chessLevel}
+                        onChange={handleChange}
+                        className="w-full px-5 py-4 md:px-6 md:py-5 bg-slate-50 border border-slate-200 rounded-xl md:rounded-2xl font-bold text-slate-700 focus:ring-2 focus:ring-[#2563EB]/20 focus:bg-white focus:border-[#2563EB] outline-none transition-all appearance-none cursor-pointer text-sm"
+                      >
+                        <option value="" disabled>Current Chess Level *</option>
+                        <option value="Level 1: Basic (0-500)">Level 1: Basic (0-500)</option>
+                        <option value="Level 2: Beginner (500-700)">Level 2: Beginner (500-700)</option>
+                        <option value="Level 3: Novice (700-1000)">Level 3: Novice (700-1000)</option>
+                        <option value="Level 4: Transitional (1000-1300)">Level 4: Transitional (1000-1300)</option>
+                        <option value="Level 5: Intermediate (1300-1600)">Level 5: Intermediate (1300-1600)</option>
+                        <option value="Level 6: Advanced (1600-1900)">Level 6: Advanced (1600-1900)</option>
+                        <option value="Level 7: Expert (1900-2200)">Level 7: Expert (1900-2200)</option>
+                        <option value="Level 8: Master (Above 2200)">Level 8: Master (Above 2200)</option>
+                      </select>
+                      <Trophy className="absolute right-5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none" />
+                    </div>
+
+                    {/* Class Type Dropdown */}
+                    <div className="relative">
+                      <select 
+                        name="classType"
+                        value={formData.classType}
+                        onChange={handleChange}
+                        className="w-full px-5 py-4 md:px-6 md:py-5 bg-slate-50 border border-slate-200 rounded-xl md:rounded-2xl font-bold text-slate-700 focus:ring-2 focus:ring-[#2563EB]/20 focus:bg-white focus:border-[#2563EB] outline-none transition-all appearance-none cursor-pointer text-sm"
+                      >
+                        <option value="Group Batch">Group Batch (Regular)</option>
+                        <option value="1:1 Individual Class">1:1 Individual Class (Premium)</option>
+                      </select>
+                      <Users className="absolute right-5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none" />
+                    </div>
                     
                     <EditorialInput name="email" type="email" value={formData.email} onChange={handleChange} placeholder="Email Address *" />
                     <EditorialInput name="phone" type="tel" value={formData.phone} onChange={handleChange} placeholder="Phone Number *" />
@@ -223,7 +255,7 @@ const ContactSection: React.FC = () => {
                         onChange={handleChange} 
                         rows={3}
                         className="w-full px-5 py-4 md:px-6 md:py-5 bg-slate-50 border border-slate-200 rounded-xl md:rounded-2xl font-bold text-slate-700 focus:ring-2 focus:ring-[#2563EB]/20 focus:bg-white focus:border-[#2563EB] outline-none transition-all placeholder:text-slate-400 text-sm" 
-                        placeholder="How can we help you? *" 
+                        placeholder="Additional details (Optional) *" 
                       />
                     </div>
                   </div>
@@ -235,7 +267,7 @@ const ContactSection: React.FC = () => {
                       className="group bg-[#25D366] text-white font-[1000] uppercase italic py-4 md:py-5 rounded-xl md:rounded-2xl flex items-center justify-center gap-3 transition-all shadow-xl shadow-green-900/20 hover:scale-[1.02] active:scale-95"
                     >
                       <MessageCircle className="w-5 h-5" />
-                      Inquire via Whatsapp
+                      Whatsapp Inquiry
                     </button>
 
                     <button
@@ -249,7 +281,7 @@ const ContactSection: React.FC = () => {
                       ) : (
                         <>
                           <Mail className="w-5 h-5" />
-                          Inquire via Email
+                          Email Inquiry
                           <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                         </>
                       )}
