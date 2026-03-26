@@ -10,7 +10,7 @@ import {
   ChevronDown,
   CheckCircle,
   Loader2,
-  MessageCircle // WhatsApp Icon
+  MessageCircle 
 } from 'lucide-react';
 
 const ContactSection: React.FC = () => {
@@ -19,7 +19,7 @@ const ContactSection: React.FC = () => {
     kidName: "",
     kidAge: "", 
     email: "",
-    waNumber: "",
+    phone: "", // Changed from waNumber to phone
     referralSource: "",
     comment: "",
   });
@@ -32,17 +32,41 @@ const ContactSection: React.FC = () => {
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  // Validation Logic: Checks if any required field is empty
+  // Comprehensive Validation
   const validateForm = () => {
-    const { parentName, kidName, kidAge, email, waNumber, referralSource, comment } = formData;
-    if (!parentName || !kidName || !kidAge || !email || !waNumber || !referralSource || !comment) {
+    const { parentName, kidName, kidAge, email, phone, referralSource, comment } = formData;
+    
+    // 1. Check for empty fields
+    if (!parentName || !kidName || !kidAge || !email || !phone || !referralSource || !comment) {
       alert("Please fill in all fields before submitting.");
       return false;
     }
+
+    // 2. Email Validation
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+      alert("Please enter a valid email address.");
+      return false;
+    }
+
+    // 3. Phone Validation (10-14 digits)
+    const phoneCleaned = phone.replace(/\s/g, "");
+    const phoneRegex = /^\+?[0-9]{10,14}$/;
+    if (!phoneRegex.test(phoneCleaned)) {
+      alert("Please enter a valid phone number (at least 10 digits).");
+      return false;
+    }
+
+    // 4. Age Validation (4-16)
+    const ageValue = parseInt(kidAge);
+    if (ageValue < 4 || ageValue > 16 || isNaN(ageValue)) {
+      alert("Student Age must be between 4 and 16 years.");
+      return false;
+    }
+
     return true;
   };
 
-  // HANDLER: WhatsApp Submission
   const handleWhatsAppSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!validateForm()) return;
@@ -53,7 +77,7 @@ const ContactSection: React.FC = () => {
       `*Student Name:* ${formData.kidName}%0A` +
       `*Student Age:* ${formData.kidAge}%0A` + 
       `*Email:* ${formData.email}%0A` +
-      `*WhatsApp:* ${formData.waNumber}%0A` +
+      `*Phone:* ${formData.phone}%0A` +
       `*Heard From:* ${formData.referralSource}%0A` + 
       `*Comment:* ${formData.comment}%0A` +
       `-------------------------------------------`;
@@ -62,7 +86,6 @@ const ContactSection: React.FC = () => {
     window.open(whatsappUrl, "_blank");
   };
 
-  // HANDLER: Email Submission (Resend API)
   const handleEmailSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!validateForm()) return;
@@ -85,7 +108,6 @@ const ContactSection: React.FC = () => {
         alert("Failed to send email. Please try WhatsApp.");
       }
     } catch (error) {
-      console.error("Error sending email:", error);
       alert("An error occurred. Please try again or use WhatsApp.");
     } finally {
       setIsSubmitting(false);
@@ -95,7 +117,6 @@ const ContactSection: React.FC = () => {
   return (
     <section className="py-12 md:py-24 bg-white relative overflow-hidden font-sans">
       
-      {/* --- BACKGROUND GHOST DECAL --- */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-[8rem] sm:text-[15rem] md:text-[25rem] font-[1000] text-slate-50 leading-none select-none -z-0 tracking-tighter uppercase italic pointer-events-none opacity-40 sm:opacity-100 whitespace-nowrap">
         ENROLL
       </div>
@@ -104,7 +125,7 @@ const ContactSection: React.FC = () => {
         
         <div className="flex flex-col lg:flex-row rounded-[2rem] md:rounded-[3.5rem] overflow-hidden shadow-2xl shadow-blue-900/10 border border-slate-100 bg-white min-h-[700px]">
           
-          {/* LEFT COLUMN: BRANDED INFO */}
+          {/* LEFT COLUMN */}
           <div className="w-full lg:w-[40%] bg-[#1A1A1A] p-8 sm:p-10 md:p-16 text-white flex flex-col justify-between relative overflow-hidden shrink-0">
             <div className="absolute top-0 right-0 w-48 h-48 md:w-64 md:h-64 bg-[#2563EB]/20 rounded-full blur-[60px] md:blur-[80px] -z-0" />
             
@@ -122,7 +143,7 @@ const ContactSection: React.FC = () => {
               <div className="space-y-6 md:space-y-8">
                 <ContactInfoItem icon={<Phone />} label="Direct Line" value="+91 99005 14272" href="tel:+919900514272" />
                 <ContactInfoItem icon={<Mail />} label="Academic Support" value="contact@priyarang.com" href="mailto:contact@priyarang.com" />
-                <ContactInfoItem icon={<MapPin />} label="Global HQ" value="Bengaluru, Karnataka" href="https://maps.app.goo.gl/YourActualGoogleMapsLink" />
+                <ContactInfoItem icon={<MapPin />} label="Global HQ" value="Bengaluru, Karnataka" href="#" />
               </div>
             </div>
 
@@ -137,7 +158,7 @@ const ContactSection: React.FC = () => {
             </div>
           </div>
 
-          {/* RIGHT COLUMN: FORM / CONFIRMATION */}
+          {/* RIGHT COLUMN */}
           <div className="w-full lg:w-[60%] p-6 sm:p-10 md:p-16 bg-white flex flex-col justify-center">
             {isSubmitted ? (
               <div className="flex flex-col items-center text-center space-y-6 animate-in fade-in zoom-in duration-500">
@@ -169,19 +190,18 @@ const ContactSection: React.FC = () => {
                 <form className="space-y-5 md:space-y-6">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6">
                     <div className="sm:col-span-2">
-                      <EditorialInput name="parentName" value={formData.parentName} onChange={handleChange} placeholder="Parent Name *" required />
+                      <EditorialInput name="parentName" value={formData.parentName} onChange={handleChange} placeholder="Parent Name *" />
                     </div>
                     
-                    <EditorialInput name="kidName" value={formData.kidName} onChange={handleChange} placeholder="Student Name *" required />
-                    <EditorialInput name="kidAge" type="number" value={formData.kidAge} onChange={handleChange} placeholder="Student Age *" required />
+                    <EditorialInput name="kidName" value={formData.kidName} onChange={handleChange} placeholder="Student Name *" />
+                    <EditorialInput name="kidAge" type="number" value={formData.kidAge} onChange={handleChange} placeholder="Student Age *" />
                     
-                    <EditorialInput name="email" type="email" value={formData.email} onChange={handleChange} placeholder="Email Address *" required />
-                    <EditorialInput name="waNumber" type="tel" value={formData.waNumber} onChange={handleChange} placeholder="WhatsApp Number *" required />
+                    <EditorialInput name="email" type="email" value={formData.email} onChange={handleChange} placeholder="Email Address *" />
+                    <EditorialInput name="phone" type="tel" value={formData.phone} onChange={handleChange} placeholder="Phone Number *" />
                     
                     <div className="sm:col-span-2 relative">
                       <select 
                         name="referralSource"
-                        required
                         value={formData.referralSource}
                         onChange={handleChange}
                         className="w-full px-5 py-4 md:px-6 md:py-5 bg-slate-50 border border-slate-200 rounded-xl md:rounded-2xl font-bold text-slate-700 focus:ring-2 focus:ring-[#2563EB]/20 focus:bg-white focus:border-[#2563EB] outline-none transition-all appearance-none cursor-pointer text-sm"
@@ -199,7 +219,6 @@ const ContactSection: React.FC = () => {
                     <div className="sm:col-span-2">
                       <textarea 
                         name="comment" 
-                        required
                         value={formData.comment} 
                         onChange={handleChange} 
                         rows={3}
@@ -209,9 +228,7 @@ const ContactSection: React.FC = () => {
                     </div>
                   </div>
 
-                  {/* BUTTONS CONTAINER */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-                    {/* WHATSAPP BUTTON */}
                     <button
                       type="button"
                       onClick={handleWhatsAppSubmit}
@@ -221,7 +238,6 @@ const ContactSection: React.FC = () => {
                       Inquire via Whatsapp
                     </button>
 
-                    {/* EMAIL BUTTON */}
                     <button
                       type="button"
                       disabled={isSubmitting}
@@ -249,6 +265,7 @@ const ContactSection: React.FC = () => {
   );
 };
 
+// Sub-components
 const ContactInfoItem = ({ icon, label, value, href }: { icon: React.ReactElement, label: string, value: string, href?: string }) => (
   <div className="flex items-start gap-4 md:gap-6 group">
     <div className="w-10 h-10 md:w-14 md:h-14 bg-white/5 rounded-xl md:rounded-2xl flex items-center justify-center text-[#F59E0B] border border-white/10 group-hover:bg-[#2563EB] group-hover:text-white transition-all shadow-lg shrink-0">
@@ -257,14 +274,7 @@ const ContactInfoItem = ({ icon, label, value, href }: { icon: React.ReactElemen
     <div className="space-y-0.5 md:space-y-1">
       <span className="block text-[8px] md:text-[10px] font-black text-slate-500 uppercase tracking-widest">{label}</span>
       {href ? (
-        <a 
-          href={href} 
-          className="text-base md:text-xl font-[1000] italic tracking-tighter group-hover:text-[#2563EB] transition-colors block"
-          target={href.startsWith('http') ? "_blank" : undefined}
-          rel={href.startsWith('http') ? "noopener noreferrer" : undefined}
-        >
-          {value}
-        </a>
+        <a href={href} className="text-base md:text-xl font-[1000] italic tracking-tighter group-hover:text-[#2563EB] transition-colors block">{value}</a>
       ) : (
         <p className="text-base md:text-xl font-[1000] italic tracking-tighter group-hover:text-[#2563EB] transition-colors">{value}</p>
       )}

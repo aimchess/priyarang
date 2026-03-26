@@ -257,7 +257,26 @@ export const BLOG_POSTS = [
     - The move is obvious
     - You are recapturing a piece
     - It is opening theory you already know well.`
-  }
+  },
+  {
+  id: 16,
+  slug: "online-chess-coaching-for-kids-worldwide",
+  category: "Training",
+  title: "Online Chess Coaching for Kids Worldwide",
+  desc: "A smart way to turn screen time into productive learning while building critical thinking, focus, and confidence.",
+  date: "Mar 26, 2026",
+  author: "Anish PV",
+  image: "/online-chess.jpg",
+  content: `Online chess coaching for kids worldwide is a powerful way to turn screen time into meaningful learning. Chess helps children develop critical thinking, concentration, problem-solving skills, and confidence — all while having fun.
+
+With online classes, kids can learn from expert coaches from anywhere in the world. Structured lessons cover openings, tactics, checkmates, and endgames, ensuring steady improvement at every level.
+
+Flexible timings, interactive tools, and personalized attention make online chess training convenient and effective for modern families.
+
+With the right guidance and a bit of practice on a physical board, children can confidently participate in tournaments and grow both academically and mentally.
+
+Give your child a smart advantage — start their chess journey today.`
+}
 ];
 
 export default function BlogPage() {

@@ -35,17 +35,36 @@ export default function JoinNowModal() {
 
   if (!isJoinOpen) return null;
 
-  // STRICT VALIDATION: Check if all fields are filled
+  // COMPREHENSIVE VALIDATION
   const validateForm = () => {
     const { studentName, parentName, email, phone, age, preferredTiming, referralSource } = formData;
+    
+    // 1. Check for empty fields
     if (!studentName || !parentName || !email || !phone || !age || !preferredTiming || !referralSource) {
       alert("Please fill in all fields before submitting.");
       return false;
     }
 
+    // 2. Email Validation (Regex)
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+      alert("Please enter a valid email address.");
+      return false;
+    }
+
+    // 3. Phone Validation (10-14 digits, optional +)
+    const phoneCleaned = phone.replace(/\s/g, ""); // Remove spaces
+    const phoneRegex = /^\+?[0-9]{10,14}$/;
+    if (!phoneRegex.test(phoneCleaned)) {
+      alert("Please enter a valid phone number (at least 10 digits).");
+      return false;
+    }
+
+    // 4. Age Check
     const ageValue = parseInt(age);
     if (ageValue < 4 || ageValue > 16 || isNaN(ageValue)) {
       setSubmitStatus("age_error");
+      alert("Student Age must be between 4 and 16 years.");
       return false;
     }
     
@@ -72,7 +91,7 @@ export default function JoinNowModal() {
     window.open(whatsappUrl, "_blank");
   };
 
-  // Logic for Email Button (via Resend API)
+  // Logic for Email Button
   const handleEmailSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!validateForm()) return;
@@ -94,9 +113,11 @@ export default function JoinNowModal() {
         setSubmitStatus("success");
       } else {
         setSubmitStatus("error");
+        alert("Something went wrong. Please try again or use WhatsApp.");
       }
     } catch (err) {
       setSubmitStatus("error");
+      alert("Network error. Please check your connection.");
     } finally {
       setIsSubmitting(false);
     }
@@ -173,14 +194,14 @@ export default function JoinNowModal() {
                    <JoinInput type="email" placeholder="Email Address" value={formData.email} onChange={(e: any) => setFormData({...formData, email: e.target.value})} />
                 </div>
                 <div className="space-y-1.5">
-                   <label className="text-[10px] font-black uppercase tracking-widest text-slate-400 pl-1">WhatsApp Number *</label>
-                   <JoinInput type="tel" placeholder="WhatsApp Number" value={formData.phone} onChange={(e: any) => setFormData({...formData, phone: e.target.value})} />
+                   <label className="text-[10px] font-black uppercase tracking-widest text-slate-400 pl-1">Phone Number *</label>
+                   <JoinInput type="tel" placeholder="Whatsapp Preferred" value={formData.phone} onChange={(e: any) => setFormData({...formData, phone: e.target.value})} />
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-1.5">
-                   <label className="text-[10px] font-black uppercase tracking-widest text-slate-400 pl-1">Child's Age *</label>
+                   <label className="text-[10px] font-black uppercase tracking-widest text-slate-400 pl-1">Student Age *</label>
                    <JoinInput type="number" placeholder="Age (4-16)" value={formData.age} onChange={(e: any) => setFormData({...formData, age: e.target.value})} />
                 </div>
                 <div className="space-y-1.5">
@@ -223,16 +244,9 @@ export default function JoinNowModal() {
                       <AlertCircle size={16} /> Age must be between 4 and 16 years.
                     </motion.div>
                   )}
-                  {submitStatus === "error" && (
-                    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mb-4 p-4 bg-red-50 text-red-700 rounded-2xl text-xs font-bold border border-red-100 flex items-center gap-2">
-                      <AlertCircle size={16} /> Error sending email. Please try WhatsApp.
-                    </motion.div>
-                  )}
                 </AnimatePresence>
 
-                {/* TWO BUTTON LAYOUT */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  {/* WHATSAPP BUTTON */}
                   <button
                     type="button"
                     onClick={handleWhatsAppSubmit}
@@ -242,7 +256,6 @@ export default function JoinNowModal() {
                     Join via Whatsapp
                   </button>
                   
-                  {/* EMAIL BUTTON */}
                   <button
                     type="button"
                     disabled={isSubmitting}

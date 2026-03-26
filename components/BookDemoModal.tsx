@@ -34,20 +34,36 @@ export default function BookDemoModal() {
 
   if (!isOpen) return null;
 
-  // Validation function to ensure ALL fields are filled and age is correct
+  // Comprehensive Validation Function
   const validateForm = () => {
     const { studentName, parentName, email, phone, age, preferredTiming, referralSource } = formData;
     
-    // Check if any field is empty
+    // 1. Check if any field is empty
     if (!studentName || !parentName || !email || !phone || !age || !preferredTiming || !referralSource) {
       alert("Please fill in all mandatory fields before submitting.");
       return false;
     }
 
-    // Check Age specifically
+    // 2. Email Validation (Regex)
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+      alert("Please enter a valid email address.");
+      return false;
+    }
+
+    // 3. Phone Validation (Checks for at least 10 digits, allows + prefix)
+    const phoneCleaned = phone.replace(/\s/g, ""); // remove spaces for check
+    const phoneRegex = /^\+?[0-9]{10,14}$/;
+    if (!phoneRegex.test(phoneCleaned)) {
+      alert("Please enter a valid phone number (e.g., +91 99000 00000).");
+      return false;
+    }
+
+    // 4. Age Check
     const ageValue = parseInt(age);
     if (ageValue < 4 || ageValue > 16 || isNaN(ageValue)) {
       setSubmitStatus("age_error");
+      alert("Student age must be between 4 and 16 years.");
       return false;
     }
     
@@ -95,9 +111,11 @@ export default function BookDemoModal() {
         setIsEmailSent(true);
       } else {
         setSubmitStatus("error");
+        alert("Something went wrong. Please try again or use WhatsApp.");
       }
     } catch (err) {
       setSubmitStatus("error");
+      alert("Connection error. Please check your internet.");
     } finally {
       setIsSubmitting(false);
     }
@@ -125,7 +143,7 @@ export default function BookDemoModal() {
               <h3 className="text-2xl sm:text-4xl md:text-5xl font-[1000] text-[#1A1A1A] uppercase italic leading-none tracking-tighter">
                 Free <span className="text-[#2563EB]">Demo.</span>
               </h3>
-              <p className="text-slate-500 text-xs md:text-sm font-bold">Thank You for Your Interest. Let's Start a Conversation.</p>
+              <p className="text-slate-500 text-xs md:text-sm font-bold">Start your child's grandmaster journey today.</p>
             </div>
             
             <button onClick={closeDemoModal} className="w-10 h-10 md:w-12 md:h-12 rounded-xl md:rounded-2xl bg-white border border-slate-200 flex items-center justify-center hover:bg-red-500 hover:text-white transition-all shadow-sm group shrink-0">
@@ -134,7 +152,7 @@ export default function BookDemoModal() {
           </div>
         </div>
 
-        {/* Form Body / Confirmation Page */}
+        {/* Form Body */}
         <div className="p-6 md:p-10 overflow-y-auto no-scrollbar bg-white">
           <AnimatePresence mode="wait">
             {isEmailSent ? (
@@ -168,7 +186,6 @@ export default function BookDemoModal() {
                      <label className="text-[9px] md:text-[10px] font-black uppercase tracking-widest text-slate-400 pl-1">Student Name *</label>
                      <EditorialInput 
                         placeholder="Enter full name" 
-                        required 
                         value={formData.studentName}
                         onChange={(e: any) => setFormData({...formData, studentName: e.target.value})}
                       />
@@ -177,7 +194,6 @@ export default function BookDemoModal() {
                      <label className="text-[9px] md:text-[10px] font-black uppercase tracking-widest text-slate-400 pl-1">Parent Name *</label>
                      <EditorialInput 
                         placeholder="Enter guardian name" 
-                        required 
                         value={formData.parentName}
                         onChange={(e: any) => setFormData({...formData, parentName: e.target.value})}
                       />
@@ -190,17 +206,15 @@ export default function BookDemoModal() {
                      <EditorialInput 
                         type="email"
                         placeholder="name@email.com" 
-                        required 
                         value={formData.email}
                         onChange={(e: any) => setFormData({...formData, email: e.target.value})}
                       />
                   </div>
                   <div className="space-y-1.5">
-                     <label className="text-[9px] md:text-[10px] font-black uppercase tracking-widest text-slate-400 pl-1">Phone Number *</label>
+                     <label className="text-[9px] md:text-[10px] font-black uppercase tracking-widest text-slate-400 pl-1">Whatsapp Preferred *</label>
                      <EditorialInput 
                         type="tel"
                         placeholder="+91 00000 00000" 
-                        required 
                         value={formData.phone}
                         onChange={(e: any) => setFormData({...formData, phone: e.target.value})}
                       />
@@ -209,11 +223,10 @@ export default function BookDemoModal() {
                 
                 <div className="grid grid-cols-2 gap-4 md:gap-5">
                   <div className="space-y-1.5">
-                    <label className="text-[9px] md:text-[10px] font-black uppercase tracking-widest text-slate-400 pl-1">Child's Age (4-16) *</label>
+                    <label className="text-[9px] md:text-[10px] font-black uppercase tracking-widest text-slate-400 pl-1">Student Age (4-16) *</label>
                     <EditorialInput 
                       type="number" 
                       placeholder="e.g. 8" 
-                      required
                       value={formData.age}
                       onChange={(e: any) => setFormData({...formData, age: e.target.value})}
                     />
@@ -222,7 +235,6 @@ export default function BookDemoModal() {
                     <label className="text-[9px] md:text-[10px] font-black uppercase tracking-widest text-slate-400 pl-1">Preferred Timing *</label>
                     <EditorialInput 
                       placeholder="e.g. Weekends 5pm" 
-                      required
                       value={formData.preferredTiming}
                       onChange={(e: any) => setFormData({...formData, preferredTiming: e.target.value})}
                     />
@@ -251,7 +263,6 @@ export default function BookDemoModal() {
                   <label className="text-[9px] md:text-[10px] font-black uppercase tracking-widest text-slate-400 pl-1">How did you hear about us? *</label>
                   <div className="relative">
                     <select 
-                      required
                       className="w-full px-4 md:px-6 py-3.5 md:py-4 bg-slate-50 border border-slate-200 rounded-xl md:rounded-2xl font-bold text-xs md:text-sm outline-none appearance-none cursor-pointer text-slate-700"
                       value={formData.referralSource}
                       onChange={(e) => setFormData({...formData, referralSource: e.target.value})}
@@ -280,7 +291,6 @@ export default function BookDemoModal() {
                   </AnimatePresence>
 
                   <div className="flex flex-col sm:flex-row gap-4">
-                    {/* WhatsApp Button */}
                     <button
                       type="button"
                       onClick={handleWhatsApp}
@@ -290,7 +300,6 @@ export default function BookDemoModal() {
                       Book via Whatsapp
                     </button>
 
-                    {/* Email Button */}
                     <button
                       type="submit"
                       disabled={isSubmitting}
@@ -325,7 +334,6 @@ export default function BookDemoModal() {
 const EditorialInput = (props: React.InputHTMLAttributes<HTMLInputElement>) => (
   <input 
     {...props}
-    required
     className="w-full px-4 md:px-6 py-3.5 md:py-4 bg-slate-50 border border-slate-200 rounded-xl md:rounded-2xl font-bold text-xs md:text-sm outline-none focus:ring-2 focus:ring-[#2563EB]/20 focus:bg-white focus:border-[#2563EB] transition-all placeholder:text-slate-300 text-slate-700"
   />
 );
