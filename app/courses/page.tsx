@@ -1,5 +1,6 @@
 import GrowthPathway from "@/components/benefit";
 import DemoBookingCTA from "@/components/demo-booking-cta";
+import DiscountOfferSection from "@/components/discout";
 import CoursesSection from "@/components/events-preview";
 import CurriculumSection from "@/components/stat-co";
 import TestimonialsSection from "@/components/testimonials-section";
@@ -14,6 +15,7 @@ export default function CarriculamPage() {
       <Curriculum />
       <CurriculumSection/>
       <CoursesSection />
+      <DiscountOfferSection/>
       
       
       <GrowthPathway/>

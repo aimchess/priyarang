@@ -91,7 +91,7 @@ const policies = [
   {
     id: "10",
     title: "Fee Policy",
-    desc: "Fees paid through the website are processed through secure payment gateways. Any applicable transaction charges will be borne by the payer. Fees are generally non-refundable once paid. Access to classes will be provided only after successful payment confirmation. Monthly fees must be paid in advance to ensure classes continue without interruption.",
+    desc: "Fees paid through the website are processed through secure payment gateways. Any applicable transaction charges will be borne by the payer. Fees are generally non-refundable once paid. Access to classes will be provided only after successful payment confirmation. Monthly fees must be paid in advance to ensure classes continue without interruption. Your monthly fee is fixed for the first year. After one year, fees may be updated as per the academy’s policy",
     icon: <RefreshCcw className="w-6 h-6 text-pink-600" />,
     color: "border-amber-200"
   },

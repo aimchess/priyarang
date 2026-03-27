@@ -38,9 +38,9 @@ export default function HeroSection() {
   };
 
   const letterVariants = {
-    initial: { color: "#0F172A" }, // Slate-900 base
+    initial: { color: "#F97316" }, // Updated to Orange
     animate: {
-      color: ["#0F172A", "#2563EB", "#60A5FA", "#2563EB", "#0F172A"],
+      color: ["#F97316", "#EA580C", "#FDBA74", "#EA580C", "#F97316"], // Updated to Orange sequence
       transition: {
         duration: 1.2,
         repeat: Infinity,
@@ -139,7 +139,10 @@ export default function HeroSection() {
                   <motion.span
                     key={index}
                     variants={letterVariants}
-                    style={{ marginRight: char === " " ? "0.3em" : "0" }}
+                    style={{ 
+                      marginRight: char === " " ? "0.3em" : "0",
+                      fontWeight: "900" // Optional: makes the orange text pop more
+                    }}
                   >
                     {char}
                   </motion.span>

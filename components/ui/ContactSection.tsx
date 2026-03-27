@@ -13,7 +13,9 @@ import {
   MessageCircle,
   Trophy,
   Users,
-  Target
+  Globe,
+  MonitorPlay,
+  FileText
 } from 'lucide-react';
 
 const ContactSection: React.FC = () => {
@@ -23,37 +25,54 @@ const ContactSection: React.FC = () => {
     kidAge: "", 
     email: "",
     phone: "",
-    chessLevel: "", // Added Level mapping to your image
-    classType: "Group Batch", // Default selection
+    country: "India", // Default India
+    chessLevel: "", 
+    classType: "Group Class", 
     referralSource: "",
     comment: "",
+    agreedToTerms: false,
+    isOnlineUnderstood: false,
   });
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
+    const { name, value, type } = e.target;
+    
+    if (type === 'checkbox') {
+      const checked = (e.target as HTMLInputElement).checked;
+      setFormData((prev) => ({ ...prev, [name]: checked }));
+    } else {
+      setFormData((prev) => ({ ...prev, [name]: value }));
+    }
   };
 
   const validateForm = () => {
-    const { parentName, kidName, kidAge, email, phone, chessLevel, classType, referralSource, comment } = formData;
+    const { 
+      parentName, kidName, kidAge, email, phone, 
+      country, chessLevel, classType, referralSource, 
+      comment, agreedToTerms, isOnlineUnderstood 
+    } = formData;
     
-    if (!parentName || !kidName || !kidAge || !email || !phone || !chessLevel || !classType || !referralSource || !comment) {
-      alert("Please fill in all fields (including Level and Class Type) before submitting.");
+    if (!parentName || !kidName || !kidAge || !email || !phone || !country || !chessLevel || !classType || !referralSource || !comment) {
+      alert("Please fill in all mandatory fields.");
+      return false;
+    }
+
+    if (!agreedToTerms) {
+      alert("Please agree to the terms and conditions.");
+      return false;
+    }
+
+    if (!isOnlineUnderstood) {
+      alert("Please confirm that you understand classes are online.");
       return false;
     }
 
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(email)) {
       alert("Please enter a valid email address.");
-      return false;
-    }
-
-    const phoneRegex = /^\+?[0-9]{10,14}$/;
-    if (!phoneRegex.test(phone.replace(/\s/g, ""))) {
-      alert("Please enter a valid phone number (at least 10 digits).");
       return false;
     }
 
@@ -69,12 +88,14 @@ const ContactSection: React.FC = () => {
       `*Parent Name:* ${formData.parentName}%0A` +
       `*Student Name:* ${formData.kidName}%0A` +
       `*Student Age:* ${formData.kidAge}%0A` + 
+      `*Country:* ${formData.country}%0A` + 
       `*Chess Level:* ${formData.chessLevel}%0A` + 
       `*Class Type:* ${formData.classType}%0A` + 
       `*Email:* ${formData.email}%0A` +
       `*Phone:* ${formData.phone}%0A` +
       `*Heard From:* ${formData.referralSource}%0A` + 
       `*Comment:* ${formData.comment}%0A` +
+      `*Online Classes Understood:* Yes%0A` +
       `-------------------------------------------`;
 
     const whatsappUrl = `https://wa.me/+919900514272?text=${message}`;
@@ -103,7 +124,7 @@ const ContactSection: React.FC = () => {
         alert("Failed to send email. Please try WhatsApp.");
       }
     } catch (error) {
-      alert("An error occurred. Please try again or use WhatsApp.");
+      alert("An error occurred. Please try again.");
     } finally {
       setIsSubmitting(false);
     }
@@ -193,6 +214,24 @@ const ContactSection: React.FC = () => {
                     <EditorialInput name="kidName" value={formData.kidName} onChange={handleChange} placeholder="Student Name *" />
                     <EditorialInput name="kidAge" type="number" value={formData.kidAge} onChange={handleChange} placeholder="Student Age *" />
 
+                    {/* Country Dropdown */}
+                    <div className="relative">
+                      <select 
+                        name="country"
+                        value={formData.country}
+                        onChange={handleChange}
+                        className="w-full px-5 py-4 md:px-6 md:py-5 bg-slate-50 border border-slate-200 rounded-xl md:rounded-2xl font-bold text-slate-700 focus:ring-2 focus:ring-[#2563EB]/20 focus:bg-white focus:border-[#2563EB] outline-none transition-all appearance-none cursor-pointer text-sm"
+                      >
+                        <option value="India">India</option>
+                        <option value="United States">United States</option>
+                        <option value="United Kingdom">United Kingdom</option>
+                        <option value="Canada">Canada</option>
+                        <option value="Australia">Australia</option>
+                        <option value="Others">Others</option>
+                      </select>
+                      <Globe className="absolute right-5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none" />
+                    </div>
+
                     {/* Chess Level Dropdown */}
                     <div className="relative">
                       <select 
@@ -215,15 +254,15 @@ const ContactSection: React.FC = () => {
                     </div>
 
                     {/* Class Type Dropdown */}
-                    <div className="relative">
+                    <div className="relative sm:col-span-2">
                       <select 
                         name="classType"
                         value={formData.classType}
                         onChange={handleChange}
                         className="w-full px-5 py-4 md:px-6 md:py-5 bg-slate-50 border border-slate-200 rounded-xl md:rounded-2xl font-bold text-slate-700 focus:ring-2 focus:ring-[#2563EB]/20 focus:bg-white focus:border-[#2563EB] outline-none transition-all appearance-none cursor-pointer text-sm"
                       >
-                        <option value="Group Batch">Group Batch (Regular)</option>
-                        <option value="1:1 Individual Class">1:1 Individual Class (Premium)</option>
+                        <option value="Group Class">Group Class (Regular)</option>
+                        <option value="1:1 Individual Class (Premium)">1:1 Individual Class (Premium)</option>
                       </select>
                       <Users className="absolute right-5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none" />
                     </div>
@@ -255,12 +294,52 @@ const ContactSection: React.FC = () => {
                         onChange={handleChange} 
                         rows={3}
                         className="w-full px-5 py-4 md:px-6 md:py-5 bg-slate-50 border border-slate-200 rounded-xl md:rounded-2xl font-bold text-slate-700 focus:ring-2 focus:ring-[#2563EB]/20 focus:bg-white focus:border-[#2563EB] outline-none transition-all placeholder:text-slate-400 text-sm" 
-                        placeholder="Additional details (Optional) *" 
+                        placeholder="How can we help you ? *" 
                       />
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                  {/* CHECKBOXES */}
+                  <div className="space-y-3 pt-2">
+                    <label className="flex items-center gap-3 cursor-pointer group">
+                      <div className="relative">
+                        <input 
+                          type="checkbox" 
+                          name="isOnlineUnderstood" 
+                          checked={formData.isOnlineUnderstood} 
+                          onChange={handleChange} 
+                          className="peer sr-only"
+                        />
+                        <div className="w-5 h-5 border-2 border-slate-200 rounded-md bg-slate-50 peer-checked:bg-[#2563EB] peer-checked:border-[#2563EB] transition-all flex items-center justify-center">
+                           <MonitorPlay size={12} className="text-white opacity-0 peer-checked:opacity-100" />
+                        </div>
+                      </div>
+                       <div className="flex items-center gap-2">
+                                          <MonitorPlay size={14} className="text-blue-600" />
+                                          <p className="text-[10px]  md:text-xs font-black text-slate-500 uppercase tracking-tight group-hover:text-slate-700 transition-colors">I understand classes are online</p>
+                                        </div>
+                    </label>
+
+                    <label className="flex items-center gap-3 cursor-pointer group">
+                      <div className="relative">
+                        <input 
+                          type="checkbox" 
+                          name="agreedToTerms" 
+                          checked={formData.agreedToTerms} 
+                          onChange={handleChange} 
+                          className="peer sr-only"
+                        />
+                        <div className="w-5 h-5 border-2 border-slate-200 rounded-md bg-slate-50 peer-checked:bg-[#2563EB] peer-checked:border-[#2563EB] transition-all flex items-center justify-center">
+                           <FileText size={12} className="text-white opacity-0 peer-checked:opacity-100" />
+                        </div>
+                      </div>
+                      <span className="text-[10px] md:text-xs font-black text-slate-500 uppercase tracking-tight group-hover:text-slate-700 transition-colors">
+                        By submitting the form you agree to our terms and conditions
+                      </span>
+                    </label>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4">
                     <button
                       type="button"
                       onClick={handleWhatsAppSubmit}

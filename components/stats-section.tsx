@@ -15,6 +15,10 @@ import { motion, AnimatePresence } from "framer-motion";
 
 const faqData = [
   {
+    question: "What are the details of the course?",
+    answer: "Our course includes 8 levels, 8 online classes per month (2 classes per week, 1 hour each), and weekly tournaments conducted on Saturdays and Sundays.",
+  },
+  {
     question: "Why online chess is better for kids?",
     answer: "Online chess offers instant game analysis, faster understanding of concepts, access to global tournaments from home, and interactive tools like digital puzzle races that keep kids engaged far longer than traditional boards.",
   },
