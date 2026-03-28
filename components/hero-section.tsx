@@ -38,9 +38,9 @@ export default function HeroSection() {
   };
 
   const letterVariants = {
-    initial: { color: "#F97316" }, // Updated to Orange
+    initial: { color: "#F59E0B" }, // Matched to Exclamation Mark
     animate: {
-      color: ["#F97316", "#EA580C", "#FDBA74", "#EA580C", "#F97316"], // Updated to Orange sequence
+      color: ["#F59E0B", "#FBBF24", "#D97706", "#FBBF24", "#F59E0B"], // Pulsing within the Amber (#F59E0B) family
       transition: {
         duration: 1.2,
         repeat: Infinity,
@@ -141,7 +141,7 @@ export default function HeroSection() {
                     variants={letterVariants}
                     style={{ 
                       marginRight: char === " " ? "0.3em" : "0",
-                      fontWeight: "900" // Optional: makes the orange text pop more
+                      fontWeight: "900" 
                     }}
                   >
                     {char}

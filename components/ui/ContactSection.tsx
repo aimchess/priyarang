@@ -15,7 +15,9 @@ import {
   Users,
   Globe,
   MonitorPlay,
-  FileText
+  FileText,
+  UserCircle,
+  GraduationCap
 } from 'lucide-react';
 
 const ContactSection: React.FC = () => {
@@ -25,7 +27,7 @@ const ContactSection: React.FC = () => {
     kidAge: "", 
     email: "",
     phone: "",
-    country: "India", // Default India
+    country: "India", 
     chessLevel: "", 
     classType: "Group Class", 
     referralSource: "",
@@ -199,22 +201,28 @@ const ContactSection: React.FC = () => {
               </div>
             ) : (
               <>
-                <div className="mb-8 md:mb-10 space-y-2 text-center lg:text-left">
-                   <h3 className="text-3xl md:text-4xl font-[1000] text-[#1A1A1A] uppercase italic tracking-tighter">Inquiry Form</h3>
-                   <p className="text-xs md:text-sm font-bold text-slate-400 uppercase tracking-widest">Let's map out your chess journey.</p>
+                <div className="mb-8 md:mb-10 text-center space-y-1">
+                   <h3 className="text-3xl md:text-4xl font-[1000] text-[#1A1A1A] uppercase italic tracking-tighter leading-none">Inquiry Form</h3>
+                   <p className="text-[10px] md:text-xs font-bold text-slate-400 uppercase tracking-widest">Start a conversation with our team</p>
                 </div>
 
-                <form className="space-y-4 md:space-y-5">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-5">
-                    
-                    <div className="sm:col-span-2">
-                      <EditorialInput name="parentName" value={formData.parentName} onChange={handleChange} placeholder="Parent Name *" />
+                <form className="space-y-6">
+                  {/* GROUP 1: PARENT INFO */}
+                  <div className="space-y-4">
+                    <div className="flex items-center gap-2 pb-1 border-b border-slate-50">
+                      <UserCircle size={14} className="text-slate-400" />
+                      <h4 className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">Parent / Contact Info</h4>
                     </div>
                     
-                    <EditorialInput name="kidName" value={formData.kidName} onChange={handleChange} placeholder="Student Name *" />
-                    <EditorialInput name="kidAge" type="number" value={formData.kidAge} onChange={handleChange} placeholder="Student Age *" />
+                    <div className="grid grid-cols-1 gap-4">
+                      <EditorialInput name="parentName" value={formData.parentName} onChange={handleChange} placeholder="Parent Full Name *" />
+                    </div>
 
-                    {/* Country Dropdown */}
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <EditorialInput name="email" type="email" value={formData.email} onChange={handleChange} placeholder="Email Address *" />
+                      <EditorialInput name="phone" type="tel" value={formData.phone} onChange={handleChange} placeholder="Phone Number *" />
+                    </div>
+
                     <div className="relative">
                       <select 
                         name="country"
@@ -231,63 +239,80 @@ const ContactSection: React.FC = () => {
                       </select>
                       <Globe className="absolute right-5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none" />
                     </div>
+                  </div>
 
-                    {/* Chess Level Dropdown */}
-                    <div className="relative">
-                      <select 
-                        name="chessLevel"
-                        value={formData.chessLevel}
-                        onChange={handleChange}
-                        className="w-full px-5 py-4 md:px-6 md:py-5 bg-slate-50 border border-slate-200 rounded-xl md:rounded-2xl font-bold text-slate-700 focus:ring-2 focus:ring-[#2563EB]/20 focus:bg-white focus:border-[#2563EB] outline-none transition-all appearance-none cursor-pointer text-sm"
-                      >
-                        <option value="" disabled>Current Chess Level *</option>
-                        <option value="Level 1: Basic (0-500)">Level 1: Basic (0-500)</option>
-                        <option value="Level 2: Beginner (500-700)">Level 2: Beginner (500-700)</option>
-                        <option value="Level 3: Novice (700-1000)">Level 3: Novice (700-1000)</option>
-                        <option value="Level 4: Transitional (1000-1300)">Level 4: Transitional (1000-1300)</option>
-                        <option value="Level 5: Intermediate (1300-1600)">Level 5: Intermediate (1300-1600)</option>
-                        <option value="Level 6: Advanced (1600-1900)">Level 6: Advanced (1600-1900)</option>
-                        <option value="Level 7: Expert (1900-2200)">Level 7: Expert (1900-2200)</option>
-                        <option value="Level 8: Master (Above 2200)">Level 8: Master (Above 2200)</option>
-                      </select>
-                      <Trophy className="absolute right-5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none" />
+                  {/* GROUP 2: STUDENT PROFILE */}
+                  <div className="space-y-4">
+                    <div className="flex items-center gap-2 pb-1 border-b border-slate-50">
+                      <GraduationCap size={14} className="text-[#2563EB]" />
+                      <h4 className="text-[10px] font-black uppercase tracking-[0.2em] text-[#2563EB]">Student Profile</h4>
                     </div>
 
-                    {/* Class Type Dropdown */}
-                    <div className="relative sm:col-span-2">
-                      <select 
-                        name="classType"
-                        value={formData.classType}
-                        onChange={handleChange}
-                        className="w-full px-5 py-4 md:px-6 md:py-5 bg-slate-50 border border-slate-200 rounded-xl md:rounded-2xl font-bold text-slate-700 focus:ring-2 focus:ring-[#2563EB]/20 focus:bg-white focus:border-[#2563EB] outline-none transition-all appearance-none cursor-pointer text-sm"
-                      >
-                        <option value="Group Class">Group Class (Regular)</option>
-                        <option value="1:1 Individual Class (Premium)">1:1 Individual Class (Premium)</option>
-                      </select>
-                      <Users className="absolute right-5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none" />
-                    </div>
-                    
-                    <EditorialInput name="email" type="email" value={formData.email} onChange={handleChange} placeholder="Email Address *" />
-                    <EditorialInput name="phone" type="tel" value={formData.phone} onChange={handleChange} placeholder="Phone Number *" />
-                    
-                    <div className="sm:col-span-2 relative">
-                      <select 
-                        name="referralSource"
-                        value={formData.referralSource}
-                        onChange={handleChange}
-                        className="w-full px-5 py-4 md:px-6 md:py-5 bg-slate-50 border border-slate-200 rounded-xl md:rounded-2xl font-bold text-slate-700 focus:ring-2 focus:ring-[#2563EB]/20 focus:bg-white focus:border-[#2563EB] outline-none transition-all appearance-none cursor-pointer text-sm"
-                      >
-                        <option value="" disabled>How did you hear about us? *</option>
-                        <option value="Reference">Reference</option>
-                        <option value="Instagram">Instagram</option>
-                        <option value="Facebook">Facebook</option>
-                        <option value="Google / Website">Google / Website</option>
-                        <option value="Other">Other</option>
-                      </select>
-                      <ChevronDown className="absolute right-5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none" />
+                    <div className="grid grid-cols-1 sm:grid-cols-12 gap-4">
+                      <div className="sm:col-span-8">
+                        <EditorialInput name="kidName" value={formData.kidName} onChange={handleChange} placeholder="Student Name *" />
+                      </div>
+                      <div className="sm:col-span-4">
+                        <EditorialInput name="kidAge" type="number" value={formData.kidAge} onChange={handleChange} placeholder="Age *" />
+                      </div>
                     </div>
 
-                    <div className="sm:col-span-2">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div className="relative">
+                        <select 
+                          name="chessLevel"
+                          value={formData.chessLevel}
+                          onChange={handleChange}
+                          className="w-full px-5 py-4 md:px-6 md:py-5 bg-slate-50 border border-slate-200 rounded-xl md:rounded-2xl font-bold text-slate-700 focus:ring-2 focus:ring-[#2563EB]/20 focus:bg-white focus:border-[#2563EB] outline-none transition-all appearance-none cursor-pointer text-sm"
+                        >
+                          <option value="" disabled>Current Chess Level *</option>
+                          <option value="Level 1: Basic (0-500)">Level 1: Basic (0-500)</option>
+                          <option value="Level 2: Beginner (500-700)">Level 2: Beginner (500-700)</option>
+                          <option value="Level 3: Novice (700-1000)">Level 3: Novice (700-1000)</option>
+                          <option value="Level 4: Transitional (1000-1300)">Level 4: Transitional (1000-1300)</option>
+                          <option value="Level 5: Intermediate (1300-1600)">Level 5: Intermediate (1300-1600)</option>
+                          <option value="Level 6: Advanced (1600-1900)">Level 6: Advanced (1600-1900)</option>
+                          <option value="Level 7: Expert (1900-2200)">Level 7: Expert (1900-2200)</option>
+                          <option value="Level 8: Master (Above 2200)">Level 8: Master (Above 2200)</option>
+                        </select>
+                        <Trophy className="absolute right-5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none" />
+                      </div>
+
+                      <div className="relative">
+                        <select 
+                          name="classType"
+                          value={formData.classType}
+                          onChange={handleChange}
+                          className="w-full px-5 py-4 md:px-6 md:py-5 bg-slate-50 border border-slate-200 rounded-xl md:rounded-2xl font-bold text-slate-700 focus:ring-2 focus:ring-[#2563EB]/20 focus:bg-white focus:border-[#2563EB] outline-none transition-all appearance-none cursor-pointer text-sm"
+                        >
+                          <option value="Group Class">Group Class (Regular)</option>
+                          <option value="1:1 Individual Class (Premium)">1:1 Individual Class (Premium)</option>
+                        </select>
+                        <Users className="absolute right-5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none" />
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* GROUP 3: LOGISTICS */}
+                  <div className="space-y-4">
+                    <div className="grid grid-cols-1 gap-4">
+                      <div className="relative">
+                        <select 
+                          name="referralSource"
+                          value={formData.referralSource}
+                          onChange={handleChange}
+                          className="w-full px-5 py-4 md:px-6 md:py-5 bg-slate-50 border border-slate-200 rounded-xl md:rounded-2xl font-bold text-slate-700 focus:ring-2 focus:ring-[#2563EB]/20 focus:bg-white focus:border-[#2563EB] outline-none transition-all appearance-none cursor-pointer text-sm"
+                        >
+                          <option value="" disabled>How did you hear about us? *</option>
+                          <option value="Reference">Reference</option>
+                          <option value="Instagram">Instagram</option>
+                          <option value="Facebook">Facebook</option>
+                          <option value="Google / Website">Google / Website</option>
+                          <option value="Other">Other</option>
+                        </select>
+                        <ChevronDown className="absolute right-5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none" />
+                      </div>
+
                       <textarea 
                         name="comment" 
                         value={formData.comment} 
@@ -301,8 +326,8 @@ const ContactSection: React.FC = () => {
 
                   {/* CHECKBOXES */}
                   <div className="space-y-3 pt-2">
-                    <label className="flex items-center gap-3 cursor-pointer group">
-                      <div className="relative">
+                    <label className="flex items-start gap-3 cursor-pointer group">
+                      <div className="relative mt-0.5">
                         <input 
                           type="checkbox" 
                           name="isOnlineUnderstood" 
@@ -314,14 +339,13 @@ const ContactSection: React.FC = () => {
                            <MonitorPlay size={12} className="text-white opacity-0 peer-checked:opacity-100" />
                         </div>
                       </div>
-                       <div className="flex items-center gap-2">
-                                          <MonitorPlay size={14} className="text-blue-600" />
-                                          <p className="text-[10px]  md:text-xs font-black text-slate-500 uppercase tracking-tight group-hover:text-slate-700 transition-colors">I understand classes are online</p>
-                                        </div>
+                      <div className="flex items-center gap-2">
+                        <p className="text-[10px] md:text-xs font-black text-slate-500 uppercase tracking-tight group-hover:text-slate-700 transition-colors">I understand classes are online via Zoom/Meet</p>
+                      </div>
                     </label>
 
-                    <label className="flex items-center gap-3 cursor-pointer group">
-                      <div className="relative">
+                    <label className="flex items-start gap-3 cursor-pointer group">
+                      <div className="relative mt-0.5">
                         <input 
                           type="checkbox" 
                           name="agreedToTerms" 

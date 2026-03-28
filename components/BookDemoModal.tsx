@@ -142,32 +142,24 @@ export default function BookDemoModal() {
              </div>
           ) : (
             <form onSubmit={handleEmailSubmit} className="space-y-4">
+              
+              {/* Parent Details Row */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div className="space-y-1">
-                  <label className="text-[9px] font-black uppercase tracking-widest text-slate-400 ml-1">Student Name *</label>
-                  <EditorialInput placeholder="Full Name" value={formData.studentName} onChange={(e) => setFormData({...formData, studentName: e.target.value})} />
-                </div>
                 <div className="space-y-1">
                   <label className="text-[9px] font-black uppercase tracking-widest text-slate-400 ml-1">Parent Name *</label>
                   <EditorialInput placeholder="Parent Name" value={formData.parentName} onChange={(e) => setFormData({...formData, parentName: e.target.value})} />
                 </div>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1">
                   <label className="text-[9px] font-black uppercase tracking-widest text-slate-400 ml-1">Email Address *</label>
                   <EditorialInput type="email" placeholder="Email Address" value={formData.email} onChange={(e) => setFormData({...formData, email: e.target.value})} />
                 </div>
+              </div>
+
+              {/* Contact & Country Row */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1">
                   <label className="text-[9px] font-black uppercase tracking-widest text-slate-400 ml-1">Phone Number *</label>
                   <EditorialInput type="tel" placeholder="WhatsApp Preferred" value={formData.phone} onChange={(e) => setFormData({...formData, phone: e.target.value})} />
-                </div>
-              </div>
-              
-              <div className="grid grid-cols-2 gap-4">
-                <div className="space-y-1">
-                  <label className="text-[9px] font-black uppercase tracking-widest text-slate-400 ml-1">Age *</label>
-                  <EditorialInput type="number" placeholder="4-16" value={formData.age} onChange={(e) => setFormData({...formData, age: e.target.value})} />
                 </div>
                 <div className="space-y-1">
                   <label className="text-[9px] font-black uppercase tracking-widest text-slate-400 ml-1">Country *</label>
@@ -189,6 +181,19 @@ export default function BookDemoModal() {
                 </div>
               </div>
 
+              {/* Student Name & Age Row */}
+              <div className="grid grid-cols-1 sm:grid-cols-12 gap-4">
+                <div className="sm:col-span-8 space-y-1">
+                  <label className="text-[9px] font-black uppercase tracking-widest text-slate-400 ml-1">Student Name *</label>
+                  <EditorialInput placeholder="Full Name" value={formData.studentName} onChange={(e) => setFormData({...formData, studentName: e.target.value})} />
+                </div>
+                <div className="sm:col-span-4 space-y-1">
+                  <label className="text-[9px] font-black uppercase tracking-widest text-slate-400 ml-1">Age *</label>
+                  <EditorialInput type="number" placeholder="4-16" value={formData.age} onChange={(e) => setFormData({...formData, age: e.target.value})} />
+                </div>
+              </div>
+
+              {/* Chess Level & Class Type Row */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1">
                   <label className="text-[9px] font-black uppercase tracking-widest text-slate-400 ml-1">Chess Level *</label>
@@ -227,6 +232,7 @@ export default function BookDemoModal() {
                 </div>
               </div>
 
+              {/* Timing & Referral Row */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1">
                   <label className="text-[9px] font-black uppercase tracking-widest text-blue-600 ml-1">Preferred Timing *</label>
