@@ -5,19 +5,13 @@ import {
   X, 
   CheckCircle, 
   Loader2, 
-  ShieldCheck, 
   ArrowRight, 
-  AlertCircle, 
   ChevronDown, 
   Mail, 
-  MessageCircle,
-  Trophy,
-  Users,
-  Globe,
-  Calendar
+  MessageCircle
 } from "lucide-react";
 import { useDemoModal } from "@/context/DemoContext";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 
 export default function BookDemoModal() {
   const { isOpen, closeDemoModal } = useDemoModal();
@@ -33,7 +27,6 @@ export default function BookDemoModal() {
     classType: "Group Class", 
     preferredTiming: "",
     referralSource: "", 
-    agreedToTerms: false,
   });
   
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -44,16 +37,11 @@ export default function BookDemoModal() {
   const validateForm = () => {
     const { 
       studentName, parentName, email, phone, age, 
-      country, experience, classType, preferredTiming, referralSource, agreedToTerms 
+      country, experience, classType, preferredTiming, referralSource 
     } = formData;
     
     if (!studentName || !parentName || !email || !phone || !age || !country || !experience || !classType || !preferredTiming || !referralSource) {
       alert("Please fill in all mandatory fields.");
-      return false;
-    }
-
-    if (!agreedToTerms) {
-      alert("Please agree to the terms and conditions to proceed.");
       return false;
     }
 
@@ -66,6 +54,7 @@ export default function BookDemoModal() {
     const ageValue = parseInt(age);
     if (ageValue < 4 || ageValue > 16 || isNaN(ageValue)) {
       setSubmitStatus("age_error");
+      alert("Age must be between 4 and 16.");
       return false;
     }
     
@@ -143,7 +132,6 @@ export default function BookDemoModal() {
           ) : (
             <form onSubmit={handleEmailSubmit} className="space-y-4">
               
-              {/* Parent Details Row */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1">
                   <label className="text-[9px] font-black uppercase tracking-widest text-slate-400 ml-1">Parent Name *</label>
@@ -155,7 +143,6 @@ export default function BookDemoModal() {
                 </div>
               </div>
 
-              {/* Contact & Country Row */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1">
                   <label className="text-[9px] font-black uppercase tracking-widest text-slate-400 ml-1">Phone Number *</label>
@@ -176,12 +163,11 @@ export default function BookDemoModal() {
                       <option value="Australia">Australia</option>
                       <option value="Others">Others</option>
                     </select>
-                    <Globe className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-300 pointer-events-none" />
+                    <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none" />
                   </div>
                 </div>
               </div>
 
-              {/* Student Name & Age Row */}
               <div className="grid grid-cols-1 sm:grid-cols-12 gap-4">
                 <div className="sm:col-span-8 space-y-1">
                   <label className="text-[9px] font-black uppercase tracking-widest text-slate-400 ml-1">Student Name *</label>
@@ -189,17 +175,24 @@ export default function BookDemoModal() {
                 </div>
                 <div className="sm:col-span-4 space-y-1">
                   <label className="text-[9px] font-black uppercase tracking-widest text-slate-400 ml-1">Age *</label>
-                  <EditorialInput type="number" placeholder="4-16" value={formData.age} onChange={(e) => setFormData({...formData, age: e.target.value})} />
+                  {/* Min 4 Max 16 added here */}
+                  <EditorialInput 
+                    type="number" 
+                    min="4" 
+                    max="16" 
+                    placeholder="4-16" 
+                    value={formData.age} 
+                    onChange={(e) => setFormData({...formData, age: e.target.value})} 
+                  />
                 </div>
               </div>
 
-              {/* Chess Level & Class Type Row */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1">
                   <label className="text-[9px] font-black uppercase tracking-widest text-slate-400 ml-1">Chess Level *</label>
                   <div className="relative">
                     <select 
-                      className="w-full px-5 py-4 bg-slate-50 border border-slate-200 rounded-2xl font-bold text-sm outline-none appearance-none cursor-pointer text-slate-700 focus:border-[#2563EB] transition-all"
+                      className={`w-full px-5 py-4 bg-slate-50 border border-slate-200 rounded-2xl font-bold text-sm outline-none appearance-none cursor-pointer transition-all ${formData.experience === "" ? "text-slate-400" : "text-slate-700"} focus:border-[#2563EB]`}
                       value={formData.experience}
                       onChange={(e) => setFormData({...formData, experience: e.target.value})}
                     >
@@ -213,7 +206,7 @@ export default function BookDemoModal() {
                       <option value="Level 7: Expert (1900-2200)">Level 7: Expert (1900-2200)</option>
                       <option value="Level 8: Master (Above 2200)">Level 8: Master (Above 2200)</option>
                     </select>
-                    <Trophy className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-300 pointer-events-none" />
+                    <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none" />
                   </div>
                 </div>
                 <div className="space-y-1">
@@ -227,25 +220,24 @@ export default function BookDemoModal() {
                       <option value="Group Class">Group Class (Regular)</option>
                       <option value="1:1 Individual Class (Premium)">1:1 Individual Class (Premium)</option>
                     </select>
-                    <Users className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-300 pointer-events-none" />
+                    <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none" />
                   </div>
                 </div>
               </div>
 
-              {/* Timing & Referral Row */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1">
-                  <label className="text-[9px] font-black uppercase tracking-widest text-blue-600 ml-1">Preferred Timing *</label>
+                  {/* Changed text-blue-600 to text-slate-400 */}
+                  <label className="text-[9px] font-black uppercase tracking-widest text-slate-400 ml-1">Preferred Timing *</label>
                   <div className="relative">
                     <EditorialInput placeholder="e.g. Weekends 5pm" value={formData.preferredTiming} onChange={(e) => setFormData({...formData, preferredTiming: e.target.value})} />
-                    <Calendar className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-300 pointer-events-none" />
                   </div>
                 </div>
                 <div className="space-y-1">
                   <label className="text-[9px] font-black uppercase tracking-widest text-slate-400 ml-1">How did you hear about us? *</label>
                   <div className="relative">
                     <select 
-                      className="w-full px-5 py-4 bg-slate-50 border border-slate-200 rounded-2xl font-bold text-sm outline-none appearance-none cursor-pointer text-slate-700 focus:border-[#2563EB] transition-all"
+                      className={`w-full px-5 py-4 bg-slate-50 border border-slate-200 rounded-2xl font-bold text-sm outline-none appearance-none cursor-pointer transition-all ${formData.referralSource === "" ? "text-slate-400" : "text-slate-700"} focus:border-[#2563EB]`}
                       value={formData.referralSource}
                       onChange={(e) => setFormData({...formData, referralSource: e.target.value})}
                     >
@@ -261,15 +253,7 @@ export default function BookDemoModal() {
                 </div>
               </div>
 
-              {/* Terms Checkbox */}
-              <div className="flex items-start gap-3 py-2 cursor-pointer" onClick={() => setFormData({...formData, agreedToTerms: !formData.agreedToTerms})}>
-                <div className={`w-5 h-5 rounded border-2 flex-shrink-0 flex items-center justify-center transition-colors ${formData.agreedToTerms ? 'bg-blue-600 border-blue-600' : 'bg-slate-50 border-slate-200'}`}>
-                   {formData.agreedToTerms && <div className="w-2 h-2 bg-white rounded-full" />}
-                </div>
-                <p className="text-[10px] font-bold text-slate-500 uppercase tracking-tight">By submitting the form you agree to our terms and conditions</p>
-              </div>
-
-              <div className="flex flex-col sm:flex-row gap-4 pt-2">
+              <div className="flex flex-col sm:flex-row gap-4 pt-6">
                 <button type="button" onClick={handleWhatsApp} className="flex-1 bg-[#25D366] text-white font-[1000] uppercase italic py-4 rounded-2xl shadow-xl hover:scale-[1.02] transition-all flex items-center justify-center gap-3 text-xs md:text-sm">
                   <MessageCircle className="w-5 h-5" /> Book via Whatsapp
                 </button>

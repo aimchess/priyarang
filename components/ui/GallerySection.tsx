@@ -41,6 +41,7 @@ const galleryImages: GalleryImage[] = [
   { id: 6, src: "/11.jpeg", alt: "Award Ceremony", category: "tournaments", title: "Award Ceremony", description: "Awarding the top performers of the season." },
   { id: 7, src: "/14.jpeg", alt: "Tournament Hall", category: "tournaments", title: "Intense Battles", description: "The atmosphere of the tournaments." },
   { id: 8, src: "/15.jpeg", alt: "Trophy", category: "tournaments", title: "The Gold Standard", description: "Taking home the prestigious gold trophy." },
+  { id: 28, src: "/image.jpeg", alt: "Chess Workshop", category: "events", title: "International Interaction", description: "Connecting with chess enthusiasts worldwide." },
   { id: 9, src: "/13.jpeg", alt: "Trophy", category: "tournaments", title: "Tournament Experiences", description: "Celebrating consistent tournament success." },
   { id: 10, src: "/17.jpeg", alt: "Fide Arbiter", category: "tournaments", title: "Official Certification", description: "Official certification ceremony with international arbiters." },
   { id: 11, src: "/18.jpeg", alt: "Chess Workshop", category: "events", title: "Podium Finish", description: "Deep dive into tactics." },

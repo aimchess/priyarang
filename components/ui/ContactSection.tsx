@@ -11,11 +11,8 @@ import {
   CheckCircle,
   Loader2,
   MessageCircle,
-  Trophy,
-  Users,
   Globe,
   MonitorPlay,
-  FileText,
   UserCircle,
   GraduationCap
 } from 'lucide-react';
@@ -32,7 +29,6 @@ const ContactSection: React.FC = () => {
     classType: "Group Class", 
     referralSource: "",
     comment: "",
-    agreedToTerms: false,
     isOnlineUnderstood: false,
   });
 
@@ -54,7 +50,7 @@ const ContactSection: React.FC = () => {
     const { 
       parentName, kidName, kidAge, email, phone, 
       country, chessLevel, classType, referralSource, 
-      comment, agreedToTerms, isOnlineUnderstood 
+      comment, isOnlineUnderstood 
     } = formData;
     
     if (!parentName || !kidName || !kidAge || !email || !phone || !country || !chessLevel || !classType || !referralSource || !comment) {
@@ -62,13 +58,14 @@ const ContactSection: React.FC = () => {
       return false;
     }
 
-    if (!agreedToTerms) {
-      alert("Please agree to the terms and conditions.");
+    if (!isOnlineUnderstood) {
+      alert("Please confirm that you understand classes are online.");
       return false;
     }
 
-    if (!isOnlineUnderstood) {
-      alert("Please confirm that you understand classes are online.");
+    const ageValue = parseInt(kidAge);
+    if (ageValue < 4 || ageValue > 16 || isNaN(ageValue)) {
+      alert("Student age must be between 4 and 16 years.");
       return false;
     }
 
@@ -237,7 +234,7 @@ const ContactSection: React.FC = () => {
                         <option value="Australia">Australia</option>
                         <option value="Others">Others</option>
                       </select>
-                      <Globe className="absolute right-5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none" />
+                      <ChevronDown className="absolute right-5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none" />
                     </div>
                   </div>
 
@@ -253,7 +250,16 @@ const ContactSection: React.FC = () => {
                         <EditorialInput name="kidName" value={formData.kidName} onChange={handleChange} placeholder="Student Name *" />
                       </div>
                       <div className="sm:col-span-4">
-                        <EditorialInput name="kidAge" type="number" value={formData.kidAge} onChange={handleChange} placeholder="Age *" />
+                        {/* Age corrected with min/max */}
+                        <EditorialInput 
+                          name="kidAge" 
+                          type="number" 
+                          min="4" 
+                          max="16" 
+                          value={formData.kidAge} 
+                          onChange={handleChange} 
+                          placeholder="Age *" 
+                        />
                       </div>
                     </div>
 
@@ -263,7 +269,7 @@ const ContactSection: React.FC = () => {
                           name="chessLevel"
                           value={formData.chessLevel}
                           onChange={handleChange}
-                          className="w-full px-5 py-4 md:px-6 md:py-5 bg-slate-50 border border-slate-200 rounded-xl md:rounded-2xl font-bold text-slate-700 focus:ring-2 focus:ring-[#2563EB]/20 focus:bg-white focus:border-[#2563EB] outline-none transition-all appearance-none cursor-pointer text-sm"
+                          className={`w-full px-5 py-4 md:px-6 md:py-5 bg-slate-50 border border-slate-200 rounded-xl md:rounded-2xl font-bold focus:ring-2 focus:ring-[#2563EB]/20 focus:bg-white focus:border-[#2563EB] outline-none transition-all appearance-none cursor-pointer text-sm ${formData.chessLevel === "" ? "text-slate-400" : "text-slate-700"}`}
                         >
                           <option value="" disabled>Current Chess Level *</option>
                           <option value="Level 1: Basic (0-500)">Level 1: Basic (0-500)</option>
@@ -275,7 +281,7 @@ const ContactSection: React.FC = () => {
                           <option value="Level 7: Expert (1900-2200)">Level 7: Expert (1900-2200)</option>
                           <option value="Level 8: Master (Above 2200)">Level 8: Master (Above 2200)</option>
                         </select>
-                        <Trophy className="absolute right-5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none" />
+                        <ChevronDown className="absolute right-5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none" />
                       </div>
 
                       <div className="relative">
@@ -288,7 +294,7 @@ const ContactSection: React.FC = () => {
                           <option value="Group Class">Group Class (Regular)</option>
                           <option value="1:1 Individual Class (Premium)">1:1 Individual Class (Premium)</option>
                         </select>
-                        <Users className="absolute right-5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none" />
+                        <ChevronDown className="absolute right-5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none" />
                       </div>
                     </div>
                   </div>
@@ -301,7 +307,7 @@ const ContactSection: React.FC = () => {
                           name="referralSource"
                           value={formData.referralSource}
                           onChange={handleChange}
-                          className="w-full px-5 py-4 md:px-6 md:py-5 bg-slate-50 border border-slate-200 rounded-xl md:rounded-2xl font-bold text-slate-700 focus:ring-2 focus:ring-[#2563EB]/20 focus:bg-white focus:border-[#2563EB] outline-none transition-all appearance-none cursor-pointer text-sm"
+                          className={`w-full px-5 py-4 md:px-6 md:py-5 bg-slate-50 border border-slate-200 rounded-xl md:rounded-2xl font-bold focus:ring-2 focus:ring-[#2563EB]/20 focus:bg-white focus:border-[#2563EB] outline-none transition-all appearance-none cursor-pointer text-sm ${formData.referralSource === "" ? "text-slate-400" : "text-slate-700"}`}
                         >
                           <option value="" disabled>How did you hear about us? *</option>
                           <option value="Reference">Reference</option>
@@ -324,7 +330,7 @@ const ContactSection: React.FC = () => {
                     </div>
                   </div>
 
-                  {/* CHECKBOXES */}
+                  {/* CHECKBOXES (Terms removed) */}
                   <div className="space-y-3 pt-2">
                     <label className="flex items-start gap-3 cursor-pointer group">
                       <div className="relative mt-0.5">
@@ -342,24 +348,6 @@ const ContactSection: React.FC = () => {
                       <div className="flex items-center gap-2">
                         <p className="text-[10px] md:text-xs font-black text-slate-500 uppercase tracking-tight group-hover:text-slate-700 transition-colors">I understand classes are online via Zoom/Meet</p>
                       </div>
-                    </label>
-
-                    <label className="flex items-start gap-3 cursor-pointer group">
-                      <div className="relative mt-0.5">
-                        <input 
-                          type="checkbox" 
-                          name="agreedToTerms" 
-                          checked={formData.agreedToTerms} 
-                          onChange={handleChange} 
-                          className="peer sr-only"
-                        />
-                        <div className="w-5 h-5 border-2 border-slate-200 rounded-md bg-slate-50 peer-checked:bg-[#2563EB] peer-checked:border-[#2563EB] transition-all flex items-center justify-center">
-                           <FileText size={12} className="text-white opacity-0 peer-checked:opacity-100" />
-                        </div>
-                      </div>
-                      <span className="text-[10px] md:text-xs font-black text-slate-500 uppercase tracking-tight group-hover:text-slate-700 transition-colors">
-                        By submitting the form you agree to our terms and conditions
-                      </span>
                     </label>
                   </div>
 
@@ -400,7 +388,6 @@ const ContactSection: React.FC = () => {
   );
 };
 
-// Sub-components
 const ContactInfoItem = ({ icon, label, value, href }: { icon: React.ReactElement, label: string, value: string, href?: string }) => (
   <div className="flex items-start gap-4 md:gap-6 group">
     <div className="w-10 h-10 md:w-14 md:h-14 bg-white/5 rounded-xl md:rounded-2xl flex items-center justify-center text-[#F59E0B] border border-white/10 group-hover:bg-[#2563EB] group-hover:text-white transition-all shadow-lg shrink-0">

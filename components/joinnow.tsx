@@ -7,13 +7,9 @@ import {
   Loader2, 
   ShieldCheck, 
   ArrowRight, 
-  Calendar, 
   ChevronDown,
   MessageCircle,
   Mail,
-  Trophy,
-  Users,
-  Globe,
   MonitorPlay,
   UserCircle,
   GraduationCap
@@ -35,7 +31,6 @@ export default function JoinNowModal() {
     classType: "Group Class", 
     preferredTiming: "",
     referralSource: "",
-    agreedToTerms: false,
     isOnlineUnderstood: false,
   });
 
@@ -48,16 +43,11 @@ export default function JoinNowModal() {
     const { 
       studentName, parentName, email, phone, age, country, 
       experience, classType, preferredTiming, referralSource, 
-      agreedToTerms, isOnlineUnderstood 
+      isOnlineUnderstood 
     } = formData;
 
     if (!studentName || !parentName || !email || !phone || !age || !country || !experience || !classType || !preferredTiming || !referralSource) {
       alert("Please fill in all mandatory fields.");
-      return false;
-    }
-
-    if (!agreedToTerms) {
-      alert("Please agree to the terms and conditions to proceed.");
       return false;
     }
 
@@ -164,7 +154,6 @@ export default function JoinNowModal() {
           ) : (
             <form className="space-y-6">
               
-              {/* GROUP 1: PARENT/CONTACT INFO */}
               <div className="space-y-4">
                 <div className="flex items-center gap-2 pb-1 border-b border-slate-50">
                    <UserCircle size={14} className="text-slate-400" />
@@ -202,13 +191,12 @@ export default function JoinNowModal() {
                         <option value="Australia">Australia</option>
                         <option value="Others">Others</option>
                       </select>
-                      <Globe className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-300 pointer-events-none" />
+                      <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none" />
                     </div>
                   </div>
                 </div>
               </div>
 
-              {/* GROUP 2: STUDENT DATA (Name, Age, Level close together) */}
               <div className="space-y-4">
                 <div className="flex items-center gap-2 pb-1 border-b border-slate-50">
                    <GraduationCap size={14} className="text-blue-600" />
@@ -222,7 +210,14 @@ export default function JoinNowModal() {
                   </div>
                   <div className="sm:col-span-4 space-y-1">
                     <label className="text-[9px] font-black uppercase tracking-widest text-slate-400 ml-1">Age *</label>
-                    <JoinInput type="number" placeholder="4-16 Yrs" value={formData.age} onChange={(e: any) => setFormData({...formData, age: e.target.value})} />
+                    <JoinInput 
+                        type="number" 
+                        min="4" 
+                        max="16" 
+                        placeholder="4-16 Yrs" 
+                        value={formData.age} 
+                        onChange={(e: any) => setFormData({...formData, age: e.target.value})} 
+                    />
                   </div>
                 </div>
 
@@ -231,7 +226,7 @@ export default function JoinNowModal() {
                     <label className="text-[9px] font-black uppercase tracking-widest text-slate-400 ml-1">Current Level *</label>
                     <div className="relative">
                       <select 
-                        className="w-full px-5 py-4 bg-slate-50 border border-slate-200 rounded-2xl font-bold text-sm outline-none focus:border-blue-500 transition-all text-slate-700 appearance-none cursor-pointer"
+                        className={`w-full px-5 py-4 bg-slate-50 border border-slate-200 rounded-2xl font-bold text-sm outline-none focus:border-blue-500 transition-all appearance-none cursor-pointer ${formData.experience === "" ? "text-slate-400" : "text-slate-700"}`}
                         value={formData.experience}
                         onChange={(e) => setFormData({...formData, experience: e.target.value})}
                       >
@@ -245,7 +240,7 @@ export default function JoinNowModal() {
                         <option value="Level 7: Expert (1900-2200)">Level 7: Expert (1900-2200)</option>
                         <option value="Level 8: Master (Above 2200)">Level 8: Master (Above 2200)</option>
                       </select>
-                      <Trophy className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-300 pointer-events-none" />
+                      <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none" />
                     </div>
                   </div>
                   <div className="space-y-1">
@@ -259,23 +254,22 @@ export default function JoinNowModal() {
                         <option value="Group Class">Group Class (Regular)</option>
                         <option value="1:1 Individual Class (Premium)">1:1 Individual Class (Premium)</option>
                       </select>
-                      <Users className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-300 pointer-events-none" />
+                      <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none" />
                     </div>
                   </div>
                 </div>
               </div>
 
-              {/* GROUP 3: LOGISTICS */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
                 <div className="space-y-1">
-                   <label className="text-[9px] font-black uppercase tracking-widest text-blue-600 ml-1">Preferred Timing *</label>
+                   <label className="text-[9px] font-black uppercase tracking-widest text-slate-400 ml-1">Preferred Timing *</label>
                    <JoinInput placeholder="e.g. Weekends 5PM" value={formData.preferredTiming} onChange={(e: any) => setFormData({...formData, preferredTiming: e.target.value})} />
                 </div>
                 <div className="space-y-1">
                    <label className="text-[9px] font-black uppercase tracking-widest text-slate-400 ml-1">Referral Source *</label>
                    <div className="relative">
                     <select 
-                      className="w-full px-5 py-4 bg-slate-50 border border-slate-200 rounded-2xl font-bold text-sm outline-none focus:border-blue-500 transition-all text-slate-700 appearance-none cursor-pointer"
+                      className={`w-full px-5 py-4 bg-slate-50 border border-slate-200 rounded-2xl font-bold text-sm outline-none focus:border-blue-500 transition-all appearance-none cursor-pointer ${formData.referralSource === "" ? "text-slate-400" : "text-slate-700"}`}
                       value={formData.referralSource}
                       onChange={(e) => setFormData({...formData, referralSource: e.target.value})}
                     >
@@ -291,15 +285,7 @@ export default function JoinNowModal() {
                 </div>
               </div>
 
-              {/* Checkboxes Area */}
               <div className="space-y-3 pt-2">
-                <div className="flex items-start gap-3 cursor-pointer group" onClick={() => setFormData({...formData, agreedToTerms: !formData.agreedToTerms})}>
-                  <div className={`mt-0.5 w-5 h-5 rounded border-2 flex-shrink-0 flex items-center justify-center transition-all ${formData.agreedToTerms ? 'bg-blue-600 border-blue-600' : 'bg-slate-50 border-slate-200'}`}>
-                     {formData.agreedToTerms && <div className="w-2 h-2 bg-white rounded-full" />}
-                  </div>
-                  <p className="text-[10px] font-black text-slate-500 uppercase tracking-tight group-hover:text-slate-700 transition-colors">By submitting the form you agree to our terms and conditions</p>
-                </div>
-
                 <div className="flex items-start gap-3 cursor-pointer group" onClick={() => setFormData({...formData, isOnlineUnderstood: !formData.isOnlineUnderstood})}>
                   <div className={`mt-0.5 w-5 h-5 rounded border-2 flex-shrink-0 flex items-center justify-center transition-all ${formData.isOnlineUnderstood ? 'bg-blue-600 border-blue-600' : 'bg-slate-50 border-slate-200'}`}>
                      {formData.isOnlineUnderstood && <div className="w-2 h-2 bg-white rounded-full" />}
@@ -311,7 +297,6 @@ export default function JoinNowModal() {
                 </div>
               </div>
 
-              {/* Action Buttons */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
                 <button type="button" onClick={handleWhatsAppSubmit} className="w-full bg-[#25D366] text-white font-[1000] uppercase italic py-4 rounded-2xl shadow-xl hover:scale-[1.02] active:scale-95 flex items-center justify-center gap-3 text-xs md:text-sm transition-all">
                   <MessageCircle className="w-5 h-5" /> Join via Whatsapp
