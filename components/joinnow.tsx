@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { 
   X, 
   CheckCircle, 
@@ -34,42 +34,69 @@ export default function JoinNowModal() {
     isOnlineUnderstood: false,
   });
 
+  // Tracking field-specific errors
+  const [errors, setErrors] = useState<Record<string, boolean>>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitStatus, setSubmitStatus] = useState<"success" | "error" | "age_error" | null>(null);
+  const [submitStatus, setSubmitStatus] = useState<"success" | "error" | null>(null);
+
+  // Clear errors when modal opens/closes
+  useEffect(() => {
+    if (!isJoinOpen) {
+      setErrors({});
+      setSubmitStatus(null);
+    }
+  }, [isJoinOpen]);
 
   if (!isJoinOpen) return null;
 
   const validateForm = () => {
-    const { 
-      studentName, parentName, email, phone, age, country, 
-      experience, classType, preferredTiming, referralSource, 
-      isOnlineUnderstood 
-    } = formData;
+    const newErrors: Record<string, boolean> = {};
 
-    if (!studentName || !parentName || !email || !phone || !age || !country || !experience || !classType || !preferredTiming || !referralSource) {
-      alert("Please fill in all mandatory fields.");
-      return false;
+    // Check all string/select fields
+    const requiredFields = [
+      "studentName", "parentName", "email", "phone", 
+      "age", "country", "experience", "classType", 
+      "preferredTiming", "referralSource"
+    ];
+
+    requiredFields.forEach(field => {
+      if (!formData[field as keyof typeof formData]) {
+        newErrors[field] = true;
+      }
+    });
+
+    // Check Checkbox
+    if (!formData.isOnlineUnderstood) {
+      newErrors.isOnlineUnderstood = true;
     }
 
-    if (!isOnlineUnderstood) {
-      alert("Please confirm that you understand classes are conducted online.");
-      return false;
-    }
-
-    const ageValue = parseInt(age);
-    if (ageValue < 4 || ageValue > 16 || isNaN(ageValue)) {
-      setSubmitStatus("age_error");
-      alert("Student age must be between 4 and 16 years.");
-      return false;
-    }
-
+    // Email Regex Validation
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(email)) {
-      alert("Please enter a valid email address.");
-      return false;
+    if (formData.email && !emailRegex.test(formData.email)) {
+      newErrors.email = true;
     }
 
-    return true;
+    // Age Range Validation
+    const ageValue = parseInt(formData.age);
+    if (isNaN(ageValue) || ageValue < 4 || ageValue > 16) {
+      newErrors.age = true;
+    }
+
+    setErrors(newErrors);
+    // Returns true if no keys exist in the error object
+    return Object.keys(newErrors).length === 0;
+  };
+
+  const handleFieldChange = (field: string, value: string | boolean) => {
+    setFormData({ ...formData, [field]: value });
+    // Remove error highlight as soon as user starts correcting the field
+    if (errors[field]) {
+      setErrors(prev => {
+        const updated = { ...prev };
+        delete updated[field];
+        return updated;
+      });
+    }
   };
 
   const handleWhatsAppSubmit = (e: React.FormEvent) => {
@@ -78,19 +105,12 @@ export default function JoinNowModal() {
 
     const whatsappMessage = `*Enrollment - PriyaRang Chess Academy*%0A` +
       `-------------------------------------------%0A` +
-      `*Student:* ${formData.studentName}%0A` +
-      `*Parent:* ${formData.parentName}%0A` +
-      `*Age:* ${formData.age}%0A` +
-      `*Country:* ${formData.country}%0A` +
-      `*Level:* ${formData.experience}%0A` +
-      `*Interested In:* ${formData.classType}%0A` +
-      `*Timing:* ${formData.preferredTiming}%0A` + 
-      `*Heard Via:* ${formData.referralSource}%0A` +
-      `*Online Classes Confirmed:* Yes%0A` +
+      `*Student:* ${formData.studentName}%0A*Parent:* ${formData.parentName}%0A` +
+      `*Age:* ${formData.age}%0A*Level:* ${formData.experience}%0A` +
       `-------------------------------------------`;
 
-    const whatsappUrl = `https://wa.me/+919900514272?text=${whatsappMessage}`;
-    window.open(whatsappUrl, "_blank");
+    window.open(`https://wa.me/+919900514272?text=${whatsappMessage}`, "_blank");
+    closeJoinModal();
   };
 
   const handleEmailSubmit = async (e: React.FormEvent) => {
@@ -104,13 +124,10 @@ export default function JoinNowModal() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...formData, formType: "Enrollment Form" }),
       });
-      if (response.ok) {
-        setSubmitStatus("success");
-      } else {
-        alert("Error sending message. Please try WhatsApp.");
-      }
+      if (response.ok) setSubmitStatus("success");
+      else setSubmitStatus("error");
     } catch (err) {
-      alert("Network error. Please check your connection.");
+      setSubmitStatus("error");
     } finally {
       setIsSubmitting(false);
     }
@@ -148,12 +165,18 @@ export default function JoinNowModal() {
             <div className="flex flex-col items-center justify-center py-12 text-center">
               <CheckCircle className="w-20 h-20 text-emerald-600 mb-6" />
               <h3 className="text-2xl font-black uppercase italic tracking-tighter">Enrollment Sent!</h3>
-              <p className="text-slate-500 font-bold uppercase text-[10px] tracking-widest">We will contact you shortly.</p>
               <button onClick={closeJoinModal} className="mt-8 bg-slate-900 text-white px-8 py-4 rounded-2xl font-black uppercase italic text-sm transition-all active:scale-95">Close Window</button>
             </div>
           ) : (
             <form className="space-y-6">
               
+              {/* Validation Summary Header (Optional) */}
+              {Object.keys(errors).length > 0 && (
+                <div className="bg-red-50 border border-red-100 p-3 rounded-xl text-center">
+                   <p className="text-red-500 text-[10px] font-black uppercase tracking-widest animate-pulse">Please correct the highlighted fields</p>
+                </div>
+              )}
+
               <div className="space-y-4">
                 <div className="flex items-center gap-2 pb-1 border-b border-slate-50">
                    <UserCircle size={14} className="text-slate-400" />
@@ -162,27 +185,27 @@ export default function JoinNowModal() {
                 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-1">
-                    <label className="text-[9px] font-black uppercase tracking-widest text-slate-400 ml-1">Parent Name *</label>
-                    <JoinInput placeholder="Full Name" value={formData.parentName} onChange={(e: any) => setFormData({...formData, parentName: e.target.value})} />
+                    <label className={`text-[9px] font-black uppercase tracking-widest ml-1 transition-colors ${errors.parentName ? 'text-red-500' : 'text-slate-400'}`}>Parent Name *</label>
+                    <JoinInput error={errors.parentName} placeholder="Full Name" value={formData.parentName} onChange={(e: any) => handleFieldChange('parentName', e.target.value)} />
                   </div>
                   <div className="space-y-1">
-                    <label className="text-[9px] font-black uppercase tracking-widest text-slate-400 ml-1">Email Address *</label>
-                    <JoinInput type="email" placeholder="email@example.com" value={formData.email} onChange={(e: any) => setFormData({...formData, email: e.target.value})} />
+                    <label className={`text-[9px] font-black uppercase tracking-widest ml-1 transition-colors ${errors.email ? 'text-red-500' : 'text-slate-400'}`}>Email Address *</label>
+                    <JoinInput error={errors.email} type="email" placeholder="email@example.com" value={formData.email} onChange={(e: any) => handleFieldChange('email', e.target.value)} />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-1">
-                    <label className="text-[9px] font-black uppercase tracking-widest text-slate-400 ml-1">Phone Number *</label>
-                    <JoinInput type="tel" placeholder="WhatsApp Number" value={formData.phone} onChange={(e: any) => setFormData({...formData, phone: e.target.value})} />
+                    <label className={`text-[9px] font-black uppercase tracking-widest ml-1 transition-colors ${errors.phone ? 'text-red-500' : 'text-slate-400'}`}>Phone Number *</label>
+                    <JoinInput error={errors.phone} type="tel" placeholder="WhatsApp Number" value={formData.phone} onChange={(e: any) => handleFieldChange('phone', e.target.value)} />
                   </div>
                   <div className="space-y-1">
-                    <label className="text-[9px] font-black uppercase tracking-widest text-slate-400 ml-1">Country *</label>
+                    <label className={`text-[9px] font-black uppercase tracking-widest ml-1 transition-colors ${errors.country ? 'text-red-500' : 'text-slate-400'}`}>Country *</label>
                     <div className="relative">
                       <select 
-                        className="w-full px-5 py-4 bg-slate-50 border border-slate-200 rounded-2xl font-bold text-sm outline-none appearance-none cursor-pointer text-slate-700 focus:border-blue-500 transition-all"
+                        className={`w-full px-5 py-4 bg-slate-50 border rounded-2xl font-bold text-sm outline-none appearance-none cursor-pointer transition-all ${errors.country ? 'border-red-500 bg-red-50/30' : 'border-slate-200 focus:border-blue-500'} text-slate-700`}
                         value={formData.country}
-                        onChange={(e) => setFormData({...formData, country: e.target.value})}
+                        onChange={(e) => handleFieldChange('country', e.target.value)}
                       >
                         <option value="India">India</option>
                         <option value="United States">United States</option>
@@ -205,30 +228,29 @@ export default function JoinNowModal() {
 
                 <div className="grid grid-cols-1 sm:grid-cols-12 gap-4">
                   <div className="sm:col-span-8 space-y-1">
-                    <label className="text-[9px] font-black uppercase tracking-widest text-slate-400 ml-1">Student Name *</label>
-                    <JoinInput placeholder="Child's Full Name" value={formData.studentName} onChange={(e: any) => setFormData({...formData, studentName: e.target.value})} />
+                    <label className={`text-[9px] font-black uppercase tracking-widest ml-1 transition-colors ${errors.studentName ? 'text-red-500' : 'text-slate-400'}`}>Student Name *</label>
+                    <JoinInput error={errors.studentName} placeholder="Child's Full Name" value={formData.studentName} onChange={(e: any) => handleFieldChange('studentName', e.target.value)} />
                   </div>
                   <div className="sm:col-span-4 space-y-1">
-                    <label className="text-[9px] font-black uppercase tracking-widest text-slate-400 ml-1">Age *</label>
+                    <label className={`text-[9px] font-black uppercase tracking-widest ml-1 transition-colors ${errors.age ? 'text-red-500' : 'text-slate-400'}`}>Age (4-16) *</label>
                     <JoinInput 
+                        error={errors.age}
                         type="number" 
-                        min="4" 
-                        max="16" 
                         placeholder="4-16 Yrs" 
                         value={formData.age} 
-                        onChange={(e: any) => setFormData({...formData, age: e.target.value})} 
+                        onChange={(e: any) => handleFieldChange('age', e.target.value)} 
                     />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-1">
-                    <label className="text-[9px] font-black uppercase tracking-widest text-slate-400 ml-1">Current Level *</label>
+                    <label className={`text-[9px] font-black uppercase tracking-widest ml-1 transition-colors ${errors.experience ? 'text-red-500' : 'text-slate-400'}`}>Current Level *</label>
                     <div className="relative">
                       <select 
-                        className={`w-full px-5 py-4 bg-slate-50 border border-slate-200 rounded-2xl font-bold text-sm outline-none focus:border-blue-500 transition-all appearance-none cursor-pointer ${formData.experience === "" ? "text-slate-400" : "text-slate-700"}`}
+                        className={`w-full px-5 py-4 bg-slate-50 border rounded-2xl font-bold text-sm outline-none transition-all appearance-none cursor-pointer ${errors.experience ? 'border-red-500 bg-red-50/30' : 'border-slate-200 focus:border-blue-500'} ${formData.experience === "" ? "text-slate-400" : "text-slate-700"}`}
                         value={formData.experience}
-                        onChange={(e) => setFormData({...formData, experience: e.target.value})}
+                        onChange={(e) => handleFieldChange('experience', e.target.value)}
                       >
                         <option value="" disabled>Select Chess Level</option>
                         <option value="Level 1: Basic (0-500)">Level 1: Basic (0-500)</option>
@@ -249,7 +271,7 @@ export default function JoinNowModal() {
                       <select 
                         className="w-full px-5 py-4 bg-slate-50 border border-slate-200 rounded-2xl font-bold text-sm outline-none focus:border-blue-500 transition-all text-slate-700 appearance-none cursor-pointer"
                         value={formData.classType}
-                        onChange={(e) => setFormData({...formData, classType: e.target.value})}
+                        onChange={(e) => handleFieldChange('classType', e.target.value)}
                       >
                         <option value="Group Class">Group Class (Regular)</option>
                         <option value="1:1 Individual Class (Premium)">1:1 Individual Class (Premium)</option>
@@ -262,16 +284,16 @@ export default function JoinNowModal() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
                 <div className="space-y-1">
-                   <label className="text-[9px] font-black uppercase tracking-widest text-slate-400 ml-1">Preferred Timing *</label>
-                   <JoinInput placeholder="e.g. Weekends 5PM" value={formData.preferredTiming} onChange={(e: any) => setFormData({...formData, preferredTiming: e.target.value})} />
+                   <label className={`text-[9px] font-black uppercase tracking-widest ml-1 transition-colors ${errors.preferredTiming ? 'text-red-500' : 'text-slate-400'}`}>Preferred Timing *</label>
+                   <JoinInput error={errors.preferredTiming} placeholder="e.g. Weekends 5PM" value={formData.preferredTiming} onChange={(e: any) => handleFieldChange('preferredTiming', e.target.value)} />
                 </div>
                 <div className="space-y-1">
-                   <label className="text-[9px] font-black uppercase tracking-widest text-slate-400 ml-1">Referral Source *</label>
+                   <label className={`text-[9px] font-black uppercase tracking-widest ml-1 transition-colors ${errors.referralSource ? 'text-red-500' : 'text-slate-400'}`}>Referral Source *</label>
                    <div className="relative">
                     <select 
-                      className={`w-full px-5 py-4 bg-slate-50 border border-slate-200 rounded-2xl font-bold text-sm outline-none focus:border-blue-500 transition-all appearance-none cursor-pointer ${formData.referralSource === "" ? "text-slate-400" : "text-slate-700"}`}
+                      className={`w-full px-5 py-4 bg-slate-50 border rounded-2xl font-bold text-sm outline-none transition-all appearance-none cursor-pointer ${errors.referralSource ? 'border-red-500 bg-red-50/30' : 'border-slate-200 focus:border-blue-500'} ${formData.referralSource === "" ? "text-slate-400" : "text-slate-700"}`}
                       value={formData.referralSource}
-                      onChange={(e) => setFormData({...formData, referralSource: e.target.value})}
+                      onChange={(e) => handleFieldChange('referralSource', e.target.value)}
                     >
                       <option value="" disabled>How did you hear about us?</option>
                       <option value="Reference">Friend/Family Reference</option>
@@ -285,14 +307,20 @@ export default function JoinNowModal() {
                 </div>
               </div>
 
+              {/* Online Checkbox with error highlight */}
               <div className="space-y-3 pt-2">
-                <div className="flex items-start gap-3 cursor-pointer group" onClick={() => setFormData({...formData, isOnlineUnderstood: !formData.isOnlineUnderstood})}>
-                  <div className={`mt-0.5 w-5 h-5 rounded border-2 flex-shrink-0 flex items-center justify-center transition-all ${formData.isOnlineUnderstood ? 'bg-blue-600 border-blue-600' : 'bg-slate-50 border-slate-200'}`}>
-                     {formData.isOnlineUnderstood && <div className="w-2 h-2 bg-white rounded-full" />}
+                <div 
+                   className={`flex items-start gap-3 cursor-pointer group p-3 rounded-2xl transition-all ${errors.isOnlineUnderstood ? 'bg-red-50 border border-red-200' : 'hover:bg-slate-50'}`} 
+                   onClick={() => handleFieldChange('isOnlineUnderstood', !formData.isOnlineUnderstood)}
+                >
+                  <div className={`mt-0.5 w-5 h-5 rounded border-2 flex-shrink-0 flex items-center justify-center transition-all ${formData.isOnlineUnderstood ? 'bg-blue-600 border-blue-600' : 'bg-white border-slate-300'}`}>
+                     {formData.isOnlineUnderstood && <div className="w-1.5 h-1.5 bg-white rounded-full" />}
                   </div>
                   <div className="flex items-center gap-2">
-                    <MonitorPlay size={14} className="text-blue-600" />
-                    <p className="text-[10px] font-black text-slate-500 uppercase tracking-tight group-hover:text-slate-700 transition-colors">I understand classes are online via Zoom/Meet</p>
+                    <MonitorPlay size={14} className={errors.isOnlineUnderstood ? 'text-red-500' : 'text-blue-600'} />
+                    <p className={`text-[10px] font-black uppercase tracking-tight transition-colors ${errors.isOnlineUnderstood ? 'text-red-600' : 'text-slate-500 group-hover:text-slate-700'}`}>
+                      Confirm classes are online via Zoom/Meet *
+                    </p>
                   </div>
                 </div>
               </div>
@@ -318,9 +346,10 @@ export default function JoinNowModal() {
   );
 }
 
-const JoinInput = ({ className, ...props }: any) => (
+// Sub-component for Inputs with error prop
+const JoinInput = ({ error, className, ...props }: any) => (
   <input 
     {...props} 
-    className={`w-full px-5 py-4 bg-slate-50 border border-slate-200 rounded-2xl font-bold text-sm outline-none focus:ring-2 focus:ring-blue-500/10 focus:bg-white focus:border-blue-500 transition-all placeholder:text-slate-300 text-slate-700 ${className}`} 
+    className={`w-full px-5 py-4 bg-slate-50 border rounded-2xl font-bold text-sm outline-none focus:ring-2 focus:ring-blue-500/10 focus:bg-white transition-all placeholder:text-slate-300 text-slate-700 ${error ? 'border-red-500 bg-red-50/30' : 'border-slate-200 focus:border-blue-500'} ${className}`} 
   />
 );

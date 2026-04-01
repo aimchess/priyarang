@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { 
   X, 
   CheckCircle, 
@@ -11,7 +11,7 @@ import {
   MessageCircle
 } from "lucide-react";
 import { useDemoModal } from "@/context/DemoContext";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 
 export default function BookDemoModal() {
   const { isOpen, closeDemoModal } = useDemoModal();
@@ -29,36 +29,57 @@ export default function BookDemoModal() {
     referralSource: "", 
   });
   
+  // Track which fields have errors
+  const [errors, setErrors] = useState<Record<string, boolean>>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitStatus, setSubmitStatus] = useState<"success" | "error" | "age_error" | "validation_error" | null>(null);
+  const [submitStatus, setSubmitStatus] = useState<"success" | "error" | "age_error" | null>(null);
+
+  // Clear errors when modal closes/opens
+  useEffect(() => {
+    if (!isOpen) {
+      setErrors({});
+      setSubmitStatus(null);
+    }
+  }, [isOpen]);
 
   if (!isOpen) return null;
 
   const validateForm = () => {
-    const { 
-      studentName, parentName, email, phone, age, 
-      country, experience, classType, preferredTiming, referralSource 
-    } = formData;
+    const newErrors: Record<string, boolean> = {};
     
-    if (!studentName || !parentName || !email || !phone || !age || !country || !experience || !classType || !preferredTiming || !referralSource) {
-      alert("Please fill in all mandatory fields.");
-      return false;
-    }
+    // Check mandatory fields
+    Object.keys(formData).forEach((key) => {
+      if (!formData[key as keyof typeof formData]) {
+        newErrors[key] = true;
+      }
+    });
 
+    // Email validation
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(email)) {
-      alert("Please enter a valid email address.");
-      return false;
+    if (formData.email && !emailRegex.test(formData.email)) {
+      newErrors.email = true;
     }
 
-    const ageValue = parseInt(age);
-    if (ageValue < 4 || ageValue > 16 || isNaN(ageValue)) {
-      setSubmitStatus("age_error");
-      alert("Age must be between 4 and 16.");
-      return false;
+    // Age validation
+    const ageValue = parseInt(formData.age);
+    if (isNaN(ageValue) || ageValue < 4 || ageValue > 16) {
+      newErrors.age = true;
     }
-    
-    return true;
+
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
+  };
+
+  const handleFieldChange = (field: string, value: string) => {
+    setFormData({ ...formData, [field]: value });
+    // Clear error for this field as user types
+    if (errors[field]) {
+      setErrors((prev) => {
+        const next = { ...prev };
+        delete next[field];
+        return next;
+      });
+    }
   };
 
   const handleWhatsApp = () => {
@@ -66,15 +87,8 @@ export default function BookDemoModal() {
 
     const whatsappMessage = `*Free Demo - PriyaRang Chess Academy*%0A` +
       `-------------------------------------------%0A` +
-      `*Student:* ${formData.studentName}%0A` +
-      `*Parent:* ${formData.parentName}%0A` +
-      `*Age:* ${formData.age}%0A` +
-      `*Country:* ${formData.country}%0A` +
-      `*Level:* ${formData.experience}%0A` +
-      `*Class Type:* ${formData.classType}%0A` +
-      `*Timing:* ${formData.preferredTiming}%0A` +
-      `*Contact:* ${formData.phone}%0A` +
-      `*Heard Via:* ${formData.referralSource}%0A` +
+      `*Student:* ${formData.studentName}%0A*Parent:* ${formData.parentName}%0A` +
+      `*Age:* ${formData.age}%0A*Level:* ${formData.experience}%0A` +
       `-------------------------------------------`;
 
     window.open(`https://wa.me/+919900514272?text=${whatsappMessage}`, "_blank");
@@ -93,9 +107,9 @@ export default function BookDemoModal() {
         body: JSON.stringify({ formType: "Demo Booking", ...formData }),
       });
       if (response.ok) setSubmitStatus("success");
-      else alert("Submission failed. Please try WhatsApp.");
+      else setSubmitStatus("error");
     } catch (err) {
-      alert("Connection error.");
+      setSubmitStatus("error");
     } finally {
       setIsSubmitting(false);
     }
@@ -132,29 +146,36 @@ export default function BookDemoModal() {
           ) : (
             <form onSubmit={handleEmailSubmit} className="space-y-4">
               
+              {/* Mandatory fields indicator */}
+              {Object.keys(errors).length > 0 && (
+                <p className="text-red-500 text-[10px] font-black uppercase tracking-widest text-center animate-pulse">
+                  Please fill all highlighted fields correctly
+                </p>
+              )}
+
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1">
-                  <label className="text-[9px] font-black uppercase tracking-widest text-slate-400 ml-1">Parent Name *</label>
-                  <EditorialInput placeholder="Parent Name" value={formData.parentName} onChange={(e) => setFormData({...formData, parentName: e.target.value})} />
+                  <label className={`text-[9px] font-black uppercase tracking-widest ml-1 ${errors.parentName ? 'text-red-500' : 'text-slate-400'}`}>Parent Name *</label>
+                  <EditorialInput error={errors.parentName} placeholder="Parent Name" value={formData.parentName} onChange={(e) => handleFieldChange('parentName', e.target.value)} />
                 </div>
                 <div className="space-y-1">
-                  <label className="text-[9px] font-black uppercase tracking-widest text-slate-400 ml-1">Email Address *</label>
-                  <EditorialInput type="email" placeholder="Email Address" value={formData.email} onChange={(e) => setFormData({...formData, email: e.target.value})} />
+                  <label className={`text-[9px] font-black uppercase tracking-widest ml-1 ${errors.email ? 'text-red-500' : 'text-slate-400'}`}>Email Address *</label>
+                  <EditorialInput error={errors.email} type="email" placeholder="Email Address" value={formData.email} onChange={(e) => handleFieldChange('email', e.target.value)} />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1">
-                  <label className="text-[9px] font-black uppercase tracking-widest text-slate-400 ml-1">Phone Number *</label>
-                  <EditorialInput type="tel" placeholder="WhatsApp Preferred" value={formData.phone} onChange={(e) => setFormData({...formData, phone: e.target.value})} />
+                  <label className={`text-[9px] font-black uppercase tracking-widest ml-1 ${errors.phone ? 'text-red-500' : 'text-slate-400'}`}>Phone Number *</label>
+                  <EditorialInput error={errors.phone} type="tel" placeholder="WhatsApp Preferred" value={formData.phone} onChange={(e) => handleFieldChange('phone', e.target.value)} />
                 </div>
                 <div className="space-y-1">
                   <label className="text-[9px] font-black uppercase tracking-widest text-slate-400 ml-1">Country *</label>
                   <div className="relative">
                     <select 
-                      className="w-full px-5 py-4 bg-slate-50 border border-slate-200 rounded-2xl font-bold text-sm outline-none appearance-none cursor-pointer text-slate-700 focus:border-[#2563EB] transition-all"
+                      className={`w-full px-5 py-4 bg-slate-50 border rounded-2xl font-bold text-sm outline-none appearance-none cursor-pointer transition-all ${errors.country ? 'border-red-500' : 'border-slate-200 focus:border-[#2563EB]'}`}
                       value={formData.country}
-                      onChange={(e) => setFormData({...formData, country: e.target.value})}
+                      onChange={(e) => handleFieldChange('country', e.target.value)}
                     >
                       <option value="India">India</option>
                       <option value="United States">United States</option>
@@ -170,31 +191,29 @@ export default function BookDemoModal() {
 
               <div className="grid grid-cols-1 sm:grid-cols-12 gap-4">
                 <div className="sm:col-span-8 space-y-1">
-                  <label className="text-[9px] font-black uppercase tracking-widest text-slate-400 ml-1">Student Name *</label>
-                  <EditorialInput placeholder="Full Name" value={formData.studentName} onChange={(e) => setFormData({...formData, studentName: e.target.value})} />
+                  <label className={`text-[9px] font-black uppercase tracking-widest ml-1 ${errors.studentName ? 'text-red-500' : 'text-slate-400'}`}>Student Name *</label>
+                  <EditorialInput error={errors.studentName} placeholder="Full Name" value={formData.studentName} onChange={(e) => handleFieldChange('studentName', e.target.value)} />
                 </div>
                 <div className="sm:col-span-4 space-y-1">
-                  <label className="text-[9px] font-black uppercase tracking-widest text-slate-400 ml-1">Age *</label>
-                  {/* Min 4 Max 16 added here */}
+                  <label className={`text-[9px] font-black uppercase tracking-widest ml-1 ${errors.age ? 'text-red-500' : 'text-slate-400'}`}>Age (4-16) *</label>
                   <EditorialInput 
+                    error={errors.age}
                     type="number" 
-                    min="4" 
-                    max="16" 
                     placeholder="4-16" 
                     value={formData.age} 
-                    onChange={(e) => setFormData({...formData, age: e.target.value})} 
+                    onChange={(e) => handleFieldChange('age', e.target.value)} 
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1">
-                  <label className="text-[9px] font-black uppercase tracking-widest text-slate-400 ml-1">Chess Level *</label>
+                  <label className={`text-[9px] font-black uppercase tracking-widest ml-1 ${errors.experience ? 'text-red-500' : 'text-slate-400'}`}>Chess Level *</label>
                   <div className="relative">
                     <select 
-                      className={`w-full px-5 py-4 bg-slate-50 border border-slate-200 rounded-2xl font-bold text-sm outline-none appearance-none cursor-pointer transition-all ${formData.experience === "" ? "text-slate-400" : "text-slate-700"} focus:border-[#2563EB]`}
+                      className={`w-full px-5 py-4 bg-slate-50 border rounded-2xl font-bold text-sm outline-none appearance-none cursor-pointer transition-all ${errors.experience ? 'border-red-500' : 'border-slate-200 focus:border-[#2563EB]'} ${formData.experience === "" ? "text-slate-400" : "text-slate-700"}`}
                       value={formData.experience}
-                      onChange={(e) => setFormData({...formData, experience: e.target.value})}
+                      onChange={(e) => handleFieldChange('experience', e.target.value)}
                     >
                       <option value="" disabled>Select Level</option>
                       <option value="Level 1: Basic (0-500)">Level 1: Basic (0-500)</option>
@@ -215,7 +234,7 @@ export default function BookDemoModal() {
                     <select 
                       className="w-full px-5 py-4 bg-slate-50 border border-slate-200 rounded-2xl font-bold text-sm outline-none appearance-none cursor-pointer text-slate-700 focus:border-[#2563EB] transition-all"
                       value={formData.classType}
-                      onChange={(e) => setFormData({...formData, classType: e.target.value})}
+                      onChange={(e) => handleFieldChange('classType', e.target.value)}
                     >
                       <option value="Group Class">Group Class (Regular)</option>
                       <option value="1:1 Individual Class (Premium)">1:1 Individual Class (Premium)</option>
@@ -227,19 +246,16 @@ export default function BookDemoModal() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1">
-                  {/* Changed text-blue-600 to text-slate-400 */}
-                  <label className="text-[9px] font-black uppercase tracking-widest text-slate-400 ml-1">Preferred Timing *</label>
-                  <div className="relative">
-                    <EditorialInput placeholder="e.g. Weekends 5pm" value={formData.preferredTiming} onChange={(e) => setFormData({...formData, preferredTiming: e.target.value})} />
-                  </div>
+                  <label className={`text-[9px] font-black uppercase tracking-widest ml-1 ${errors.preferredTiming ? 'text-red-500' : 'text-slate-400'}`}>Preferred Timing *</label>
+                  <EditorialInput error={errors.preferredTiming} placeholder="e.g. Weekends 5pm" value={formData.preferredTiming} onChange={(e) => handleFieldChange('preferredTiming', e.target.value)} />
                 </div>
                 <div className="space-y-1">
-                  <label className="text-[9px] font-black uppercase tracking-widest text-slate-400 ml-1">How did you hear about us? *</label>
+                  <label className={`text-[9px] font-black uppercase tracking-widest ml-1 ${errors.referralSource ? 'text-red-500' : 'text-slate-400'}`}>Source *</label>
                   <div className="relative">
                     <select 
-                      className={`w-full px-5 py-4 bg-slate-50 border border-slate-200 rounded-2xl font-bold text-sm outline-none appearance-none cursor-pointer transition-all ${formData.referralSource === "" ? "text-slate-400" : "text-slate-700"} focus:border-[#2563EB]`}
+                      className={`w-full px-5 py-4 bg-slate-50 border rounded-2xl font-bold text-sm outline-none appearance-none cursor-pointer transition-all ${errors.referralSource ? 'border-red-500' : 'border-slate-200 focus:border-[#2563EB]'} ${formData.referralSource === "" ? "text-slate-400" : "text-slate-700"}`}
                       value={formData.referralSource}
-                      onChange={(e) => setFormData({...formData, referralSource: e.target.value})}
+                      onChange={(e) => handleFieldChange('referralSource', e.target.value)}
                     >
                       <option value="" disabled>Select Source</option>
                       <option value="Reference">Reference</option>
@@ -269,6 +285,9 @@ export default function BookDemoModal() {
   );
 }
 
-const EditorialInput = (props: React.InputHTMLAttributes<HTMLInputElement>) => (
-  <input {...props} className="w-full px-5 py-4 bg-slate-50 border border-slate-200 rounded-2xl font-bold text-sm outline-none focus:bg-white focus:border-[#2563EB] transition-all text-slate-700" />
+const EditorialInput = ({ error, ...props }: React.InputHTMLAttributes<HTMLInputElement> & { error?: boolean }) => (
+  <input 
+    {...props} 
+    className={`w-full px-5 py-4 bg-slate-50 border rounded-2xl font-bold text-sm outline-none focus:bg-white transition-all text-slate-700 ${error ? 'border-red-500 bg-red-50/30' : 'border-slate-200 focus:border-[#2563EB]'}`} 
+  />
 );

@@ -254,7 +254,7 @@ export function Footer() {
         )}
 
         <a
-          href="https://wa.me/+919900514272"
+          href="https://wa.me/919900514272?text=Hi%2C%20I%E2%80%99m%20interested%20in%20your%20online%20chess%20classes.%20Can%20you%20share%20more%20details%3F"
           target="_blank"
           className="bg-[#f2a134] text-white p-2 rounded-xl border-[3px] border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-1 active:translate-y-0 active:shadow-none transition-all"
           aria-label="Contact on WhatsApp"
