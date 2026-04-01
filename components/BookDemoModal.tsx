@@ -82,18 +82,36 @@ export default function BookDemoModal() {
     }
   };
 
-  const handleWhatsApp = () => {
-    if (!validateForm()) return;
+ const handleWhatsApp = () => {
+  if (!validateForm()) return;
 
-    const whatsappMessage = `*Free Demo - PriyaRang Chess Academy*%0A` +
-      `-------------------------------------------%0A` +
-      `*Student:* ${formData.studentName}%0A*Parent:* ${formData.parentName}%0A` +
-      `*Age:* ${formData.age}%0A*Level:* ${formData.experience}%0A` +
-      `-------------------------------------------`;
+  const message =
+    `*Free Demo - PriyaRang Chess Academy*\n` +
+    `-------------------------------------------\n` +
 
-    window.open(`https://wa.me/+919900514272?text=${whatsappMessage}`, "_blank");
-    closeDemoModal();
-  };
+    `*Parent:* ${formData.parentName}\n` +
+    `*Email:* ${formData.email}\n` +
+    `*Phone:* ${formData.phone}\n` +
+    `*Country:* ${formData.country}\n` +
+
+    `-------------------------------------------\n` +
+
+    `*Student:* ${formData.studentName}\n` +
+    `*Age:* ${formData.age}\n` +
+    `*Level:* ${formData.experience}\n` +
+    `*Class Type:* ${formData.classType}\n` +
+    `*Preferred Timing:* ${formData.preferredTiming}\n` +
+    `*Source:* ${formData.referralSource}`;
+
+  const encodedMessage = encodeURIComponent(message);
+
+  window.open(
+    `https://wa.me/919900514272?text=${encodedMessage}`,
+    "_blank"
+  );
+
+  closeDemoModal();
+};
 
   const handleEmailSubmit = async (e: React.FormEvent) => {
     e.preventDefault();

@@ -103,11 +103,27 @@ export default function JoinNowModal() {
     e.preventDefault();
     if (!validateForm()) return;
 
-    const whatsappMessage = `*Enrollment - PriyaRang Chess Academy*%0A` +
-      `-------------------------------------------%0A` +
-      `*Student:* ${formData.studentName}%0A*Parent:* ${formData.parentName}%0A` +
-      `*Age:* ${formData.age}%0A*Level:* ${formData.experience}%0A` +
-      `-------------------------------------------`;
+    const whatsappMessage =
+  `*Enrollment - PriyaRang Chess Academy*%0A` +
+  `-------------------------------------------%0A` +
+
+  `*Parent:* ${formData.parentName}%0A` +
+  `*Email:* ${formData.email}%0A` +
+  `*Phone:* ${formData.phone}%0A` +
+  `*Country:* ${formData.country}%0A` +
+
+  `-------------------------------------------%0A` +
+
+  `*Student:* ${formData.studentName}%0A` +
+  `*Age:* ${formData.age}%0A` +
+  `*Level:* ${formData.experience}%0A` +
+  `*Class Type:* ${formData.classType}%0A` +
+  `*Preferred Timing:* ${formData.preferredTiming}%0A` +
+  `*Referral:* ${formData.referralSource}%0A` +
+
+  `-------------------------------------------%0A` +
+
+  `*Online Confirmed:* ${formData.isOnlineUnderstood ? "Yes" : "No"}`;
 
     window.open(`https://wa.me/+919900514272?text=${whatsappMessage}`, "_blank");
     closeJoinModal();
