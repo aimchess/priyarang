@@ -29,6 +29,9 @@ export default function BookDemoModal() {
     referralSource: "", 
   });
   
+  // New checkbox state
+  const [agreedToTerms, setAgreedToTerms] = useState(false);
+  
   // Track which fields have errors
   const [errors, setErrors] = useState<Record<string, boolean>>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -39,6 +42,7 @@ export default function BookDemoModal() {
     if (!isOpen) {
       setErrors({});
       setSubmitStatus(null);
+      setAgreedToTerms(false); // Reset checkbox when modal closes
     }
   }, [isOpen]);
 
@@ -66,6 +70,11 @@ export default function BookDemoModal() {
       newErrors.age = true;
     }
 
+    // Checkbox validation
+    if (!agreedToTerms) {
+      newErrors.agreedToTerms = true;
+    }
+
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
@@ -82,36 +91,36 @@ export default function BookDemoModal() {
     }
   };
 
- const handleWhatsApp = () => {
-  if (!validateForm()) return;
+  const handleWhatsApp = () => {
+    if (!validateForm()) return;
 
-  const message =
-    `*Free Demo - PriyaRang Chess Academy*\n` +
-    `-------------------------------------------\n` +
+    const message =
+      `*Free Demo - PriyaRang Chess Academy*\n` +
+      `-------------------------------------------\n` +
 
-    `*Parent:* ${formData.parentName}\n` +
-    `*Email:* ${formData.email}\n` +
-    `*Phone:* ${formData.phone}\n` +
-    `*Country:* ${formData.country}\n` +
+      `*Parent:* ${formData.parentName}\n` +
+      `*Email:* ${formData.email}\n` +
+      `*Phone:* ${formData.phone}\n` +
+      `*Country:* ${formData.country}\n` +
 
-    `-------------------------------------------\n` +
+      `-------------------------------------------\n` +
 
-    `*Student:* ${formData.studentName}\n` +
-    `*Age:* ${formData.age}\n` +
-    `*Level:* ${formData.experience}\n` +
-    `*Class Type:* ${formData.classType}\n` +
-    `*Preferred Timing:* ${formData.preferredTiming}\n` +
-    `*Source:* ${formData.referralSource}`;
+      `*Student:* ${formData.studentName}\n` +
+      `*Age:* ${formData.age}\n` +
+      `*Level:* ${formData.experience}\n` +
+      `*Class Type:* ${formData.classType}\n` +
+      `*Preferred Timing:* ${formData.preferredTiming}\n` +
+      `*Source:* ${formData.referralSource}`;
 
-  const encodedMessage = encodeURIComponent(message);
+    const encodedMessage = encodeURIComponent(message);
 
-  window.open(
-    `https://wa.me/919900514272?text=${encodedMessage}`,
-    "_blank"
-  );
+    window.open(
+      `https://wa.me/919900514272?text=${encodedMessage}`,
+      "_blank"
+    );
 
-  closeDemoModal();
-};
+    closeDemoModal();
+  };
 
   const handleEmailSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -264,8 +273,8 @@ export default function BookDemoModal() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1">
-                  <label className={`text-[9px] font-black uppercase tracking-widest ml-1 ${errors.preferredTiming ? 'text-red-500' : 'text-slate-400'}`}>Preferred Timing *</label>
-                  <EditorialInput error={errors.preferredTiming} placeholder="e.g. Weekends 5pm" value={formData.preferredTiming} onChange={(e) => handleFieldChange('preferredTiming', e.target.value)} />
+                  <label className={`text-[9px] font-black uppercase tracking-widest ml-1 ${errors.preferredTiming ? 'text-red-500' : 'text-slate-400'}`}>Preferred Demo Time *</label>
+                  <EditorialInput error={errors.preferredTiming} placeholder="Wednesday Morning Time" value={formData.preferredTiming} onChange={(e) => handleFieldChange('preferredTiming', e.target.value)} />
                 </div>
                 <div className="space-y-1">
                   <label className={`text-[9px] font-black uppercase tracking-widest ml-1 ${errors.referralSource ? 'text-red-500' : 'text-slate-400'}`}>Source *</label>
@@ -285,6 +294,33 @@ export default function BookDemoModal() {
                     <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none" />
                   </div>
                 </div>
+              </div>
+
+              {/* New Checkbox */}
+              <div className="pt-2">
+                <label className={`flex items-start gap-3 cursor-pointer text-sm ${errors.agreedToTerms ? 'text-red-500' : 'text-slate-600'}`}>
+                  <input
+                    type="checkbox"
+                    checked={agreedToTerms}
+                    onChange={(e) => {
+                      setAgreedToTerms(e.target.checked);
+                      if (errors.agreedToTerms) {
+                        setErrors((prev) => {
+                          const next = { ...prev };
+                          delete next.agreedToTerms;
+                          return next;
+                        });
+                      }
+                    }}
+                    className="mt-0.5 w-5 h-5 accent-[#2563EB] border-2 border-slate-300 rounded cursor-pointer"
+                  />
+                  <span>
+                    I will use a laptop/tablet/computer with a stable internet connection.
+                  </span>
+                </label>
+                {errors.agreedToTerms && (
+                  <p className="text-red-500 text-[10px] mt-1 ml-8">Please agree to this requirement</p>
+                )}
               </div>
 
               <div className="flex flex-col sm:flex-row gap-4 pt-6">

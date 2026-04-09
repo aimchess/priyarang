@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { useJoinModal } from "@/src/context/JoinContext";
 import { motion } from "framer-motion";
+import Link from "next/link";
 
 export default function JoinNowModal() {
   const { isJoinOpen, closeJoinModal } = useJoinModal();
@@ -32,6 +33,7 @@ export default function JoinNowModal() {
     preferredTiming: "",
     referralSource: "",
     isOnlineUnderstood: false,
+    acceptTerms: false,        // ← New field
   });
 
   // Tracking field-specific errors
@@ -65,9 +67,12 @@ export default function JoinNowModal() {
       }
     });
 
-    // Check Checkbox
+    // Check Checkboxes
     if (!formData.isOnlineUnderstood) {
       newErrors.isOnlineUnderstood = true;
+    }
+    if (!formData.acceptTerms) {
+      newErrors.acceptTerms = true;
     }
 
     // Email Regex Validation
@@ -83,7 +88,6 @@ export default function JoinNowModal() {
     }
 
     setErrors(newErrors);
-    // Returns true if no keys exist in the error object
     return Object.keys(newErrors).length === 0;
   };
 
@@ -123,7 +127,8 @@ export default function JoinNowModal() {
 
   `-------------------------------------------%0A` +
 
-  `*Online Confirmed:* ${formData.isOnlineUnderstood ? "Yes" : "No"}`;
+  `*Online Confirmed:* ${formData.isOnlineUnderstood ? "Yes" : "No"}%0A` +
+  `*Accepted Terms:* ${formData.acceptTerms ? "Yes" : "No"}`;
 
     window.open(`https://wa.me/+919900514272?text=${whatsappMessage}`, "_blank");
     closeJoinModal();
@@ -300,8 +305,8 @@ export default function JoinNowModal() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
                 <div className="space-y-1">
-                   <label className={`text-[9px] font-black uppercase tracking-widest ml-1 transition-colors ${errors.preferredTiming ? 'text-red-500' : 'text-slate-400'}`}>Preferred Timing *</label>
-                   <JoinInput error={errors.preferredTiming} placeholder="e.g. Weekends 5PM" value={formData.preferredTiming} onChange={(e: any) => handleFieldChange('preferredTiming', e.target.value)} />
+                   <label className={`text-[9px] font-black uppercase tracking-widest ml-1 transition-colors ${errors.preferredTiming ? 'text-red-500' : 'text-slate-400'}`}>Preferred Time *</label>
+                   <JoinInput error={errors.preferredTiming} placeholder="Wednesday Morning Time" value={formData.preferredTiming} onChange={(e: any) => handleFieldChange('preferredTiming', e.target.value)} />
                 </div>
                 <div className="space-y-1">
                    <label className={`text-[9px] font-black uppercase tracking-widest ml-1 transition-colors ${errors.referralSource ? 'text-red-500' : 'text-slate-400'}`}>Referral Source *</label>
@@ -323,7 +328,7 @@ export default function JoinNowModal() {
                 </div>
               </div>
 
-              {/* Online Checkbox with error highlight */}
+              {/* Online Checkbox */}
               <div className="space-y-3 pt-2">
                 <div 
                    className={`flex items-start gap-3 cursor-pointer group p-3 rounded-2xl transition-all ${errors.isOnlineUnderstood ? 'bg-red-50 border border-red-200' : 'hover:bg-slate-50'}`} 
@@ -339,6 +344,35 @@ export default function JoinNowModal() {
                     </p>
                   </div>
                 </div>
+              </div>
+
+              {/* New: Accept Terms and Conditions Checkbox */}
+              <div className="space-y-3 pt-1">
+                <div 
+                   className={`flex items-start gap-3 cursor-pointer group p-3 rounded-2xl transition-all ${errors.acceptTerms ? 'bg-red-50 border border-red-200' : 'hover:bg-slate-50'}`} 
+                   onClick={() => handleFieldChange('acceptTerms', !formData.acceptTerms)}
+                >
+                  <div className={`mt-0.5 w-5 h-5 rounded border-2 flex-shrink-0 flex items-center justify-center transition-all ${formData.acceptTerms ? 'bg-blue-600 border-blue-600' : 'bg-white border-slate-300'}`}>
+                     {formData.acceptTerms && <div className="w-1.5 h-1.5 bg-white rounded-full" />}
+                  </div>
+                  <div className="flex-1">
+                    <p className={`text-sm transition-colors ${errors.acceptTerms ? 'text-red-600' : 'text-slate-600 group-hover:text-slate-700'}`}>
+                      I accept the{" "}
+                      <Link 
+                        href="/policy" 
+                        target="_blank"
+                        className="text-blue-600 hover:underline font-medium"
+                        onClick={(e) => e.stopPropagation()}
+                      >
+                        Terms and Conditions
+                      </Link>
+                      {" "}*
+                    </p>
+                  </div>
+                </div>
+                {errors.acceptTerms && (
+                  <p className="text-red-500 text-[10px] pl-3">You must accept the Terms and Conditions to proceed</p>
+                )}
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
