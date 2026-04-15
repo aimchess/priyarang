@@ -117,6 +117,13 @@ const policies = [
     icon: <RefreshCcw className="w-6 h-6 text-pink-600" />,
     color: "border-pink-200"
   },
+ {
+  id: "14",
+  title: "Class Continuity Policy",
+  desc: "Please provide 1 month prior notice for discontinuing classes, as we need time to fill the slot. If you confirm rejoining after a break, kindly resume on the promised date without delay.",
+  icon: <Scale className="w-6 h-6 text-teal-600" />,
+  color: "border-teal-200"
+},
 ];
 
 export default function PolicyPage() {
