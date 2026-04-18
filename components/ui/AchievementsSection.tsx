@@ -22,7 +22,8 @@ const achievers = [
   { id: 6, name: "Kenzo", age: "Young Prodigy", achievement: "Champion", highlight: "USA OPEN CHESS TOURNAMENT ", description: "Won Second prize in the USA open chess tournament.", flag: "https://flagcdn.com/w160/us.png", image: "/34.jpeg" },
   { id: 7, name: "Adhvaith", age: "Rated", achievement: "Champion", highlight: "Rated Player ", description: "Achieved a high rating in competitive chess.", flag: "https://flagcdn.com/w160/in.png", image: "/adhv.jpeg" },
   { id: 8, name: "Divyansh", age: "Rated", achievement: "Fide Rated", highlight: "Rated Player ", description: "Achieved a high rating in competitive chess.", flag: "https://flagcdn.com/w160/in.png", image: "/div.jpeg" },
-  { id: 9, name: "Sreyansh", age: "Rated", achievement: "Fide Rated", highlight: "Won Silver", description: "Won Silver in Odisha Community Chess Event in USA.", flag: "https://flagcdn.com/w160/us.png", image: "/shreya.jpeg" },
+  { id: 9, name: "Sreyansh", age: "Rated", achievement: "Champion", highlight: "Won Silver", description: "Won Silver in Odisha Community Chess Event in USA.", flag: "https://flagcdn.com/w160/us.png", image: "/shreya.jpeg" },
+   { id: 10, name: "Adhiraj Tyagi", age: "Rated", achievement: "Fide Rated", highlight: "Rated Player ", description: "Achieved a high rating in competitive chess.", flag: "https://flagcdn.com/w160/in.png", image: "/adhiraj.jpeg" },
 ];
 
 export default function AchieversSection() {
