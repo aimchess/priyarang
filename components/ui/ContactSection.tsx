@@ -174,6 +174,7 @@ const ContactSection: React.FC = () => {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ 
+           formType: "Inquiry", 
           academy: "PriyaRang Chess",
           parentSection: { name: formData.parentName, email: formData.email, phone: formData.phone, country: formData.country },
           studentSection: { name: formData.kidName, age: formData.kidAge, level: formData.chessLevel },
