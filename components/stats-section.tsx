@@ -32,7 +32,7 @@ const faqData = [
   },
   {
     question: "What is the right age to start?",
-    answer: "At PriyaRang, we find 5 to 8 is the perfect 'golden age'. At this stage, children develop the cognitive ability to understand patterns while being young enough to build strong, lifelong focus.",
+    answer: "At PriyaRang, we find 5 to 8 is the perfect 'golden age'. At this stage, children develop the cognitive ability to understand patterns while being young enough to build strong, lifelong focus. Generally, if a child is comfortable with single-digit addition and subtraction, they are ready to learn chess concepts beyond just piece movements.",
   },
   {
     question: "How can we enroll our child at PriyaRang Chess Academy?",
@@ -45,11 +45,15 @@ const faqData = [
   },
   {
     question: "How many sessions does an absolute beginner need to start playing proper chess?",
-    answer: "It typically takes around 24 sessions to gain a strong understanding of basic chess principles and fundamental strategies.",
+    answer: "It typically takes around 24 sessions to gain a strong understanding of basic tactics, fundamental strategies and checkmates.",
   },
   {
     question: "What is the recommended frequency and schedule for chess classes?",
-    answer: "We recommend two sessions per week for optimal learning. Each session lasts 40 minutes for 1:1 classes and 1 hour for group classes with more than two students. For 1:1 classes, timings and schedules are flexible.",
+    answer: "We recommend two classes per week for optimal learning. Each class lasts 40 minutes for 1:1 classes and 1 hour for group classes with more than two students. For 1:1 classes, timings and schedules are flexible.",
+  },
+  {
+    question: "How do you know when a child is ready for the next level?",
+    answer: "We track each student’s progress through puzzle solving speed and accuracy, real game performance, and overall understanding of the level concepts. Only when the child is comfortable in these areas, we move them to the next level.",
   },
   {
     question: "Can my kid play offline tournaments after learning only online?",
@@ -76,7 +80,6 @@ const faqData = [
     answer: "Yes. We share custom study materials through Lichess Studies, created by us, accessible through our website for practice.",
   }
 ];
-
 export default function PriyarangFaqSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
   const [showAllModal, setShowAllModal] = useState(false);
