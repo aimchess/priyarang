@@ -107,7 +107,7 @@ const PaymentLinksPage = () => {
   const currentBank = bankAccounts.find(b => b.id === activeTab);
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] p-4 md:p-8 font-sans pt-20">
+    <div className="min-h-screen bg-[#F8FAFC] px-4 pb-4 pt-32 md:pt-48 md:px-8 font-sans">
       <div className="max-w-6xl mx-auto flex flex-col md:flex-row gap-6">
         
         {/* --- SIDEBAR --- */}
