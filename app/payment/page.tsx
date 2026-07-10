@@ -23,6 +23,17 @@ import {
   Coins
 } from 'lucide-react';
 
+// --- REAL FLAG ICON COMPONENT (flagcdn.com) ---
+const FlagIcon = ({ code, className = "w-6 h-4" }: { code: string; className?: string }) => (
+  <img
+    src={`https://flagcdn.com/w80/${code}.png`}
+    srcSet={`https://flagcdn.com/w160/${code}.png 2x`}
+    alt={`${code.toUpperCase()} flag`}
+    className={`${className} object-cover rounded-[3px] shadow-sm border border-black/5 inline-block align-middle`}
+    loading="lazy"
+  />
+);
+
 const PaymentLinksPage = () => {
   const [activeTab, setActiveTab] = useState('usd'); // Default to USD
   const [copiedField, setCopiedField] = useState<string | null>(null);
@@ -37,7 +48,7 @@ const PaymentLinksPage = () => {
     {
       id: "usd",
       label: "USD (USA)",
-      flag: "🇺🇸",
+      code: "us",
       bank: "JPMorgan Chase & Co.",
       acc: "20000045902265",
       type: "Business Checking",
@@ -51,7 +62,7 @@ const PaymentLinksPage = () => {
     {
       id: "aud",
       label: "AUD (AUSTRALIA)",
-      flag: "🇦🇺",
+      code: "au",
       bank: "BC Payments",
       acc: "047560542",
       type: "Business Checking",
@@ -65,7 +76,7 @@ const PaymentLinksPage = () => {
     {
       id: "eur",
       label: "EUR (EUROPE)",
-      flag: "🇪🇺",
+      code: "eu",
       bank: "Banking Circle S.A.",
       acc: "DE91202208000047560542",
       type: "Business Checking",
@@ -79,7 +90,7 @@ const PaymentLinksPage = () => {
     {
       id: "cad",
       label: "CAD (CANADA)",
-      flag: "🇨🇦",
+      code: "ca",
       bank: "Digital Commerce Bank",
       acc: "951927474",
       type: "Business Checking",
@@ -93,7 +104,7 @@ const PaymentLinksPage = () => {
     {
       id: "gbp",
       label: "GBP (UK)",
-      flag: "🇬🇧",
+      code: "gb",
       bank: "Banking Circle",
       acc: "47560542",
       type: "Business Checking",
@@ -164,7 +175,7 @@ const PaymentLinksPage = () => {
                     className={`w-full flex items-center justify-between p-3 rounded-xl border transition-all ${activeTab === bank.id ? 'bg-indigo-50 border-indigo-200 ring-2 ring-indigo-50' : 'bg-white border-slate-100 hover:border-slate-200'}`}
                   >
                     <div className="flex items-center gap-3">
-                      <span className="text-lg">{bank.flag}</span>
+                      <FlagIcon code={bank.code} className="w-6 h-4" />
                       <span className="text-xs font-bold text-slate-700">{bank.label}</span>
                     </div>
                     <ChevronRight className={`w-3 h-3 ${activeTab === bank.id ? 'text-indigo-600' : 'text-slate-300'}`} />
@@ -191,10 +202,10 @@ const PaymentLinksPage = () => {
                   <div className="flex justify-between items-start">
                     <div className="flex items-center gap-4">
                       {/* Desktop Flag Icon */}
-                      <span className="text-4xl hidden md:block select-none">{currentBank.flag}</span>
+                      <FlagIcon code={currentBank.code} className="w-12 h-8 hidden md:block" />
                       <div>
                         <h2 className="text-2xl font-bold text-slate-900 flex items-center gap-2">
-                           <span className="md:hidden">{currentBank.flag}</span> {currentBank.label}
+                           <FlagIcon code={currentBank.code} className="w-6 h-4 md:hidden" /> {currentBank.label}
                         </h2>
                         <p className="text-sm text-slate-500 mt-1">Bank details for direct transfer in {currentBank.currency}</p>
                       </div>
@@ -244,7 +255,7 @@ const PaymentLinksPage = () => {
                       isOdd 
                     />
                     <DetailRow 
-                      icon={<span className="text-sm mr-0.5">{currentBank.flag}</span>}
+                      icon={<FlagIcon code={currentBank.code} className="w-4 h-3 mr-0.5" />}
                       label="Bank Country" 
                       value={currentBank.country} 
                     />
@@ -291,7 +302,9 @@ const PaymentLinksPage = () => {
                     <QrCode className="w-10 h-10 text-orange-500" />
                   </div>
                   <div className="max-w-xs">
-                    <h2 className="text-2xl font-bold text-slate-900">UPI Transfer 🇮🇳</h2>
+                    <h2 className="text-2xl font-bold text-slate-900 flex items-center justify-center gap-2">
+                      UPI Transfer <FlagIcon code="in" className="w-6 h-4" />
+                    </h2>
                     <p className="text-sm text-slate-500 mt-2">Scan the QR code or use the VPA for domestic Indian payments.</p>
                   </div>
                   <div className="bg-slate-50 p-4 rounded-3xl border-4 border-white shadow-inner">
@@ -321,7 +334,9 @@ const PaymentLinksPage = () => {
                     <CreditCard className="w-10 h-10 text-blue-600" />
                   </div>
                   <div className="max-w-sm">
-                    <h2 className="text-2xl font-bold text-slate-900">PayPal Express 🌎</h2>
+                    <h2 className="text-2xl font-bold text-slate-900 flex items-center justify-center gap-2">
+                      PayPal Express <Globe className="w-5 h-5 text-blue-500" />
+                    </h2>
                     <p className="text-sm text-slate-500 mt-2">The fastest way to pay using international Credit Cards or your PayPal wallet.</p>
                   </div>
                   <div className="grid grid-cols-2 gap-3 w-full max-w-sm">
