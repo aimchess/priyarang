@@ -18,7 +18,9 @@ import {
   Building2,
   ChevronRight,
   ExternalLink,
-  ShieldAlert
+  ShieldAlert,
+  MapPin,
+  Coins
 } from 'lucide-react';
 
 const PaymentLinksPage = () => {
@@ -107,18 +109,17 @@ const PaymentLinksPage = () => {
   const currentBank = bankAccounts.find(b => b.id === activeTab);
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] px-4 pb-4 pt-32 md:pt-48 md:px-8 font-sans">
+    <div className="min-h-screen bg-[#F8FAFC] px-4 pb-12 pt-32 md:pt-48 md:px-8 font-sans">
       <div className="max-w-6xl mx-auto flex flex-col md:flex-row gap-6">
         
         {/* --- SIDEBAR --- */}
         <aside className="w-full md:w-80 shrink-0 space-y-6">
           <div>
-            <h1 className="text-xl font-bold text-slate-900 mb-1">PAYMENT METHODS</h1>
+            <h1 className="text-xl font-bold text-slate-900 mb-1 tracking-tight">PAYMENT METHODS</h1>
             <p className="text-xs text-slate-500">Choose your preferred payment option</p>
           </div>
 
           <div className="space-y-3">
-            {/* UPI Sidebar Item */}
             <button 
               onClick={() => setActiveTab('upi')}
               className={`w-full flex items-center justify-between p-4 rounded-2xl border transition-all ${activeTab === 'upi' ? 'bg-orange-50 border-orange-200 ring-2 ring-orange-100' : 'bg-white border-slate-200 hover:border-slate-300'}`}
@@ -133,7 +134,6 @@ const PaymentLinksPage = () => {
               <ChevronRight className={`w-4 h-4 ${activeTab === 'upi' ? 'text-orange-500' : 'text-slate-400'}`} />
             </button>
 
-            {/* PayPal Sidebar Item */}
             <button 
               onClick={() => setActiveTab('paypal')}
               className={`w-full flex items-center justify-between p-4 rounded-2xl border transition-all ${activeTab === 'paypal' ? 'bg-blue-50 border-blue-200 ring-2 ring-blue-100' : 'bg-white border-slate-200 hover:border-slate-300'}`}
@@ -150,7 +150,6 @@ const PaymentLinksPage = () => {
               <ChevronRight className={`w-4 h-4 ${activeTab === 'paypal' ? 'text-blue-500' : 'text-slate-400'}`} />
             </button>
 
-            {/* Bank Transfers Group */}
             <div className="pt-4 pb-2">
               <div className="flex items-center gap-2 px-2 mb-4">
                 <Landmark className="w-4 h-4 text-slate-400" />
@@ -181,7 +180,6 @@ const PaymentLinksPage = () => {
           <div className="bg-white rounded-[2rem] border border-slate-200 shadow-sm overflow-hidden min-h-[600px] flex flex-col">
             
             <AnimatePresence mode="wait">
-              {/* --- BANK DETAIL VIEW --- */}
               {currentBank && (
                 <motion.div 
                   key={currentBank.id}
@@ -191,12 +189,18 @@ const PaymentLinksPage = () => {
                   className="p-6 md:p-10 space-y-8"
                 >
                   <div className="flex justify-between items-start">
-                    <div>
-                      <h2 className="text-2xl font-bold text-slate-900">{currentBank.label}</h2>
-                      <p className="text-sm text-slate-500 mt-1">Bank details for direct transfer in {currentBank.currency}</p>
+                    <div className="flex items-center gap-4">
+                      {/* Desktop Flag Icon */}
+                      <span className="text-4xl hidden md:block select-none">{currentBank.flag}</span>
+                      <div>
+                        <h2 className="text-2xl font-bold text-slate-900 flex items-center gap-2">
+                           <span className="md:hidden">{currentBank.flag}</span> {currentBank.label}
+                        </h2>
+                        <p className="text-sm text-slate-500 mt-1">Bank details for direct transfer in {currentBank.currency}</p>
+                      </div>
                     </div>
-                    <div className="p-2 bg-slate-50 rounded-full cursor-not-allowed">
-                       <X className="w-5 h-5 text-slate-300" />
+                    <div className="p-2 bg-slate-50 rounded-full">
+                       <Landmark className="w-5 h-5 text-indigo-500" />
                     </div>
                   </div>
 
@@ -220,11 +224,10 @@ const PaymentLinksPage = () => {
                     <InfoCard icon={<Building2 className="text-indigo-600 w-4 h-4"/>} label="Account Type" value={currentBank.type} />
                   </div>
 
-                  {/* Bank & Address Section */}
                   <div className="space-y-4 pt-4">
                     <div className="flex items-center gap-2 text-indigo-600">
                        <Landmark className="w-4 h-4" />
-                       <span className="text-xs font-bold uppercase tracking-wider">Bank & Address</span>
+                       <span className="text-xs font-bold uppercase tracking-wider">Bank Details</span>
                     </div>
                     <div className="space-y-1">
                       <p className="text-lg font-bold text-slate-900">{currentBank.bank}</p>
@@ -232,13 +235,36 @@ const PaymentLinksPage = () => {
                     </div>
                   </div>
 
-                  {/* Detailed Table */}
-                  <div className="border border-slate-100 rounded-2xl overflow-hidden">
-                    <DetailRow label={currentBank.secondaryLabel} value={currentBank.secondaryValue} isOdd />
-                    <DetailRow label="Bank Country" value={currentBank.country} />
-                    <DetailRow label="Currency" value={currentBank.currency} isOdd />
-                    <DetailRow label="Bank Address" value={currentBank.address} />
-                    <DetailRow label="Notes" value="Please include your invoice number or reference in the payment description." isOdd />
+                  {/* Detailed Table with Desktop Icons */}
+                  <div className="border border-slate-100 rounded-2xl overflow-hidden shadow-sm">
+                    <DetailRow 
+                      icon={<ShieldCheck className="w-3.5 h-3.5 text-slate-400" />}
+                      label={currentBank.secondaryLabel} 
+                      value={currentBank.secondaryValue} 
+                      isOdd 
+                    />
+                    <DetailRow 
+                      icon={<span className="text-sm mr-0.5">{currentBank.flag}</span>}
+                      label="Bank Country" 
+                      value={currentBank.country} 
+                    />
+                    <DetailRow 
+                      icon={<Coins className="w-3.5 h-3.5 text-slate-400" />}
+                      label="Currency" 
+                      value={currentBank.currency} 
+                      isOdd 
+                    />
+                    <DetailRow 
+                      icon={<MapPin className="w-3.5 h-3.5 text-slate-400" />}
+                      label="Bank Address" 
+                      value={currentBank.address} 
+                    />
+                    <DetailRow 
+                      icon={<Info className="w-3.5 h-3.5 text-slate-400" />}
+                      label="Notes" 
+                      value="Include your invoice number or reference in the payment description." 
+                      isOdd 
+                    />
                   </div>
 
                   {/* Important Footer */}
@@ -254,7 +280,7 @@ const PaymentLinksPage = () => {
                 </motion.div>
               )}
 
-              {/* --- UPI VIEW --- */}
+              {/* UPI & PayPal sections stay consistent... */}
               {activeTab === 'upi' && (
                 <motion.div 
                   key="upi-view"
@@ -265,21 +291,16 @@ const PaymentLinksPage = () => {
                     <QrCode className="w-10 h-10 text-orange-500" />
                   </div>
                   <div className="max-w-xs">
-                    <h2 className="text-2xl font-bold text-slate-900">UPI Transfer</h2>
-                    <p className="text-sm text-slate-500 mt-2">Scan the QR code or use the VPA below for domestic Indian payments.</p>
+                    <h2 className="text-2xl font-bold text-slate-900">UPI Transfer 🇮🇳</h2>
+                    <p className="text-sm text-slate-500 mt-2">Scan the QR code or use the VPA for domestic Indian payments.</p>
                   </div>
-
                   <div className="bg-slate-50 p-4 rounded-3xl border-4 border-white shadow-inner">
                     <img src="/qr.jpeg" className="w-48 h-48 object-contain rounded-xl" alt="UPI QR" />
                   </div>
-
                   <div className="w-full max-w-sm space-y-3">
                     <div className="bg-white border border-slate-200 p-3 rounded-xl flex items-center justify-between">
                        <code className="text-sm font-medium text-slate-700">9900514272.eazypay@icici</code>
-                       <button 
-                        onClick={() => copyToClipboard('9900514272.eazypay@icici', 'upi')}
-                        className="p-2 hover:bg-slate-50 rounded-lg transition-colors"
-                       >
+                       <button onClick={() => copyToClipboard('9900514272.eazypay@icici', 'upi')} className="p-2 hover:bg-slate-50 rounded-lg transition-colors">
                          {copiedField === 'upi' ? <CheckCircle2 className="w-4 h-4 text-green-500" /> : <Copy className="w-4 h-4 text-slate-400" />}
                        </button>
                     </div>
@@ -290,7 +311,6 @@ const PaymentLinksPage = () => {
                 </motion.div>
               )}
 
-              {/* --- PAYPAL VIEW --- */}
               {activeTab === 'paypal' && (
                 <motion.div 
                   key="paypal-view"
@@ -301,38 +321,20 @@ const PaymentLinksPage = () => {
                     <CreditCard className="w-10 h-10 text-blue-600" />
                   </div>
                   <div className="max-w-sm">
-                    <h2 className="text-2xl font-bold text-slate-900">PayPal Express</h2>
+                    <h2 className="text-2xl font-bold text-slate-900">PayPal Express 🌎</h2>
                     <p className="text-sm text-slate-500 mt-2">The fastest way to pay using international Credit Cards or your PayPal wallet.</p>
                   </div>
-
                   <div className="grid grid-cols-2 gap-3 w-full max-w-sm">
                     {['USD', 'EUR', 'CAD', 'GBP', 'AUD', 'SGD'].map(c => (
                        <div key={c} className="bg-slate-50 border border-slate-100 py-2 rounded-lg text-xs font-bold text-slate-600">{c}</div>
                     ))}
                   </div>
-
-                  <a 
-                    href="https://paypal.me/PriyaRangAcademy" 
-                    target="_blank" 
-                    className="flex items-center gap-2 bg-[#0070BA] text-white px-8 py-4 rounded-2xl font-bold hover:bg-[#005ea6] transition-all shadow-lg shadow-blue-100"
-                  >
+                  <a href="https://paypal.me/PriyaRangAcademy" target="_blank" className="flex items-center gap-2 bg-[#0070BA] text-white px-8 py-4 rounded-2xl font-bold hover:bg-[#005ea6] transition-all shadow-lg shadow-blue-100">
                     Proceed to PayPal <ExternalLink className="w-4 h-4" />
                   </a>
                 </motion.div>
               )}
             </AnimatePresence>
-
-          </div>
-
-          <div className="mt-8 flex justify-center gap-8 opacity-50">
-            <div className="flex items-center gap-2">
-              <ShieldCheck className="w-4 h-4 text-slate-400" />
-              <span className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">SSL Secure</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <Landmark className="w-4 h-4 text-slate-400" />
-              <span className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">Bank Verified</span>
-            </div>
           </div>
         </main>
       </div>
@@ -359,9 +361,12 @@ const InfoCard = ({ icon, label, value, copyFn, isCopied }: any) => (
   </div>
 );
 
-const DetailRow = ({ label, value, isOdd }: { label: string; value: string; isOdd?: boolean }) => (
+const DetailRow = ({ icon, label, value, isOdd }: { icon?: React.ReactNode, label: string; value: string; isOdd?: boolean }) => (
   <div className={`grid grid-cols-1 md:grid-cols-3 p-4 text-xs ${isOdd ? 'bg-slate-50/30' : 'bg-white'}`}>
-    <span className="text-slate-400 font-medium uppercase tracking-wider">{label}</span>
+    <span className="text-slate-400 font-medium uppercase tracking-wider flex items-center gap-2">
+      {icon}
+      {label}
+    </span>
     <span className="md:col-span-2 text-slate-700 font-bold leading-relaxed">{value}</span>
   </div>
 );
