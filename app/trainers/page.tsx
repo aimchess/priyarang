@@ -54,7 +54,7 @@ const trainingData = [
       { id: "23", title: "Profitable Exchange", url: "https://lichess.org/study/RoVG07og" },
       { id: "24", title: "Defending", url: "https://lichess.org/study/gJEFSjLF" },
       { id: "25", title: "Trapping", url: "https://lichess.org/study/W8dxlHHP" },
-      { id: "26", title: "Counting: Twofold Attack", url: "https://lichess.org/study/1bdmKpCz" },
+      { id: "26", title: "Counting", url: "https://lichess.org/study/n9KE6HzL" },
     ]
   },
   {
@@ -119,13 +119,16 @@ const trainingData = [
       { id: "64", title: "Hidden Piece", url: "https://lichess.org/study/61AvlFy2" },
       { id: "65", title: "Who is Ahead", url: "https://lichess.org/study/bQgwbmH2" },
       { id: "66", title: "Cooperation", url: "https://lichess.org/study/DfGXmhEl" },
-      { id: "67", title: "Vision - Unprotected Piece", url: "https://lichess.org/study/bTBB86qq" },
+      { id: "67", title: "Unprotected Piece", url: "https://lichess.org/study/bTBB86qq" },
       { id: "68", title: "Knight Travel", url: "https://lichess.org/study/Prud0Lqt" },
       { id: "69", title: "Control", url: "https://lichess.org/study/zOFiKtpG" },
       { id: "70", title: "Vision - Checks", url: "https://lichess.org/study/hTM0J9f9" },
       { id: "71", title: "Vision - Captures", url: "https://lichess.org/study/2PJoJqxA" },
-      { id: "72", title: "Route Planner", url: "https://lichess.org/study/icGn5PmN" },
-      { id: "73", title: "Purpose", url: "https://lichess.org/study/4FENCODa" },
+      { id: "72", title: "Vision - Unprotected Pieces", url: "https://lichess.org/study/fGoMf6un" },
+      { id: "73", title: "Route Planner", url: "https://lichess.org/study/icGn5PmN" },
+      { id: "74", title: "Thinking - Safe Move", url: "https://lichess.org/study/G9d2WdMs" },
+      { id: "75", title: "Thinking - Blunder Check", url: "https://lichess.org/study/UmOfayQ3" },
+      { id: "76", title: "Thinking - Purpose", url: "https://lichess.org/study/4FENCODa" },
     ]
   }
 ];
