@@ -3,7 +3,6 @@
 import React, { useState, useEffect } from 'react';
 import { 
   Trophy, 
-  Lock, 
   Search, 
   ChevronRight, 
   ShieldCheck, 
@@ -18,96 +17,123 @@ import {
 import { motion } from 'framer-motion';
 import Image from "next/image";
 
-// ... practiceData remains the same as your source
 const practiceData = [
     {
       category: "The Foundations",
       icon: <Target className="text-blue-600" size={20} />,
       items: [
-        { id: "1", title: "Coordinates", url: "https://lichess.org/training/coordinate" },
+        { id: "1", title: "Coordinates", url: "https://lichess.org/study/4tp09CLB" },
 		{ id: "2", title: "Rook", url: "https://lichess.org/learn#/1" },
 		{ id: "3", title: "Bishop", url: "https://lichess.org/learn#/2" },
 		{ id: "4", title: "Queen", url: "https://lichess.org/learn#/3" },
 		{ id: "5", title: "King", url: "https://lichess.org/learn#/4" },
 		{ id: "6", title: "Knight", url: "https://lichess.org/learn#/5" },
 		{ id: "7", title: "Pawn", url: "https://lichess.org/learn#/6" },
-        { id: "8", title: "Capture", url: "https://lichess.org/study/QXlQqs8z" },
-		{ id: "9", title: "Safe Move", url: "https://lichess.org/study/wR3Lpc1R" },
-        { id: "10", title: "Training: Best Capture", url: "https://lichess.org/study/MoKgXldi" },
-        { id: "11", title: "Attack", url: "https://lichess.org/study/s65KN2DV/AkEhLKi0" },
-		{ id: "12", title: "Stop the Pawn", url: "https://lichess.org/study/dfrkDdQp" },
+		{ id: "8", title: "Board Setup", url: "https://lichess.org/learn#/13" },
+		{ id: "9", title: "Board Terms", url: "https://lichess.org/study/weOoiiBu" },
+		{ id: "10", title: "Notations", url: "https://lichess.org/study/eLDmil4W" },
+        { id: "11", title: "Capture", url: "https://lichess.org/study/QXlQqs8z" },
+		{ id: "12", title: "Safe Move", url: "https://lichess.org/study/wR3Lpc1R" },
+		{ id: "13", title: "Piece Values(Points)", url: "https://lichess.org/study/Xa2t8Hjo" },
+        { id: "14", title: "Best Capture", url: "https://lichess.org/study/MoKgXldi" },
+        { id: "15", title: "Attack", url: "https://lichess.org/study/s65KN2DV" },
+		{ id: "16", title: "Stop the Pawn", url: "https://lichess.org/study/dfrkDdQp" },
+		{ id: "17", title: "Mini Games(Home Practice)", url: "https://www.youtube.com/playlist?list=PLk59VQzwMYtZv4S4XCaj5TA6U5O_P5DTL" },
       ]
     },
     {
       category: "Piece Safety",
       icon: <ShieldCheck className="text-amber-500" size={20} />,
       items: [
-        { id: "13", title: "Hanging Piece", url: "https://lichess.org/study/Pj6NDNsq" },
-        { id: "14", title: "Escape Dungeon", url: "https://lichess.org/study/H5euoJEC" },
-        { id: "15", title: "Right Capture", url: "https://lichess.org/study/nT899GZv" },
-        { id: "16", title: "Attack the Unprotected Piece", url: "https://lichess.org/study/zVzuaaRt" },
-        { id: "17", title: "Profitable Exchange", url: "https://lichess.org/study/RoVG07og" },
-		{ id: "18", title: "Piece Value", url: "https://lichess.org/learn#/17" },
-        { id: "19", title: "Defending", url: "https://lichess.org/study/gJEFSjLF" },
-		{ id: "20", title: "Trapping", url: "https://lichess.org/study/W8dxlHHP" },
-		{ id: "21", title: "Counting: Twofold Attack", url: "https://lichess.org/study/1bdmKpCz" },
+        { id: "18", title: "Hanging Piece", url: "https://lichess.org/study/Pj6NDNsq" },
+        { id: "19", title: "Escape Dungeon", url: "https://lichess.org/study/H5euoJEC" },
+        { id: "20", title: "Right Capture", url: "https://lichess.org/study/nT899GZv" },
+        { id: "21", title: "Attack the Unprotected Piece", url: "https://lichess.org/study/zVzuaaRt" },
+        { id: "22", title: "Piece Values", url: "https://lichess.org/learn#/17" },
+		{ id: "23", title: "Profitable Exchange", url: "https://lichess.org/study/RoVG07og" },
+        { id: "24", title: "Defending", url: "https://lichess.org/study/gJEFSjLF" },
+		{ id: "25", title: "Trapping", url: "https://lichess.org/study/W8dxlHHP" },
+		{ id: "26", title: "Counting", url: "https://lichess.org/study/n9KE6HzL" },
       ]
     },
     {
       category: "Check & Checkmate",
       icon: <Crown className="text-blue-600" size={20} />,
       items: [
-        { id: "22", title: "Give Check", url: "https://lichess.org/study/BWAlimrX" },
-        { id: "23", title: "Get Out of Check", url: "https://lichess.org/study/q1he9IJq" },
-        { id: "24", title: "Checkmate in 1 Move", url: "https://lichess.org/study/UPAsQM5c/x4mWQmQq" },
-		{ id: "25", title: "Stalemate", url: "https://lichess.org/learn#/16" },
-        { id: "26", title: "Queen Mate (Simon Says)", url: "https://lichess.org/study/k9zdzjbp" },
-        { id: "27", title: "Ladder Mate", url: "https://lichess.org/study/J3BHHBEk" },
-        { id: "28", title: "Railroad Mate", url: "https://lichess.org/study/zwEbamY9" },
+        { id: "27", title: "Give Check", url: "https://lichess.org/study/BWAlimrX" },
+        { id: "28", title: "Get Out of Check", url: "https://lichess.org/study/q1he9IJq" },
+        { id: "29", title: "Mate in 1", url: "https://lichess.org/study/UPAsQM5c" },
+		{ id: "30", title: "Stalemate", url: "https://lichess.org/learn#/16" },
+        { id: "31", title: "Queen Mate (Simon Says)", url: "https://lichess.org/study/k9zdzjbp" },
+        { id: "32", title: "Ladder Mate", url: "https://lichess.org/study/J3BHHBEk" },
+        { id: "33", title: "Railroad Mate", url: "https://lichess.org/study/zwEbamY9" },
       ]
     },
     {
       category: "Tactical Patterns",
       icon: <Sword className="text-amber-500" size={20} />,
       items: [
-        { id: "29", title: "Double Attack", url: "https://lichess.org/study/cQLRQvGk" },
-        { id: "30", title: "Fork", url: "https://lichess.org/study/oPOAjEhU" },
-        { id: "31", title: "Pin", url: "https://lichess.org/study/DwyvKa4x" },
-        { id: "32", title: "Skewer", url: "https://lichess.org/study/7blFUjMM" },
-        { id: "33", title: "Discovered Attack", url: "https://lichess.org/study/2oguxezY" },
-        { id: "34", title: "Discovered Check", url: "https://lichess.org/study/kRJOLuwS" },
-        { id: "35", title: "Double Check", url: "https://lichess.org/study/n7AHdzRi" },
+        { id: "34", title: "Double Attack", url: "https://lichess.org/study/cQLRQvGk" },
+        { id: "35", title: "Fork", url: "https://lichess.org/study/oPOAjEhU" },
+        { id: "36", title: "Pin", url: "https://lichess.org/study/DwyvKa4x" },
+        { id: "37", title: "Skewer", url: "https://lichess.org/study/7blFUjMM" },
+        { id: "38", title: "Discovered Attack", url: "https://lichess.org/study/2oguxezY" },
+        { id: "39", title: "Discovered Check", url: "https://lichess.org/study/kRJOLuwS" },
+        { id: "40", title: "Double Check", url: "https://lichess.org/study/n7AHdzRi" },
       ]
     },
     {
       category: "Advanced Techniques",
       icon: <Trophy className="text-blue-600" size={20} />,
       items: [
-        { id: "36", title: "Remove the Guard", url: "https://lichess.org/study/WLEuhX2g" },
-        { id: "37", title: "Deflection", url: "https://lichess.org/study/IEQ1yY9S" },
-        { id: "38", title: "Trapping", url: "https://lichess.org/study/Qu0Fdbc4" },
-        { id: "39", title: "CCT - Best Move", url: "https://lichess.org/study/SxamK8tf" },
-        { id: "40", title: "Tactics: Stalemate", url: "https://lichess.org/study/7QPTiMpa/bWpMfPOt" },
-        { id: "41", title: "Tactics: Perpetual Check", url: "https://lichess.org/study/jOsMvS68/zHxSLTyY" },
-		{ id: "42", title: "Saving - ABCDEF", url: "https://lichess.org/study/U6PBOtww" },
-		{ id: "43", title: "Defend Mate - ABCD", url: "https://lichess.org/study/nSRZ0Ac6" },
-		{ id: "44", title: "Castling", url: "https://lichess.org/learn#/14" },
-        { id: "45", title: "En Passant", url: "https://lichess.org/learn#/15" },
-		{ id: "46", title: "Board Setup", url: "https://lichess.org/learn#/13" },
-		{ id: "47", title: "Checkmate Patterns & Tactics", url: "https://lichess.org/practice" },
-		{ id: "48", title: "All Themes", url: "https://lichess.org/training/themes" },
-      ]
+        { id: "41", title: "Remove the Guard", url: "https://lichess.org/study/WLEuhX2g" },
+        { id: "42", title: "Deflection", url: "https://lichess.org/study/IEQ1yY9S" },
+        { id: "43", title: "Trapping", url: "https://lichess.org/study/Qu0Fdbc4" },
+        { id: "44", title: "CCT - Best Move", url: "https://lichess.org/study/SxamK8tf" },
+        { id: "45", title: "Tactics: Stalemate", url: "https://lichess.org/study/7QPTiMpa" },
+        { id: "46", title: "Tactics: Perpetual Check", url: "https://lichess.org/study/jOsMvS68" },
+		{ id: "47", title: "Saving - ABCDEF", url: "https://lichess.org/study/U6PBOtww" },
+		{ id: "48", title: "Defend Mate - ABCD", url: "https://lichess.org/study/nSRZ0Ac6" },
+		{ id: "49", title: "Promotion", url: "https://lichess.org/study/6cI5LuIt" },
+		{ id: "50", title: "Pawn Breakthrough", url: "https://lichess.org/study/uOrtcQtk" },
+		{ id: "51", title: "Win Passed Pawns", url: "https://lichess.org/study/JSS8YNB0" },
+		{ id: "52", title: "Castling", url: "https://lichess.org/study/bjWfxXhR" },
+		{ id: "53", title: "Back-rank Mate", url: "https://lichess.org/study/mA2518VX" },
+        { id: "54", title: "En Passant", url: "https://lichess.org/study/lZZh00Lz" },
+	  ]
     },
     {
-      category: "Endgame Mastery",
+      category: "Activities",
       icon: <CheckCircle2 className="text-amber-500" size={20} />,
       items: [
-       	{ id: "49", title: "Win Passed Pawns", url: "https://lichess.org/study/JSS8YNB0" },
-		{ id: "50", title: "Promotion", url: "https://lichess.org/training/promotion" },
-        { id: "51", title: "Square of the Pawn", url: "https://lichess.org/study/veVFXdZq" },
-        { id: "52", title: "Opposition", url: "https://lichess.org/practice/pawn-endgames/opposition/A4ujYOer" },
-        { id: "53", title: "Key Squares", url: "https://lichess.org/practice/pawn-endgames/key-squares/xebrDvFe" },
-        { id: "54", title: "Box Mate (Rook)", url: "https://lichess.org/study/v37t459E" },
+       	{ id: "55", title: "Memory", url: "https://lichess.org/study/zWsTQFXy" },
+		{ id: "56", title: "Guess the Piece", url: "https://lichess.org/study/eEWI05Sj" },
+		{ id: "57", title: "Meet the Piece", url: "https://lichess.org/study/mpXoc2mE" },
+		{ id: "58", title: "Secret Piece", url: "https://lichess.org/study/lkiZmTri" },
+		{ id: "59", title: "Board Setup", url: "https://lichess.org/study/JcWrTuEW" },
+        { id: "60", title: "Board Terms", url: "https://lichess.org/study/0nmJMyoP" },
+		{ id: "61", title: "Secret Square", url: "https://lichess.org/study/a6RJo3fa" },
+		{ id: "62", title: "Anthakshari", url: "https://lichess.org/study/t7kvMdob" },
+		{ id: "63", title: "Count", url: "https://lichess.org/study/MreP6dty/FWvlUwnz" },
+		{ id: "64", title: "Distance", url: "https://lichess.org/study/Sqt20AEc" },
+        { id: "65", title: "Lines", url: "https://lichess.org/study/irjkUgA6" },
+        { id: "66", title: "Odd One", url: "https://lichess.org/study/rJyMmWJD" },
+      	{ id: "67", title: "Hidden Piece", url: "https://lichess.org/study/61AvlFy2" },
+		{ id: "68", title: "Piece Sum", url: "https://lichess.org/study/qs36f7LD" },
+		{ id: "69", title: "Who is Ahead", url: "https://lichess.org/study/bQgwbmH2" },
+		{ id: "70", title: "Safe Square", url: "https://lichess.org/study/hJN1ESHA" },
+		{ id: "71", title: "Cooperation", url: "https://lichess.org/study/DfGXmhEl" },
+		{ id: "72", title: "Unprotected Piece", url: "https://lichess.org/study/bTBB86qq" },
+		{ id: "73", title: "Knight Travel", url: "https://lichess.org/study/Prud0Lqt" },
+		{ id: "74", title: "Control", url: "https://lichess.org/study/zOFiKtpG" },
+        { id: "75", title: "Vision - Checks", url: "https://lichess.org/study/hTM0J9f9" },
+        { id: "76", title: "Vision - Captures", url: "https://lichess.org/study/2PJoJqxA" },
+		{ id: "77", title: "Vision - Unprotected Pieces", url: "https://lichess.org/study/fGoMf6un" },
+		{ id: "78", title: "Route Planner", url: "https://lichess.org/study/icGn5PmN" }, 
+		{ id: "79", title: "Thinking - Safe Move", url: "https://lichess.org/study/G9d2WdMs" },
+		{ id: "80", title: "Thinking - Blunder Check", url: "https://lichess.org/study/UmOfayQ3" },
+		{ id: "81", title: "Thinking - Purpose", url: "https://lichess.org/study/4FENCODa" }, 
+		{ id: "82", title: "Compose - Checkmate", url: "https://lichess.org/study/0IXZZp7s" },
       ]
     }
   ];
@@ -132,7 +158,7 @@ export default function PracticePortal() {
     }
   }, []);
 
-  const handleLogin = (e) => {
+  const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
     if (password === getRequiredPassword()) {
       setIsAuthenticated(true);
@@ -218,14 +244,23 @@ export default function PracticePortal() {
             <button onClick={() => { localStorage.removeItem('pr_auth'); window.location.reload(); }} className="md:hidden p-2 text-slate-400"><LogOut size={20} /></button>
           </div>
           
-          <div className="relative w-full md:w-64">
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" size={16} />
-            <input 
-              type="text" 
-              placeholder="Search modules..." 
-              className="w-full pl-10 pr-4 py-2.5 bg-slate-100 border-none rounded-full text-sm font-medium focus:ring-2 focus:ring-blue-500"
-              onChange={(e) => setSearchTerm(e.target.value)}
-            />
+          <div className="flex items-center gap-4 w-full md:w-auto">
+            <div className="relative w-full md:w-64">
+              <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" size={16} />
+              <input 
+                type="text" 
+                placeholder="Search modules..." 
+                className="w-full pl-10 pr-4 py-2.5 bg-slate-100 border-none rounded-full text-sm font-medium focus:ring-2 focus:ring-blue-500"
+                onChange={(e) => setSearchTerm(e.target.value)}
+              />
+            </div>
+            <button 
+              onClick={() => { localStorage.removeItem('pr_auth'); window.location.reload(); }} 
+              className="hidden md:flex items-center gap-2 px-4 py-2 text-sm font-bold text-slate-600 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 rounded-full transition-all"
+            >
+              <LogOut size={16} />
+              <span>Logout</span>
+            </button>
           </div>
         </div>
       </header>
